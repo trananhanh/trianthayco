@@ -1,1779 +1,427 @@
-<!DOCTYPE html>
-<html lang="vi">
+
+<!doctype html>
+<html lang=vi>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tri Ân Ngày Nhà Giáo Việt Nam 20/11 · kĩ niệm ngày nhà giáo Việt Nam</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Caveat:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Patrick+Hand&family=Pinyon+Script&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --ios-spring: cubic-bezier(0.32, 1.52, 0.62, 1);
-            --ios-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-            --glass-27-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.22) 55%, rgba(255, 240, 246, 0.34) 100%);
-            --ai-gradient: linear-gradient(120deg, #ff5f8f, #ff9e5e, #ffd166, #60a5fa, #c084fc, #ff5f8f);
-        }
-
-        * {
-            -webkit-tap-highlight-color: transparent;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-            overflow-x: hidden;
-            user-select: none;
-            background-color: #141016;
-            margin: 0;
-            padding: 0;
-            color: #1f1720;
-        }
-
-        .font-chalk { font-family: 'Dancing Script', 'Alex Brush', cursive; }
-        .font-handwriting { font-family: 'Patrick Hand', 'Caveat', cursive; }
-        .font-calligraphy { font-family: 'Great Vibes', 'Pinyon Script', cursive; }
-
-        /* =========================================================
-           iOS 27 LIQUID GLASS 2.0 & PRISMATIC REFRACTION
-        ========================================================= */
-        .liquid-glass-27 {
-            position: relative;
-            background: var(--glass-27-bg);
-            backdrop-filter: blur(34px) saturate(215%);
-            -webkit-backdrop-filter: blur(34px) saturate(215%);
-            border: 1px solid rgba(255, 255, 255, 0.78);
-            box-shadow:
-                0 24px 52px -12px rgba(136, 19, 55, 0.18),
-                0 4px 16px rgba(0, 0, 0, 0.05),
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
-                inset 0 -1.5px 2px rgba(255, 228, 238, 0.45);
-        }
-
-        /* Ánh sáng phản chiếu động theo con trỏ chuột (Specular Sheen) */
-        .spatial-tilt {
-            transform-style: preserve-3d;
-            transition: transform 0.25s var(--ios-smooth), box-shadow 0.35s ease;
-            will-change: transform;
-        }
-        .spatial-tilt::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(
-                circle at var(--mx, 50%) var(--my, 20%),
-                rgba(255, 255, 255, 0.55) 0%,
-                rgba(255, 255, 255, 0.12) 38%,
-                transparent 70%
-            );
-            opacity: 0.75;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .liquid-glass-subtle {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.20) 100%);
-            backdrop-filter: blur(22px) saturate(185%);
-            -webkit-backdrop-filter: blur(22px) saturate(185%);
-            border: 1px solid rgba(255, 255, 255, 0.62);
-            box-shadow:
-                0 10px 28px -8px rgba(136, 19, 55, 0.14),
-                inset 0 1px 1px rgba(255, 255, 255, 0.88);
-        }
-
-        .liquid-glass-dark {
-            background: linear-gradient(145deg, rgba(18, 34, 30, 0.82) 0%, rgba(11, 20, 21, 0.90) 100%);
-            backdrop-filter: blur(36px) saturate(200%);
-            -webkit-backdrop-filter: blur(36px) saturate(200%);
-            border: 1px solid rgba(255, 255, 255, 0.32);
-            box-shadow:
-                0 32px 68px -15px rgba(0, 0, 0, 0.58),
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
-                inset 0 -1px 2px rgba(255, 255, 255, 0.12);
-        }
-
-        /* =========================================================
-           iOS 27 DYNAMIC ISLAND 2.0 (EXPANDABLE LIVE ACTIVITY)
-        ========================================================= */
-        .dynamic-island {
-            background: rgba(15, 14, 20, 0.82);
-            backdrop-filter: blur(30px) saturate(220%);
-            -webkit-backdrop-filter: blur(30px) saturate(220%);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            box-shadow:
-                0 16px 38px rgba(0, 0, 0, 0.32),
-                inset 0 1px 1px rgba(255, 255, 255, 0.35);
-            transition: all 0.45s var(--ios-spring);
-        }
-        .dynamic-island.expanded {
-            background: rgba(15, 14, 20, 0.92);
-            box-shadow:
-                0 24px 55px rgba(0, 0, 0, 0.48),
-                0 0 0 1px rgba(255, 255, 255, 0.28),
-                inset 0 1px 1.5px rgba(255, 255, 255, 0.4);
-        }
-        .island-expanded {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
-            transition: max-height 0.45s var(--ios-smooth), opacity 0.3s ease, padding 0.35s ease;
-        }
-        .dynamic-island.expanded .island-expanded {
-            max-height: 220px;
-            opacity: 1;
-            padding-top: 0.5rem !important;
-            padding-bottom: 0.9rem !important;
-        }
-        .island-nav-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 7px 8px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: rgba(255, 255, 255, 0.92);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .island-nav-btn:hover {
-            background: rgba(255, 255, 255, 0.18);
-            transform: translateY(-1px);
-        }
-
-        /* Sóng nhạc trong Dynamic Island */
-        .eq-bar {
-            width: 2.5px;
-            height: 10px;
-            border-radius: 999px;
-            background: linear-gradient(to top, #fb7185, #fde047);
-            animation: eqBounce 0.9s ease-in-out infinite alternate;
-        }
-        .eq-bar:nth-child(2) { animation-delay: 0.2s; height: 14px; }
-        .eq-bar:nth-child(3) { animation-delay: 0.4s; height: 8px; }
-        .eq-paused .eq-bar {
-            animation-play-state: paused;
-            height: 4px !important;
-            opacity: 0.45;
-        }
-        @keyframes eqBounce {
-            0% { transform: scaleY(0.35); }
-            100% { transform: scaleY(1); }
-        }
-
-        .island-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.28);
-            transition: all 0.35s var(--ios-spring);
-            cursor: pointer;
-        }
-        .island-dot.active {
-            width: 18px;
-            background: linear-gradient(90deg, #fb7185, #fbbf24);
-            box-shadow: 0 0 8px rgba(251, 113, 133, 0.75);
-        }
-
-        /* =========================================================
-           iOS 27 FLOATING GLASS DOCK & HOME INDICATOR
-        ========================================================= */
-        .ios27-dock {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.32) 100%);
-            backdrop-filter: blur(28px) saturate(210%);
-            -webkit-backdrop-filter: blur(28px) saturate(210%);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow:
-                0 12px 32px rgba(136, 19, 55, 0.16),
-                inset 0 1px 1px rgba(255, 255, 255, 0.95);
-        }
-        .dock-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 12px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #881337;
-            transition: all 0.35s var(--ios-spring);
-            cursor: pointer;
-        }
-        .dock-item:hover {
-            background: rgba(255, 255, 255, 0.55);
-        }
-        .dock-item.active {
-            background: linear-gradient(135deg, #e11d48, #be123c);
-            color: #fff;
-            box-shadow: 0 6px 16px rgba(225, 29, 72, 0.38);
-        }
-
-        .ios-home-indicator {
-            width: 134px;
-            height: 5px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.72);
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
-        }
-
-        /* =========================================================
-           SCREEN TRANSITIONS & AMBIENT MESH WALLPAPERS
-        ========================================================= */
-        .screen {
-            display: none;
-            opacity: 0;
-            transform: scale(0.96) translateY(12px);
-            transition: opacity 0.6s var(--ios-smooth), transform 0.65s var(--ios-spring);
-            width: 100%;
-            min-height: 100vh;
-            position: relative;
-            overflow: hidden;
-        }
-        .screen.active {
-            display: flex;
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
-
-        .ios-wallpaper {
-            background:
-                radial-gradient(circle at 15% 20%, rgba(255, 182, 193, 0.75) 0%, transparent 45%),
-                radial-gradient(circle at 85% 18%, rgba(253, 224, 171, 0.8) 0%, transparent 48%),
-                radial-gradient(circle at 75% 82%, rgba(244, 162, 184, 0.7) 0%, transparent 50%),
-                radial-gradient(circle at 22% 85%, rgba(196, 219, 255, 0.68) 0%, transparent 48%),
-                linear-gradient(145deg, #fff6f3 0%, #fce3e6 50%, #f8d4dc 100%);
-            background-attachment: fixed;
-        }
-
-        .mesh-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(55px);
-            opacity: 0.68;
-            pointer-events: none;
-            z-index: 0;
-            animation: orbDrift 14s ease-in-out infinite alternate;
-        }
-        @keyframes orbDrift {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(28px, -22px) scale(1.12); }
-        }
-
-        /* =========================================================
-           MÀN HÌNH 0: iOS 27 DEPTH LOCK SCREEN & APPLE INTELLIGENCE GLOW
-        ========================================================= */
-        .ios27-lock-clock {
-            font-size: clamp(4.2rem, 15vw, 7.6rem);
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(225, 29, 72, 0.36) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 8px 20px rgba(190, 18, 60, 0.14));
-        }
-
-        .ai-glow-pill {
-            background: var(--ai-gradient);
-            background-size: 250% 250%;
-            animation: aiShift 5s ease infinite;
-            box-shadow: 0 12px 30px -6px rgba(225, 29, 72, 0.28);
-        }
-        @keyframes aiShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .sunburst-aura {
-            position: absolute;
-            width: 460px;
-            height: 460px;
-            border-radius: 50%;
-            background: repeating-conic-gradient(
-                from 0deg,
-                rgba(255, 255, 255, 0.38) 0deg 10deg,
-                transparent 10deg 20deg
-            );
-            mask-image: radial-gradient(circle, black 25%, transparent 68%);
-            -webkit-mask-image: radial-gradient(circle, black 25%, transparent 68%);
-            animation: spinAura 30s linear infinite;
-            pointer-events: none;
-            z-index: 2;
-        }
-        @keyframes spinAura {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .halo-ring {
-            position: absolute;
-            width: 315px;
-            height: 315px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255, 255, 255, 0.7);
-            box-shadow: 0 0 25px rgba(244, 63, 94, 0.22);
-            animation: pulseRing 3.2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
-            pointer-events: none;
-            z-index: 3;
-        }
-        .halo-ring:nth-child(2) { animation-delay: 1.6s; }
-        @keyframes pulseRing {
-            0% { transform: scale(0.94); opacity: 0.9; }
-            100% { transform: scale(1.42); opacity: 0; }
-        }
-
-        .welcome-badge {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 240, 244, 0.34) 100%);
-            backdrop-filter: blur(34px) saturate(215%);
-            -webkit-backdrop-filter: blur(34px) saturate(215%);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            box-shadow:
-                0 28px 60px rgba(190, 24, 93, 0.22),
-                0 0 40px rgba(255, 255, 255, 0.5),
-                inset 0 2px 3px rgba(255, 255, 255, 0.96),
-                inset 0 -3px 8px rgba(244, 63, 94, 0.14);
-            animation: floatSlow 4.5s ease-in-out infinite;
-            overflow: hidden;
-        }
-        .welcome-badge::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -75%;
-            width: 50%;
-            height: 200%;
-            background: linear-gradient(
-                to right,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.78) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: rotate(25deg);
-            animation: badgeShimmer 4.5s infinite;
-            pointer-events: none;
-        }
-        @keyframes badgeShimmer {
-            0%, 40% { left: -75%; }
-            100% { left: 135%; }
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        /* =========================================================
-           TYPOGRAPHY & LIQUID GLASS BUTTONS
-        ========================================================= */
-        .shimmer-gold-rose {
-            background: linear-gradient(120deg, #be123c 15%, #e11d48 38%, #d97706 50%, #e11d48 62%, #be123c 85%);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: textShine 5s linear infinite;
-        }
-        @keyframes textShine {
-            to { background-position: 220% center; }
-        }
-
-        .btn-luxe {
-            background: linear-gradient(135deg, rgba(225, 29, 72, 0.9) 0%, rgba(190, 18, 60, 0.96) 100%);
-            backdrop-filter: blur(18px) saturate(190%);
-            -webkit-backdrop-filter: blur(18px) saturate(190%);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            position: relative;
-            overflow: hidden;
-            box-shadow:
-                0 12px 28px -6px rgba(225, 29, 72, 0.45),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.6);
-            transition: transform 0.35s var(--ios-spring), box-shadow 0.35s ease;
-        }
-        .btn-luxe:hover {
-            transform: scale(1.04) translateY(-1px);
-            box-shadow:
-                0 16px 34px -6px rgba(225, 29, 72, 0.55),
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.75);
-        }
-        .btn-luxe:active {
-            transform: scale(0.95);
-        }
-        .btn-luxe::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-            transform: skewX(-20deg);
-            animation: btnSweep 3.5s infinite;
-        }
-        @keyframes btnSweep {
-            0%, 50% { left: -100%; }
-            100% { left: 160%; }
-        }
-
-        /* =========================================================
-           MÀN HÌNH 1: CONTACT POSTER CÔ GIÁO (SQUIRCLE GLASS)
-        ========================================================= */
-        .teacher-card {
-            border-radius: 36px;
-            animation: cardEntrance 0.85s var(--ios-spring);
-        }
-        @keyframes cardEntrance {
-            from { opacity: 0; transform: translateY(28px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .glass-photo-frame {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.38));
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            border-radius: 24px;
-            padding: 10px 10px 16px 10px;
-            box-shadow:
-                0 16px 36px rgba(136, 19, 55, 0.16),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
-            transition: transform 0.45s var(--ios-spring), box-shadow 0.4s ease;
-            cursor: pointer;
-            position: relative;
-        }
-        .glass-photo-frame:hover {
-            transform: scale(1.05) rotate(0deg) !important;
-            z-index: 40 !important;
-            box-shadow:
-                0 24px 46px rgba(136, 19, 55, 0.24),
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
-        }
-
-        /* =========================================================
-           MÀN HÌNH 2: BẢNG PHẤN LIQUID GLASS & THƯ TRI ÂN
-        ========================================================= */
-        #screen-chalkboard {
-            background:
-                radial-gradient(circle at 20% 25%, #e8d5c4 0%, transparent 45%),
-                radial-gradient(circle at 80% 75%, #c7a689 0%, transparent 50%),
-                linear-gradient(135deg, #cbb096 0%, #8e735b 100%);
-            background-attachment: fixed;
-        }
-
-        .chalkboard-container {
-            border-radius: 34px;
-            position: relative;
-            background-image:
-                radial-gradient(circle at 50% 42%, rgba(45, 95, 76, 0.44) 0%, rgba(12, 26, 22, 0.88) 100%);
-        }
-
-        .chalk-text {
-            color: rgba(255, 245, 247, 0.97);
-            text-shadow:
-                0 0 6px rgba(255,255,255,0.8),
-                0 0 18px rgba(244, 114, 182, 0.5);
-        }
-        .chalk-underline {
-            width: 0;
-            height: 3px;
-            margin: 8px auto 0;
-            border-radius: 999px;
-            background: linear-gradient(90deg, transparent, #fbcfe8, #fde68a, #fbcfe8, transparent);
-            box-shadow: 0 0 12px rgba(253, 230, 138, 0.85);
-            transition: width 1s var(--ios-smooth);
-        }
-        .chalk-underline.drawn { width: min(240px, 60%); }
-
-        .glass-widget-note {
-            background: linear-gradient(135deg, rgba(254, 240, 138, 0.44), rgba(253, 224, 71, 0.24));
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(254, 249, 195, 0.68);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.72);
-            border-radius: 18px;
-        }
-
-        .glow-pulse-btn {
-            animation: btnHalo 2.2s infinite;
-        }
-        @keyframes btnHalo {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65), 0 12px 24px rgba(0,0,0,0.3); }
-            50% { box-shadow: 0 0 0 12px rgba(244, 63, 94, 0), 0 14px 28px rgba(0,0,0,0.35); }
-        }
-
-        /* Phong bì & Thư iOS Glass Sheet */
-        .envelope-wrapper { perspective: 1100px; }
-        .envelope {
-            width: 320px;
-            height: 220px;
-            background: linear-gradient(145deg, rgba(255, 247, 240, 0.94), rgba(245, 228, 214, 0.88));
-            backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            position: relative;
-            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
-            border-radius: 22px;
-            transition: all 0.5s var(--ios-spring);
-        }
-        @media (min-width: 640px) { .envelope { width: 480px; height: 300px; } }
-        .envelope .flap {
-            position: absolute; top: 0; left: 0; right: 0; height: 52%;
-            background: linear-gradient(180deg, #eed8c6, #e2c5ae);
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            transform-origin: top;
-            transition: transform 0.65s var(--ios-smooth) 0.15s, z-index 0.2s ease 0.4s;
-            z-index: 4;
-            border-radius: 22px 22px 0 0;
-        }
-        .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
-        .envelope .pocket {
-            position: absolute; inset: 0;
-            background: linear-gradient(145deg, #fbf0e6, #f1decb);
-            clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
-            z-index: 3;
-            border-radius: 22px;
-        }
-        .letter {
-            position: absolute; left: 4%; right: 4%; bottom: 10px; top: 10px;
-            background: rgba(255, 253, 250, 0.97);
-            backdrop-filter: blur(26px);
-            background-image: repeating-linear-gradient(transparent 0px, transparent 28px, rgba(225, 29, 72, 0.08) 29px);
-            padding: 24px 22px;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-            transition: all 0.75s var(--ios-spring);
-            z-index: 2;
-            opacity: 0;
-            transform: translateY(0);
-            overflow-y: auto;
-        }
-        .envelope.open .letter {
-            opacity: 1;
-            transform: translateY(-155px);
-            height: 430px;
-            z-index: 10;
-            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.35);
-        }
-        @media (min-width: 640px) {
-            .envelope.open .letter { transform: translateY(-175px); height: 470px; }
-        }
-        .wax-seal {
-            position: absolute;
-            top: 46%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 58px; height: 58px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #f43f5e 0%, #9f1239 100%);
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
-            box-shadow:
-                0 8px 20px rgba(159, 18, 57, 0.45),
-                0 0 24px rgba(251, 191, 36, 0.65),
-                inset 0 2px 4px rgba(255, 255, 255, 0.55);
-            display: flex; align-items: center; justify-content: center;
-            color: #fef08a;
-            font-size: 22px;
-            cursor: pointer;
-            z-index: 5;
-            animation: sealPulse 2s infinite;
-        }
-        @keyframes sealPulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.1); }
-        }
-        .envelope.open .wax-seal { display: none; }
-
-        /* =========================================================
-           MÀN HÌNH 3 & 4: iOS 27 SPATIAL PHOTOS MEMORIES
-        ========================================================= */
-        .sky-stage {
-            background: linear-gradient(180deg, #b8d4f8 0%, #f7ced6 44%, #ffe7cc 78%, #f8cbbd 100%);
-            position: relative;
-            isolation: isolate;
-        }
-        .sky-bg {
-            position: fixed; inset: 0; z-index: -3;
-            background:
-                radial-gradient(ellipse at 15% 24%, rgba(255,255,255,.82) 0 6%, transparent 24%),
-                radial-gradient(ellipse at 78% 22%, rgba(255,255,255,.76) 0 8%, transparent 26%),
-                radial-gradient(ellipse at 50% 5%, rgba(255,255,255,.48), transparent 36%),
-                linear-gradient(180deg, #b4d1f7 0%, #edd0e5 38%, #ffe5ca 72%, #f8cdbf 100%);
-            animation: skyPan 24s ease-in-out infinite alternate;
-        }
-        @keyframes skyPan { from { transform: scale(1); } to { transform: scale(1.045); } }
-
-        .sun-ray {
-            position: fixed; inset: -20% -10% auto; height: 85%;
-            background: radial-gradient(ellipse at 50% 85%, rgba(255,250,218,.75), transparent 58%);
-            pointer-events: none; z-index: -1;
-            animation: pulseRay 7s ease-in-out infinite alternate;
-        }
-        @keyframes pulseRay { from { opacity: .55; transform: scale(.96); } to { opacity: .95; transform: scale(1.04); } }
-
-        .horizon-glow {
-            position: fixed; left: 0; right: 0; bottom: 0; height: 17%; z-index: -1;
-            background: linear-gradient(180deg, rgba(255,244,226,.05), rgba(255,249,232,.82));
-            border-top: 1.5px solid rgba(255,255,255,.75);
-        }
-
-        .gallery-title {
-            color: #e11d48;
-            text-shadow: 0 2px 12px rgba(255,255,255,.85);
-            line-height: 1.15;
-        }
-        .gallery-title::after {
-            content: "♡";
-            display: block;
-            width: min(380px, 62vw);
-            margin: 4px auto 0;
-            color: #fb7185;
-            font: 20px 'Be Vietnam Pro', sans-serif;
-            letter-spacing: 12px;
-            border-top: 1.5px solid rgba(251, 113, 133, 0.55);
-            padding-top: 3px;
-        }
-
-        .memory-wall {
-            position: relative;
-            width: min(1180px, 96vw);
-            height: min(55vh, 445px);
-            margin: 0 auto;
-        }
-
-        .memory-photo {
-            position: absolute;
-            width: clamp(114px, 13vw, 186px);
-            padding: 7px 7px 14px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.38) 100%);
-            backdrop-filter: blur(20px) saturate(195%);
-            -webkit-backdrop-filter: blur(20px) saturate(195%);
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            border-radius: 20px;
-            box-shadow:
-                0 12px 28px rgba(96, 67, 69, 0.18),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
-            cursor: pointer;
-            transition: transform 0.4s var(--ios-spring), box-shadow 0.35s ease;
-            transform: rotate(var(--tilt, 0deg));
-            z-index: 2;
-        }
-        .memory-photo img {
-            display: block;
-            width: 100%;
-            height: clamp(78px, 9.2vw, 126px);
-            object-fit: cover;
-            border-radius: 14px;
-            background: #f6e8df;
-        }
-        .memory-photo span {
-            display: block;
-            padding-top: 6px;
-            color: #704e54;
-            text-align: center;
-            font: 600 clamp(11px, 1.05vw, 13.5px) 'Patrick Hand', 'Caveat', cursive;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .member-card span { color: #9f1239; font-weight: 700; }
-        .memory-photo:hover {
-            transform: translateY(-10px) rotate(0deg) scale(1.12);
-            z-index: 30;
-            box-shadow:
-                0 22px 42px rgba(159, 18, 57, 0.25),
-                0 0 22px rgba(255, 255, 255, 0.92),
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
-        }
-
-        .memory-heart {
-            position: absolute;
-            color: #fb7185;
-            font-size: clamp(22px, 2.5vw, 34px);
-            text-shadow: 0 2px 8px rgba(255,255,255,.9);
-            z-index: 1;
-            animation: heartFloat 4s ease-in-out infinite;
-        }
-        @keyframes heartFloat {
-            0%, 100% { transform: translateY(0) rotate(-8deg); }
-            50% { transform: translateY(-8px) rotate(8deg); }
-        }
-
-        /* =========================================================
-           TỐI ƯU GIAO DIỆN ĐIỆN THOẠI (RESPONSIVE iOS MOBILE)
-        ========================================================= */
-        @media (max-width: 640px) {
-            #screen-chalkboard .chalkboard-container {
-                height: auto;
-                min-height: 68vh;
-                padding: 16px 12px;
-                gap: 10px;
-                border-radius: 28px;
-            }
-            .memory-wall {
-                position: relative;
-                width: 100%;
-                height: auto;
-                max-height: none;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-                padding: 8px 4px;
-            }
-            .memory-heart { display: none; }
-            .memory-photo {
-                position: relative !important;
-                left: auto !important;
-                right: auto !important;
-                top: auto !important;
-                width: 100%;
-                padding: 6px 6px 12px;
-                border-radius: 18px;
-                transform: rotate(calc(var(--tilt, 0deg) * 0.4));
-            }
-            .memory-photo img {
-                height: 115px;
-                border-radius: 12px;
-            }
-            .memory-photo span {
-                font-size: 13px;
-            }
-            .gallery-title {
-                font-size: clamp(2.3rem, 9.2vw, 3.5rem);
-            }
-            .dock-item {
-                padding: 8px 11px;
-                font-size: 13px;
-            }
-        }
-
-        /* =========================================================
-           PARTICLES, SPARKS & VIDEO FRAME
-        ========================================================= */
-        .particle {
-            position: fixed;
-            pointer-events: none;
-            animation: floatUp 9s linear infinite;
-            z-index: 5;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(105vh) translateX(0px) scale(0.6) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.85; }
-            50% { transform: translateY(50vh) translateX(22px) scale(1) rotate(180deg); }
-            85% { opacity: 0.8; }
-            100% { transform: translateY(-10vh) translateX(-18px) scale(1.15) rotate(360deg); opacity: 0; }
-        }
-
-        .click-spark {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            font-size: 14px;
-            animation: sparkBurst 0.75s ease-out forwards;
-        }
-        @keyframes sparkBurst {
-            0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(45deg); opacity: 0; }
-        }
-
-        .video-glow-frame {
-            border-radius: 32px;
-        }
-
-        .btn-restart-fw {
-            background: rgba(225, 29, 72, 0.85);
-            backdrop-filter: blur(20px);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
-            transition: transform 0.35s var(--ios-spring);
-        }
-        .btn-restart-fw:hover {
-            background: rgba(225, 29, 72, 0.96);
-            transform: scale(1.05);
-        }
-    </style>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tri Ân Ngày Nhà Giáo Việt Nam 20/11 · kĩ niệm ngày nhà giáo Việt Nam</title>
+<script src=https://cdn.tailwindcss.com></script>
+<link rel=preconnect href=https://fonts.googleapis.com>
+<link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Caveat:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Patrick+Hand&family=Pinyon+Script&display=swap" rel=stylesheet>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css>
+<style>:root{--ios-spring:cubic-bezier(0.32, 1.52, 0.62, 1);--ios-smooth:cubic-bezier(0.22, 1, 0.36, 1);--glass-27-bg:linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.22) 55%, rgba(255, 240, 246, 0.34) 100%);--ai-gradient:linear-gradient(120deg, #ff5f8f, #ff9e5e, #ffd166, #60a5fa, #c084fc, #ff5f8f)}*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}body{font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:hidden;user-select:none;background-color:#141016;margin:0;padding:0;color:#1f1720}.font-chalk{font-family:'Dancing Script','Alex Brush',cursive}.font-handwriting{font-family:'Patrick Hand',Caveat,cursive}.font-calligraphy{font-family:'Great Vibes','Pinyon Script',cursive}.liquid-glass-27{position:relative;background:var(--glass-27-bg);backdrop-filter:blur(34px) saturate(215%);-webkit-backdrop-filter:blur(34px) saturate(215%);border:1px solid rgba(255,255,255,.78);box-shadow:0 24px 52px -12px rgba(136,19,55,.18),0 4px 16px rgba(0,0,0,.05),inset 0 1.5px 1.5px rgba(255,255,255,.96),inset 0 -1.5px 2px rgba(255,228,238,.45)}.spatial-tilt{transform-style:preserve-3d;transition:transform .25s var(--ios-smooth),box-shadow .35s ease;will-change:transform}.spatial-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,50%) var(--my,20%),rgba(255,255,255,.55) 0,rgba(255,255,255,.12) 38%,transparent 70%);opacity:.75;pointer-events:none;z-index:1}.liquid-glass-subtle{background:linear-gradient(135deg,rgba(255,255,255,.48) 0,rgba(255,255,255,.2) 100%);backdrop-filter:blur(22px) saturate(185%);-webkit-backdrop-filter:blur(22px) saturate(185%);border:1px solid rgba(255,255,255,.62);box-shadow:0 10px 28px -8px rgba(136,19,55,.14),inset 0 1px 1px rgba(255,255,255,.88)}.liquid-glass-dark{background:linear-gradient(145deg,rgba(18,34,30,.82) 0,rgba(11,20,21,.9) 100%);backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);border:1px solid rgba(255,255,255,.32);box-shadow:0 32px 68px -15px rgba(0,0,0,.58),inset 0 1.5px 1.5px rgba(255,255,255,.48),inset 0 -1px 2px rgba(255,255,255,.12)}.dynamic-island{background:rgba(15,14,20,.82);backdrop-filter:blur(30px) saturate(220%);-webkit-backdrop-filter:blur(30px) saturate(220%);border:1px solid rgba(255,255,255,.24);box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 1px rgba(255,255,255,.35);transition:all .45s var(--ios-spring)}.dynamic-island.expanded{background:rgba(15,14,20,.92);box-shadow:0 24px 55px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.28),inset 0 1px 1.5px rgba(255,255,255,.4)}.island-expanded{max-height:0;opacity:0;overflow:hidden;padding-top:0!important;padding-bottom:0!important;transition:max-height .45s var(--ios-smooth),opacity .3s ease,padding .35s ease}.dynamic-island.expanded .island-expanded{max-height:220px;opacity:1;padding-top:.5rem!important;padding-bottom:.9rem!important}.island-nav-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.92);font-weight:600;cursor:pointer;transition:all .25s ease}.island-nav-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}.eq-bar{width:2.5px;height:10px;border-radius:999px;background:linear-gradient(to top,#fb7185,#fde047);animation:eqBounce .9s ease-in-out infinite alternate}.eq-bar:nth-child(2){animation-delay:.2s;height:14px}.eq-bar:nth-child(3){animation-delay:.4s;height:8px}.eq-paused .eq-bar{animation-play-state:paused;height:4px!important;opacity:.45}@keyframes eqBounce{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}.island-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.28);transition:all .35s var(--ios-spring);cursor:pointer}.island-dot.active{width:18px;background:linear-gradient(90deg,#fb7185,#fbbf24);box-shadow:0 0 8px rgba(251,113,133,.75)}.ios27-dock{background:linear-gradient(135deg,rgba(255,255,255,.65) 0,rgba(255,255,255,.32) 100%);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(136,19,55,.16),inset 0 1px 1px rgba(255,255,255,.95)}.dock-item{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#881337;transition:all .35s var(--ios-spring);cursor:pointer}.dock-item:hover{background:rgba(255,255,255,.55)}.dock-item.active{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;box-shadow:0 6px 16px rgba(225,29,72,.38)}.ios-home-indicator{width:134px;height:5px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 1px 4px rgba(0,0,0,.14)}.screen{display:none;opacity:0;transform:scale(.96) translateY(12px);transition:opacity .6s var(--ios-smooth),transform .65s var(--ios-spring);width:100%;min-height:100vh;position:relative;overflow:hidden}.screen.active{display:flex;opacity:1;transform:scale(1) translateY(0)}.ios-wallpaper{background:radial-gradient(circle at 15% 20%,rgba(255,182,193,.75) 0,transparent 45%),radial-gradient(circle at 85% 18%,rgba(253,224,171,.8) 0,transparent 48%),radial-gradient(circle at 75% 82%,rgba(244,162,184,.7) 0,transparent 50%),radial-gradient(circle at 22% 85%,rgba(196,219,255,.68) 0,transparent 48%),linear-gradient(145deg,#fff6f3 0,#fce3e6 50%,#f8d4dc 100%);background-attachment:fixed}.mesh-orb{position:absolute;border-radius:50%;filter:blur(55px);opacity:.68;pointer-events:none;z-index:0;animation:orbDrift 14s ease-in-out infinite alternate}@keyframes orbDrift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(28px,-22px) scale(1.12)}}.ios27-lock-clock{font-size:clamp(4.2rem, 15vw, 7.6rem);background:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(225,29,72,.36) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 20px rgba(190, 18, 60, .14))}.ai-glow-pill{background:var(--ai-gradient);background-size:250% 250%;animation:aiShift 5s ease infinite;box-shadow:0 12px 30px -6px rgba(225,29,72,.28)}@keyframes aiShift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}.sunburst-aura{position:absolute;width:460px;height:460px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.38) 0deg 10deg,transparent 10deg 20deg);mask-image:radial-gradient(circle,black 25%,transparent 68%);-webkit-mask-image:radial-gradient(circle,black 25%,transparent 68%);animation:spinAura 30s linear infinite;pointer-events:none;z-index:2}@keyframes spinAura{from{transform:rotate(0)}to{transform:rotate(360deg)}}.halo-ring{position:absolute;width:315px;height:315px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 0 25px rgba(244,63,94,.22);animation:pulseRing 3.2s cubic-bezier(.2,.8,.4,1) infinite;pointer-events:none;z-index:3}.halo-ring:nth-child(2){animation-delay:1.6s}@keyframes pulseRing{0%{transform:scale(.94);opacity:.9}100%{transform:scale(1.42);opacity:0}}.welcome-badge{background:linear-gradient(145deg,rgba(255,255,255,.7) 0,rgba(255,240,244,.34) 100%);backdrop-filter:blur(34px) saturate(215%);-webkit-backdrop-filter:blur(34px) saturate(215%);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 28px 60px rgba(190,24,93,.22),0 0 40px rgba(255,255,255,.5),inset 0 2px 3px rgba(255,255,255,.96),inset 0 -3px 8px rgba(244,63,94,.14);animation:floatSlow 4.5s ease-in-out infinite;overflow:hidden}.welcome-badge::after{content:"";position:absolute;top:-50%;left:-75%;width:50%;height:200%;background:linear-gradient(to right,rgba(255,255,255,0) 0,rgba(255,255,255,.78) 50%,rgba(255,255,255,0) 100%);transform:rotate(25deg);animation:badgeShimmer 4.5s infinite;pointer-events:none}@keyframes badgeShimmer{0%,40%{left:-75%}100%{left:135%}}@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.shimmer-gold-rose{background:linear-gradient(120deg,#be123c 15%,#e11d48 38%,#d97706 50%,#e11d48 62%,#be123c 85%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:textShine 5s linear infinite}@keyframes textShine{to{background-position:220% center}}.btn-luxe{background:linear-gradient(135deg,rgba(225,29,72,.9) 0,rgba(190,18,60,.96) 100%);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);color:#fff;border:1px solid rgba(255,255,255,.5);position:relative;overflow:hidden;box-shadow:0 12px 28px -6px rgba(225,29,72,.45),inset 0 1.5px 1px rgba(255,255,255,.6);transition:transform .35s var(--ios-spring),box-shadow .35s ease}.btn-luxe:hover{transform:scale(1.04) translateY(-1px);box-shadow:0 16px 34px -6px rgba(225,29,72,.55),inset 0 1.5px 1.5px rgba(255,255,255,.75)}.btn-luxe:active{transform:scale(.95)}.btn-luxe::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:btnSweep 3.5s infinite}@keyframes btnSweep{0%,50%{left:-100%}100%{left:160%}}.teacher-card{border-radius:36px;animation:cardEntrance .85s var(--ios-spring)}@keyframes cardEntrance{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}.glass-photo-frame{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.38));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.88);border-radius:24px;padding:10px 10px 16px 10px;box-shadow:0 16px 36px rgba(136,19,55,.16),inset 0 1.5px 1px rgba(255,255,255,.96);transition:transform .45s var(--ios-spring),box-shadow .4s ease;cursor:pointer;position:relative}.glass-photo-frame:hover{transform:scale(1.05) rotate(0)!important;z-index:40!important;box-shadow:0 24px 46px rgba(136,19,55,.24),inset 0 1.5px 1.5px #fff}#screen-chalkboard{background:radial-gradient(circle at 20% 25%,#e8d5c4 0,transparent 45%),radial-gradient(circle at 80% 75%,#c7a689 0,transparent 50%),linear-gradient(135deg,#cbb096 0,#8e735b 100%);background-attachment:fixed}.chalkboard-container{border-radius:34px;position:relative;background-image:radial-gradient(circle at 50% 42%,rgba(45,95,76,.44) 0,rgba(12,26,22,.88) 100%)}.chalk-text{color:rgba(255,245,247,.97);text-shadow:0 0 6px rgba(255,255,255,.8),0 0 18px rgba(244,114,182,.5)}.chalk-underline{width:0;height:3px;margin:8px auto 0;border-radius:999px;background:linear-gradient(90deg,transparent,#fbcfe8,#fde68a,#fbcfe8,transparent);box-shadow:0 0 12px rgba(253,230,138,.85);transition:width 1s var(--ios-smooth)}.chalk-underline.drawn{width:min(240px,60%)}.glass-widget-note{background:linear-gradient(135deg,rgba(254,240,138,.44),rgba(253,224,71,.24));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(254,249,195,.68);box-shadow:0 10px 24px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.72);border-radius:18px}.glow-pulse-btn{animation:btnHalo 2.2s infinite}@keyframes btnHalo{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.65),0 12px 24px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 12px rgba(244,63,94,0),0 14px 28px rgba(0,0,0,.35)}}.envelope-wrapper{perspective:1100px}.envelope{width:320px;height:220px;background:linear-gradient(145deg,rgba(255,247,240,.94),rgba(245,228,214,.88));backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.85);position:relative;box-shadow:0 28px 60px rgba(0,0,0,.45);border-radius:22px;transition:all .5s var(--ios-spring)}@media (min-width:640px){.envelope{width:480px;height:300px}}.envelope .flap{position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(180deg,#eed8c6,#e2c5ae);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s var(--ios-smooth) .15s,z-index .2s ease .4s;z-index:4;border-radius:22px 22px 0 0}.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope .pocket{position:absolute;inset:0;background:linear-gradient(145deg,#fbf0e6,#f1decb);clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%);z-index:3;border-radius:22px}.letter{position:absolute;left:4%;right:4%;bottom:10px;top:10px;background:rgba(255,253,250,.97);backdrop-filter:blur(26px);background-image:repeating-linear-gradient(transparent 0,transparent 28px,rgba(225,29,72,.08) 29px);padding:24px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(0,0,0,.15);transition:all .75s var(--ios-spring);z-index:2;opacity:0;transform:translateY(0);overflow-y:auto}.envelope.open .letter{opacity:1;transform:translateY(-155px);height:430px;z-index:10;box-shadow:0 28px 65px rgba(0,0,0,.35)}@media (min-width:640px){.envelope.open .letter{transform:translateY(-175px);height:470px}}.wax-seal{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f43f5e 0,#9f1239 100%);border:1.5px solid rgba(255,255,255,.65);box-shadow:0 8px 20px rgba(159,18,57,.45),0 0 24px rgba(251,191,36,.65),inset 0 2px 4px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#fef08a;font-size:22px;cursor:pointer;z-index:5;animation:sealPulse 2s infinite}@keyframes sealPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}.envelope.open .wax-seal{display:none}.sky-stage{background:linear-gradient(180deg,#b8d4f8 0,#f7ced6 44%,#ffe7cc 78%,#f8cbbd 100%);position:relative;isolation:isolate}.sky-bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 24%,rgba(255,255,255,.82) 0 6%,transparent 24%),radial-gradient(ellipse at 78% 22%,rgba(255,255,255,.76) 0 8%,transparent 26%),radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.48),transparent 36%),linear-gradient(180deg,#b4d1f7 0,#edd0e5 38%,#ffe5ca 72%,#f8cdbf 100%);animation:skyPan 24s ease-in-out infinite alternate}@keyframes skyPan{from{transform:scale(1)}to{transform:scale(1.045)}}.sun-ray{position:fixed;inset:-20% -10% auto;height:85%;background:radial-gradient(ellipse at 50% 85%,rgba(255,250,218,.75),transparent 58%);pointer-events:none;z-index:-1;animation:pulseRay 7s ease-in-out infinite alternate}@keyframes pulseRay{from{opacity:.55;transform:scale(.96)}to{opacity:.95;transform:scale(1.04)}}.horizon-glow{position:fixed;left:0;right:0;bottom:0;height:17%;z-index:-1;background:linear-gradient(180deg,rgba(255,244,226,.05),rgba(255,249,232,.82));border-top:1.5px solid rgba(255,255,255,.75)}.gallery-title{color:#e11d48;text-shadow:0 2px 12px rgba(255,255,255,.85);line-height:1.15}.gallery-title::after{content:"♡";display:block;width:min(380px,62vw);margin:4px auto 0;color:#fb7185;font:20px 'Be Vietnam Pro',sans-serif;letter-spacing:12px;border-top:1.5px solid rgba(251,113,133,.55);padding-top:3px}.memory-wall{position:relative;width:min(1180px,96vw);height:min(55vh,445px);margin:0 auto}.memory-photo{position:absolute;width:clamp(114px,13vw,186px);padding:7px 7px 14px;background:linear-gradient(145deg,rgba(255,255,255,.76) 0,rgba(255,255,255,.38) 100%);backdrop-filter:blur(20px) saturate(195%);-webkit-backdrop-filter:blur(20px) saturate(195%);border:1px solid rgba(255,255,255,.88);border-radius:20px;box-shadow:0 12px 28px rgba(96,67,69,.18),inset 0 1.5px 1px rgba(255,255,255,.96);cursor:pointer;transition:transform .4s var(--ios-spring),box-shadow .35s ease;transform:rotate(var(--tilt,0deg));z-index:2}.memory-photo img{display:block;width:100%;height:clamp(78px,9.2vw,126px);object-fit:cover;border-radius:14px;background:#f6e8df}.memory-photo span{display:block;padding-top:6px;color:#704e54;text-align:center;font:600 clamp(11px, 1.05vw, 13.5px) 'Patrick Hand',Caveat,cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.member-card span{color:#9f1239;font-weight:700}.memory-photo:hover{transform:translateY(-10px) rotate(0) scale(1.12);z-index:30;box-shadow:0 22px 42px rgba(159,18,57,.25),0 0 22px rgba(255,255,255,.92),inset 0 1.5px 1.5px #fff}.memory-heart{position:absolute;color:#fb7185;font-size:clamp(22px, 2.5vw, 34px);text-shadow:0 2px 8px rgba(255,255,255,.9);z-index:1;animation:heartFloat 4s ease-in-out infinite}@keyframes heartFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-8px) rotate(8deg)}}@media (max-width:640px){#screen-chalkboard .chalkboard-container{height:auto;min-height:68vh;padding:16px 12px;gap:10px;border-radius:28px}.memory-wall{position:relative;width:100%;height:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 4px}.memory-heart{display:none}.memory-photo{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:100%;padding:6px 6px 12px;border-radius:18px;transform:rotate(calc(var(--tilt,0deg) * .4))}.memory-photo img{height:115px;border-radius:12px}.memory-photo span{font-size:13px}.gallery-title{font-size:clamp(2.3rem, 9.2vw, 3.5rem)}.dock-item{padding:8px 11px;font-size:13px}}.particle{position:fixed;pointer-events:none;animation:floatUp 9s linear infinite;z-index:5}@keyframes floatUp{0%{transform:translateY(105vh) translateX(0) scale(.6) rotate(0);opacity:0}15%{opacity:.85}50%{transform:translateY(50vh) translateX(22px) scale(1) rotate(180deg)}85%{opacity:.8}100%{transform:translateY(-10vh) translateX(-18px) scale(1.15) rotate(360deg);opacity:0}}.click-spark{position:fixed;pointer-events:none;z-index:9999;font-size:14px;animation:sparkBurst .75s ease-out forwards}@keyframes sparkBurst{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.15) rotate(45deg);opacity:0}}.video-glow-frame{border-radius:32px}.btn-restart-fw{background:rgba(225,29,72,.85);backdrop-filter:blur(20px);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.65);transition:transform .35s var(--ios-spring)}.btn-restart-fw:hover{background:rgba(225,29,72,.96);transform:scale(1.05)}</style>
 </head>
-<body class="relative">
-
-    <audio id="bg-audio" loop>
-        <source src="op02.mp3" type="audio/mp3">
-    </audio>
-
-    <!-- iOS 27 DYNAMIC ISLAND 2.0 (CÓ THỂ CHẠM ĐỂ MỞ RỘNG) -->
-    <div id="dynamic-island" class="dynamic-island fixed top-3 left-1/2 -translate-x-1/2 z-[100] text-white w-[92vw] max-w-[420px] sm:max-w-[460px] rounded-[28px] overflow-hidden">
-        <!-- Thanh gọn mặc định -->
-        <div id="island-compact" class="px-4 py-2.5 flex items-center justify-between gap-2 cursor-pointer" onclick="toggleDynamicIsland(event)">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div id="island-eq" class="flex items-end gap-[2.5px] h-3.5 shrink-0">
-                    <span class="eq-bar"></span>
-                    <span class="eq-bar"></span>
-                    <span class="eq-bar"></span>
-                </div>
-                <span id="island-label" class="text-xs font-semibold text-white/95 truncate tracking-tight">20/11 · Tri Ân</span>
-            </div>
-
-            <!-- Chỉ báo tiến trình 6 slide -->
-            <div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/10 shrink-0" onclick="event.stopPropagation()">
-                <button onclick="goToScreen('screen-welcome')" class="island-dot active" data-target="screen-welcome" title="Mở đầu"></button>
-                <button onclick="goToScreen('screen-teacher')" class="island-dot" data-target="screen-teacher" title="Cô giáo"></button>
-                <button onclick="goToScreen('screen-chalkboard')" class="island-dot" data-target="screen-chalkboard" title="Bảng phấn"></button>
-                <button onclick="goToScreen('screen-sky')" class="island-dot" data-target="screen-sky" title="Kỷ niệm thầy cô"></button>
-                <button onclick="goToScreen('screen-members')" class="island-dot" data-target="screen-members" title="Kỷ niệm cấp 2"></button>
-                <button onclick="goToScreen('screen-video')" class="island-dot" data-target="screen-video" title="Thước phim"></button>
-            </div>
-
-            <!-- Nút Bật / Tắt nhạc -->
-            <button id="bgm-toggle" class="bg-white/15 hover:bg-white/25 active:scale-95 text-white px-2.5 py-1 rounded-full transition flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer border border-white/20 shrink-0">
-                <i id="bgm-icon" class="fa-solid fa-volume-high text-rose-300"></i>
-                <span id="bgm-status">Mở</span>
-            </button>
-        </div>
-
-        <!-- Bảng điều khiển mở rộng iOS 27 Live Activity -->
-        <div id="island-expanded" class="island-expanded px-4 pb-4 pt-1 border-t border-white/10">
-            <div class="flex items-center justify-between bg-white/10 rounded-2xl p-2.5 mb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-pink-500 to-amber-400 flex items-center justify-center shadow">
-                        <i class="fa-solid fa-music text-white text-sm"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-white leading-tight">Giai Điệu Tri Ân 20/11</p>
-                        <p class="text-[10px] text-white/65">Nhạc nền kỷ niệm · op02.mp3</p>
-                    </div>
-                </div>
-                <button onclick="startFireworks(); closeDynamicIsland();" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-[11px] font-bold text-white shadow hover:opacity-90 active:scale-95 transition cursor-pointer">
-                    <i class="fa-solid fa-sparkles mr-1"></i>Pháo hoa
-                </button>
-            </div>
-
-            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-                <button onclick="goToScreen('screen-welcome'); closeDynamicIsland();" class="island-nav-btn">
-                    <i class="fa-solid fa-lock-open text-rose-300"></i><span>Mở đầu</span>
-                </button>
-                <button onclick="goToScreen('screen-teacher'); closeDynamicIsland();" class="island-nav-btn">
-                    <i class="fa-solid fa-chalkboard-user text-amber-300"></i><span>Cô Trang</span>
-                </button>
-                <button onclick="goToScreen('screen-chalkboard'); closeDynamicIsland();" class="island-nav-btn">
-                    <i class="fa-solid fa-envelope-open-text text-pink-300"></i><span>Bảng & Thư</span>
-                </button>
-                <button onclick="goToScreen('screen-sky'); closeDynamicIsland();" class="island-nav-btn">
-                    <i class="fa-solid fa-images text-sky-300"></i><span>Thầy Cô</span>
-                </button>
-                <button onclick="goToScreen('screen-members'); closeDynamicIsland();" class="island-nav-btn">
-                    <i class="fa-solid fa-users text-emerald-300"></i><span>kĩ niệm</span>
-                </button>
-                <button onclick="goToScreen('screen-video'); closeDynamicIsland();" class="island-nav-btn">
-                    <i class="fa-solid fa-film text-purple-300"></i><span>Thước phim</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MÀN HÌNH 0: iOS 27 DEPTH LOCK SCREEN -->
-    <div id="screen-welcome" class="screen ios-wallpaper active flex-col items-center justify-between pt-20 pb-24 px-4 min-h-screen">
-        <div class="mesh-orb w-80 h-80 bg-rose-300/65 top-8 -left-16"></div>
-        <div class="mesh-orb w-96 h-96 bg-amber-200/65 bottom-12 -right-16" style="animation-delay: -5s;"></div>
-        <div class="mesh-orb w-72 h-72 bg-sky-200/55 top-1/3 right-1/4" style="animation-delay: -9s;"></div>
-        <div id="welcome-particles" class="absolute inset-0 pointer-events-none z-1"></div>
-
-        <!-- Cụm ngày giờ Depth Effect kiểu iOS 27 Lock Screen -->
-        <div class="text-center z-10 mt-1 select-none pointer-events-none">
-            <div class="inline-flex items-center gap-2 liquid-glass-27 px-4 py-1 rounded-full text-xs font-semibold text-rose-900/90 mb-1">
-                <i class="fa-solid fa-sparkles text-[10px] text-amber-500"></i>
-                <span>Thứ Sáu, 20 Tháng 11</span>
-                <span class="opacity-40">|</span>
-                <span class="text-rose-600 font-bold">Kĩ niệm</span>
-            </div>
-            <div class="ios27-lock-clock font-extrabold tracking-tighter leading-none">
-                20:11
-            </div>
-        </div>
-
-        <!-- Huy hiệu kính lỏng trung tâm (đè chiều sâu lên đồng hồ 20:11) -->
-        <div class="relative flex items-center justify-center my-auto -mt-8 sm:-mt-12 z-20">
-            <div class="sunburst-aura"></div>
-            <div class="halo-ring"></div>
-            <div class="halo-ring"></div>
-
-            <div class="welcome-badge spatial-tilt relative w-72 h-72 sm:w-84 sm:h-84 rounded-full flex flex-col items-center justify-center text-center p-6 cursor-pointer z-10" onclick="goToScreen('screen-teacher')">
-                <div class="absolute inset-2.5 border border-white/80 rounded-full pointer-events-none"></div>
-                <div class="w-12 h-12 rounded-2xl liquid-glass-subtle flex items-center justify-center text-rose-500 text-2xl mb-1 shadow-sm">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <h1 class="font-calligraphy text-6xl sm:text-7xl font-bold shimmer-gold-rose my-1 tracking-wider">
-                    20 <span class="text-3xl font-sans text-rose-400 font-light">/</span> 11
-                </h1>
-                <div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-rose-400/80 to-transparent my-1"></div>
-                <p class="font-handwriting text-2xl sm:text-3xl text-rose-900 font-bold tracking-wide">Ngày Nhà Giáo Việt Nam</p>
-                <div class="mt-2 text-rose-500 animate-bounce">
-                    <svg class="w-7 h-7 mx-auto fill-current drop-shadow" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                </div>
-            </div>
-        </div>
-
-        <!-- Nút mở khóa viền sáng Apple Intelligence -->
-        <div class="text-center cursor-pointer z-20 w-full flex flex-col items-center" onclick="goToScreen('screen-teacher')">
-            <div class="ai-glow-pill p-[2px] rounded-full transition transform hover:scale-105 active:scale-95">
-                <div class="liquid-glass-27 px-6 py-3 rounded-full inline-flex items-center gap-3">
-                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white flex items-center justify-center text-xs shadow">
-                        <i class="fa-solid fa-hand-pointer"></i>
-                    </span>
-                    <div class="text-left">
-                        <p class="text-[10px] uppercase tracking-wider text-rose-600 font-bold">Spatial Memory · 20/11</p>
-                        <p class="font-handwriting text-xl sm:text-2xl text-rose-950 font-bold leading-none">Chạm để mở khóa kỷ niệm ♡</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MÀN HÌNH 1: GIỚI THIỆU CÔ GIÁO (iOS 27 SPATIAL CONTACT POSTER) -->
-    <div id="screen-teacher" class="screen ios-wallpaper flex-col items-center justify-center pt-20 pb-24 px-4 sm:px-8 min-h-screen">
-        <div class="mesh-orb w-96 h-96 bg-pink-300/60 top-16 right-10"></div>
-        <div class="mesh-orb w-80 h-80 bg-rose-200/70 bottom-12 left-8" style="animation-delay: -4s;"></div>
-        <div id="teacher-particles" class="absolute inset-0 pointer-events-none"></div>
-
-        <div class="liquid-glass-27 spatial-tilt teacher-card relative max-w-3xl w-full p-6 sm:p-10 z-20 flex flex-col md:flex-row items-center gap-6 sm:gap-10 my-auto">
-            <div class="absolute -top-3.5 -left-3.5 bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg border border-white/70">
-                <i class="fa-solid fa-heart"></i>
-            </div>
-
-            <div class="shrink-0">
-                <div class="glass-photo-frame transform -rotate-2 w-52 sm:w-56" onclick="openLightbox('cotrang.jpg', 'Cô giáo kính yêu của chúng em ♡')">
-                    <img src="cotrang.jpg" class="w-full h-56 sm:h-60 object-cover rounded-[18px]" alt="Ảnh cô giáo">
-                    <p class="font-chalk text-center text-rose-800 text-lg sm:text-xl mt-2.5 font-bold whitespace-nowrap">Cô Đào Thị Huyền Trang ♡</p>
-                </div>
-            </div>
-
-            <div class="text-center md:text-left flex-1">
-                <span class="inline-flex items-center gap-1.5 liquid-glass-subtle text-rose-700 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-2">
-                    <i class="fa-solid fa-sparkles text-amber-500"></i> Giáo viên chủ nhiệm
-                </span>
-                <h2 class="font-calligraphy text-5xl sm:text-6xl shimmer-gold-rose mb-1 leading-tight py-1">Cô Đào Thị Huyền Trang</h2>
-                <p class="text-xs sm:text-sm text-amber-900/90 font-semibold mb-4">
-                    <i class="fa-solid fa-book-open mr-1.5 text-rose-500"></i> Môn giảng dạy: Ngữ Văn
-                </p>
-
-                <div class="liquid-glass-subtle border-l-4 border-l-rose-500 p-4 rounded-2xl mb-6">
-                    <p class="text-sm sm:text-base text-rose-900 font-semibold leading-relaxed">
-                        "Một cô giáo giỏi giống như ngọn nến – thắp sáng tương lai của bao thế hệ bằng chính sự hy sinh thầm lặng của mình."
-                    </p>
-                    <p class="text-xs sm:text-sm text-neutral-700 mt-2 leading-relaxed">
-                        Cảm ơn cô đã luôn dịu dàng lắng nghe, bao dung cho những lần nghịch ngợm và dìu dắt tập thể lớp chúng em trưởng thành từng ngày.
-                    </p>
-                </div>
-
-                <div class="flex justify-center md:justify-end">
-                    <button onclick="goToScreen('screen-chalkboard')" class="btn-luxe text-sm font-semibold px-8 py-3.5 rounded-full flex items-center gap-2.5 cursor-pointer z-50">
-                        <span>Tiếp tục</span> <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MÀN HÌNH 2: BẢNG PHẤN KÍNH LỎNG & THƯ -->
-    <div id="screen-chalkboard" class="screen flex-col justify-center items-center pt-20 pb-24 px-3 sm:px-6 min-h-screen">
-        <div class="liquid-glass-dark chalkboard-container w-full max-w-5xl h-[70vh] sm:h-[73vh] flex flex-col justify-between p-4 sm:p-8 my-auto overflow-hidden">
-            <div id="chalk-dust-container" class="absolute inset-0 pointer-events-none z-5"></div>
-
-            <!-- Widget Note kính vàng góc trái -->
-            <div class="glass-widget-note relative sm:absolute top-0 left-0 sm:top-5 sm:left-5 px-3 py-2 text-amber-100 w-24 sm:w-28 text-center pointer-events-none z-10 self-start">
-                <span class="font-handwriting text-lg sm:text-xl font-bold block text-amber-200">20/11 ♡</span>
-                <span class="text-[9px] sm:text-[10px] text-amber-100/80 uppercase tracking-widest block">Kĩ niệm</span>
-            </div>
-
-            <div class="absolute top-5 right-6 text-white/45 pointer-events-none hidden sm:block text-right">
-                <i class="fa-solid fa-paper-plane text-2xl mb-1 text-rose-300/60 transform -rotate-12 block"></i>
-                <div class="text-sm font-handwriting text-pink-200/75">tri ân thầy cô...</div>
-            </div>
-
-            <!-- Khu vực chữ phấn ở giữa -->
-            <div class="my-auto text-center px-2 sm:px-36 z-10">
-                <div id="chalk-line-1" class="chalk-text font-chalk text-4xl sm:text-7xl md:text-8xl text-pink-200 min-h-[52px] sm:min-h-[105px]"></div>
-                <div id="chalk-line-2" class="chalk-text font-chalk text-3xl sm:text-6xl md:text-7xl text-white mt-1 sm:mt-2 min-h-[48px] sm:min-h-[85px]"></div>
-                <div id="chalk-line-3" class="chalk-text font-handwriting text-3xl sm:text-5xl text-rose-300 font-bold mt-1 sm:mt-3 min-h-[36px]"></div>
-                <div id="chalk-underline" class="chalk-underline"></div>
-            </div>
-
-            <!-- Cụm 3 ảnh Widget kính nổi -->
-            <div class="flex flex-row justify-center items-center gap-2.5 sm:block z-20 my-2 sm:my-0">
-                <div class="sm:absolute sm:left-6 sm:top-24 flex flex-row sm:flex-col gap-2.5 sm:gap-5">
-                    <div class="glass-photo-frame transform -rotate-3 sm:-rotate-6 w-24 sm:w-36 !p-1.5 sm:!p-2 !rounded-[18px]" onclick="openLightbox('anh03.jpg', 'Những ngày bên nhau ♡')">
-                        <img src="anh03.jpg" class="w-full h-16 sm:h-24 object-cover rounded-[12px]" alt="Kỷ niệm">
-                        <p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1 font-bold truncate">Những ngày bên nhau ♡</p>
-                    </div>
-                    <div class="glass-photo-frame transform rotate-2 sm:rotate-3 w-24 sm:w-36 !p-1.5 sm:!p-2 !rounded-[18px]" onclick="openLightbox('anh01.jpg', 'Một thời áo trắng ♡')">
-                        <img src="anh01.jpg" class="w-full h-16 sm:h-24 object-cover rounded-[12px]" alt="Lớp học">
-                        <p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1 font-bold truncate">Một thời áo trắng ♡</p>
-                    </div>
-                </div>
-                <div class="sm:absolute sm:right-6 sm:top-24">
-                    <div class="glass-photo-frame transform -rotate-2 sm:rotate-6 w-24 sm:w-36 !p-1.5 sm:!p-2 !rounded-[18px]" onclick="openLightbox('anh02.jpg', 'Thanh xuân của chúng mình')">
-                        <img src="anh02.jpg" class="w-full h-16 sm:h-24 object-cover rounded-[12px]" alt="Thanh xuân">
-                        <p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1 font-bold truncate">Thanh xuân của chúng mình</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nút mở thư Liquid Glass -->
-            <div class="text-center z-20 pt-2 pb-1">
-                <button id="btn-open-envelope" class="hidden opacity-0 glow-pulse-btn btn-luxe font-handwriting text-xl sm:text-2xl px-8 py-2.5 rounded-full items-center gap-3 mx-auto cursor-pointer">
-                    <i class="fa-solid fa-envelope-open-text text-amber-300"></i> <span>Mở thư tri ân</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ENVELOPE MODAL (iOS 27 GLASS SHEET) -->
-    <div id="envelope-modal" class="fixed inset-0 bg-black/65 backdrop-blur-2xl z-[110] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-500">
-        <div class="envelope-wrapper relative">
-            <div id="envelope" class="envelope">
-                <div class="flap"></div>
-                <div id="wax-seal" class="wax-seal" onclick="openLetter()"><i class="fa-solid fa-heart"></i></div>
-                <div class="pocket"></div>
-                <div id="letter-content" class="letter flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-handwriting text-2xl sm:text-3xl font-bold text-rose-800 border-b border-rose-200/80 pb-2 mb-3">Kính gửi thầy cô,</h3>
-                        <p class="font-handwriting text-xl sm:text-2xl text-neutral-800 leading-relaxed space-y-2">
-                            Nhân ngày <strong class="text-rose-700">Nhà giáo Việt Nam 20/11</strong>, chúng em kính chúc thầy cô luôn mạnh khỏe, hạnh phúc và luôn tràn đầy niềm vui trong sự nghiệp trồng người.<br><br>
-                            Cảm ơn thầy cô đã luôn tận tâm dạy dỗ, kiên nhẫn uốn nắn và đồng hành cùng chúng em trên hành trình trưởng thành. Những lời thầy cô giảng dạy sẽ mãi là hành trang quý giá theo chúng em suốt cuộc đời.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-rose-100 flex flex-col items-end pb-1">
-                        <p class="font-handwriting text-2xl text-rose-800 font-bold mb-2">Học trò của thầy cô ♡</p>
-                        <button onclick="closeEnvelopeModal(); goToScreen('screen-sky');" class="btn-luxe text-sm font-semibold px-7 py-3 rounded-full flex items-center gap-2 cursor-pointer z-50">
-                            <span>Tiếp tục</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <p id="seal-hint" class="text-white/95 liquid-glass-subtle !bg-white/15 px-5 py-2 rounded-full font-handwriting text-xl mt-6 animate-pulse">Chạm vào dấu sáp trái tim để mở thư nhé ♡</p>
-        <button onclick="closeEnvelopeModal()" class="fixed top-6 right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg cursor-pointer transition"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-
-    <!-- MÀN HÌNH 3: BỨC TƯỜNG KỶ NIỆM (iOS 27 SPATIAL MEMORIES) -->
-    <div id="screen-sky" class="screen sky-stage flex-col items-center justify-between pt-20 pb-24 px-3 sm:px-6 min-h-screen">
-        <div class="sky-bg"></div><div class="sun-ray"></div><div class="horizon-glow"></div>
-        <canvas id="sky-canvas" class="absolute inset-0 pointer-events-none z-10"></canvas>
-
-        <header class="relative z-20 text-center mt-2">
-            <h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl md:text-8xl">Ngày nhà giáo Việt Nam</h2>
-            <p class="font-handwriting text-xl sm:text-3xl text-rose-800/90 mt-1 font-bold tracking-widest">Lưu giữ những khoảnh khắc thanh xuân · 20 / 11</p>
-        </header>
-
-        <main class="relative z-20 my-auto w-full flex justify-center items-center py-4">
-            <div class="memory-wall">
-                <span class="memory-heart" style="left:4%;top:53%">♡</span><span class="memory-heart" style="left:21%;top:20%;animation-delay:.7s">♡</span>
-                <span class="memory-heart" style="left:48%;top:42%;animation-delay:1.3s">♡</span><span class="memory-heart" style="right:19%;top:18%;animation-delay:.4s">♡</span>
-
-                <div class="memory-photo" style="left:2%;top:15%;--tilt:-7deg" onclick="openLightbox(this.querySelector('img').src, 'Những ngày bên nhau ♡')">
-                    <img src="anh04.jpg" alt="Kỷ niệm"><span>Những ngày bên nhau ♡</span>
-                </div>
-                <div class="memory-photo" style="left:14%;top:3%;--tilt:6deg" onclick="openLightbox(this.querySelector('img').src, 'Một thời áo trắng ♡')">
-                    <img src="anh05.jpg" alt="Lớp học"><span>Một thời áo trắng ♡</span>
-                </div>
-                <div class="memory-photo" style="left:10%;top:55%;--tilt:4deg" onclick="openLightbox(this.querySelector('img').src, 'Thanh xuân rực rỡ')">
-                    <img src="anh06.jpg" alt="Bạn bè"><span>Thanh xuân rực rỡ</span>
-                </div>
-                <div class="memory-photo" style="left:25%;top:28%;--tilt:-4deg" onclick="openLightbox(this.querySelector('img').src, 'Kỷ niệm không quên')">
-                    <img src="anh07.jpg" alt="Kỷ niệm lớp"><span>Kỷ niệm không quên</span>
-                </div>
-                <div class="memory-photo" style="left:29%;top:65%;--tilt:7deg" onclick="openLightbox(this.querySelector('img').src, 'Ngày tháng thân thương')">
-                    <img src="anh08.jpg" alt="Học sinh"><span>Ngày tháng thân thương</span>
-                </div>
-                <div class="memory-photo" style="left:37%;top:8%;--tilt:-5deg" onclick="openLightbox(this.querySelector('img').src, 'Nụ cười học trò')">
-                    <img src="anh09.jpg" alt="Trong lớp học"><span>Nụ cười học trò</span>
-                </div>
-                <div class="memory-photo" style="left:43%;top:53%;--tilt:5deg" onclick="openLightbox(this.querySelector('img').src, 'Mãi nhớ thầy cô')">
-                    <img src="anh010.jpg" alt="Thầy cô"><span>Mãi nhớ thầy cô</span>
-                </div>
-                <div class="memory-photo" style="left:52%;top:19%;--tilt:4deg" onclick="openLightbox(this.querySelector('img').src, 'Một chặng đường đẹp')">
-                    <img src="anh019.jpg" alt="Bạn bè"><span>Một chặng đường đẹp</span>
-                </div>
-                <div class="memory-photo" style="left:59%;top:62%;--tilt:-6deg" onclick="openLightbox(this.querySelector('img').src, 'Tháng năm rực rỡ')">
-                    <img src="anh012.jpg" alt="Kỷ niệm"><span>Tháng năm rực rỡ</span>
-                </div>
-                <div class="memory-photo" style="left:68%;top:7%;--tilt:-3deg" onclick="openLightbox(this.querySelector('img').src, 'Bên mái trường xưa')">
-                    <img src="anh018.jpg" alt="Mái trường"><span>Bên mái trường xưa</span>
-                </div>
-                <div class="memory-photo" style="left:75%;top:37%;--tilt:6deg" onclick="openLightbox(this.querySelector('img').src, 'Chúng mình của năm ấy')">
-                    <img src="anh014.jpg" alt="Tập thể"><span>Chúng mình của năm ấy</span>
-                </div>
-                <div class="memory-photo" style="right:1%;top:12%;--tilt:5deg" onclick="openLightbox(this.querySelector('img').src, 'Cùng nhau trưởng thành')">
-                    <img src="anh015.jpg" alt="Lớp học vui vẻ"><span>Cùng nhau trưởng thành</span>
-                </div>
-                <div class="memory-photo" style="right:4%;top:62%;--tilt:-4deg" onclick="openLightbox(this.querySelector('img').src, 'Tri ân thầy cô')">
-                    <img src="anh020.jpg" alt="Tri ân thầy cô"><span>Tri ân thầy cô ♡</span>
-                </div>
-            </div>
-        </main>
-
-        <footer class="relative z-20 text-center flex flex-col items-center gap-3">
-            <div class="liquid-glass-27 px-5 py-2 rounded-full">
-                <p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">Cảm ơn thầy cô vì đã viết nên những trang thanh xuân đẹp nhất ♡</p>
-            </div>
-            <button onclick="goToScreen('screen-members')" class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer z-50">
-                <span>Kỷ niệm đẹp năm cấp 2</span> <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </footer>
-    </div>
-
-    <!-- MÀN HÌNH 4: KỶ NIỆM CẤP 2 (iOS 27 SPATIAL ALBUM) -->
-    <div id="screen-members" class="screen sky-stage flex-col items-center justify-between pt-20 pb-24 px-3 sm:px-6 min-h-screen">
-        <div class="sky-bg"></div><div class="sun-ray"></div><div class="horizon-glow"></div>
-        <canvas id="members-canvas" class="absolute inset-0 pointer-events-none z-10"></canvas>
-
-        <header class="relative z-20 text-center mt-2">
-            <h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl md:text-8xl">Những Kĩ Niệm Đẹp Vào Năm Cấp 2</h2>
-            <p class="font-handwriting text-xl sm:text-3xl text-rose-800/90 mt-1 font-bold tracking-widest">Những mảnh ghép tạo nên thanh xuân rực rỡ ♡</p>
-        </header>
-
-        <main class="relative z-20 my-auto w-full flex justify-center items-center py-4">
-            <div class="memory-wall">
-                <span class="memory-heart" style="left:5%;top:50%">♡</span><span class="memory-heart" style="left:22%;top:18%;animation-delay:.6s">♡</span><span class="memory-heart" style="left:49%;top:40%;animation-delay:1.2s">♡</span>
-
-                <div class="memory-photo member-card" style="left:2%;top:14%;--tilt:-6deg" onclick="openLightbox(this.querySelector('img').src, 'Chào cờ — Nghi thức được thực hiện vào mỗi thứ 2 hàng tuần')">
-                    <img src="anhchaocothu2.jpg" alt="ảnh chào cờ"><span>Chào cờ · Trang Nghiêm</span>
-                </div>
-                <div class="memory-photo member-card" style="left:14%;top:3%;--tilt:5deg" onclick="openLightbox(this.querySelector('img').src, 'Tập thể 9.6 — Những khoẳng khắc tươi đẹp')">
-                    <img src="anhdichoi.jpg" alt="Đi chơi cuối năm"><span>Kĩ niệm · Đi chơi cuối năm</span>
-                </div>
-                <div class="memory-photo member-card" style="left:10%;top:55%;--tilt:4deg" onclick="openLightbox(this.querySelector('img').src, 'Thục Quyên — Người Hóa trang')">
-                    <img src="anhhoatrangma.jpg" alt="Halloween"><span>Kĩ niệm halowwin · Nhớ</span>
-                </div>
-                <div class="memory-photo member-card" style="left:25%;top:28%;--tilt:-4deg" onclick="openLightbox(this.querySelector('img').src, '20/10 — Kĩ niệm cô Trang với tập thể trong lớp')">
-                    <img src="anhtapthe.jpg" alt="Tập thể 20/10"><span>Kĩ niệm 20/10 · Cô Trang với học sinh</span>
-                </div>
-                <div class="memory-photo member-card" style="left:29%;top:65%;--tilt:7deg" onclick="openLightbox(this.querySelector('img').src, 'Chụp làm kĩ niệm và bị cô Trang Phát hiện')">
-                    <img src="aodabong.jpg" alt="Áo đá bóng"><span>Aó đá bóng</span>
-                </div>
-                <div class="memory-photo member-card" style="left:37%;top:8%;--tilt:-5deg" onclick="openLightbox(this.querySelector('img').src, 'Kĩ niệm 20/10 cùng lớp 9.6 và cô Trang')">
-                    <img src="tapthe966.jpg" alt="20/10"><span>Kĩ niệm 20/10</span>
-                </div>
-                <div class="memory-photo member-card" style="left:43%;top:53%;--tilt:5deg" onclick="openLightbox(this.querySelector('img').src, 'Hội nghị viên chức')">
-                    <img src="anh07.jpg" alt="Hội Nghị"><span>Hội nghị ở trường</span>
-                </div>
-                <div class="memory-photo member-card" style="left:52%;top:19%;--tilt:4deg" onclick="openLightbox(this.querySelector('img').src, 'Hội Nghị Viên Chức')">
-                    <img src="anh08.jpg" alt="Hội Nghị"><span>Hội Nghị · Viên Chức</span>
-                </div>
-                <div class="memory-photo member-card" style="left:59%;top:62%;--tilt:-6deg" onclick="openLightbox(this.querySelector('img').src, 'Thầy cô tặng quà trung thu cho các bạn nhỏ')">
-                    <img src="anh09.jpg" alt="Trung Thu"><span>Thầy cô tặng quà trung thu tặng các bạn nhỏ</span>
-                </div>
-                <div class="memory-photo member-card" style="left:68%;top:7%;--tilt:-3deg" onclick="openLightbox(this.querySelector('img').src, 'Họp Viên chức — Thầy cô trang nghiêm')">
-                    <img src="anh010.jpg" alt="Thầy cô"><span>Thầy Cô Trang Nghiêm làm lễ</span>
-                </div>
-                <div class="memory-photo member-card" style="left:75%;top:37%;--tilt:6deg" onclick="openLightbox(this.querySelector('img').src, 'lễ kĩ niệm năm truyền thống ngành giáo dục')">
-                    <img src="anhtapthedaunam.jpg" alt="Lễ Kĩ Niệm"><span>Lễ Kỉ Niệm</span>
-                </div>
-                <div class="memory-photo member-card" style="right:1%;top:12%;--tilt:5deg" onclick="openLightbox(this.querySelector('img').src, 'Thầy cô chụp tập thể với nhau')">
-                    <img src="anhtapthetruong.jpg" alt="Kĩ niệm"><span>Kĩ niệm thầy cô</span>
-                </div>
-                <div class="memory-photo member-card" style="right:4%;top:62%;--tilt:-4deg" onclick="openLightbox(this.querySelector('img').src, 'Buỗi chào cờ khai giảng đầu năm')">
-                    <img src="anh015.jpg" alt="Khai giảng"><span>Khai giảng đầu năm</span>
-                </div>
-            </div>
-        </main>
-
-        <footer class="relative z-20 text-center flex flex-col items-center gap-3">
-            <div class="liquid-glass-27 px-5 py-2 rounded-full">
-                <p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">Mãi là một tập thể đoàn kết dưới mái nhà chung của cô ♡</p>
-            </div>
-            <button onclick="goToScreen('screen-video')" class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer z-50">
-                <span>Tiếp tục: Xem thước phim Kỷ Niệm</span> <i class="fa-solid fa-play"></i>
-            </button>
-        </footer>
-    </div>
-
-    <!-- MÀN HÌNH 5: VIDEO & PHÁO HOA & FOOTER -->
-    <div id="screen-video" class="screen ios-wallpaper flex-col items-center justify-between pt-20 pb-24 px-4 sm:px-8 min-h-screen">
-        <div class="mesh-orb w-96 h-96 bg-rose-300/60 top-12 left-10"></div>
-        <div class="mesh-orb w-80 h-80 bg-amber-200/65 bottom-16 right-10"></div>
-        <div id="video-particles" class="absolute inset-0 pointer-events-none"></div>
-
-        <div class="w-full max-w-4xl flex flex-col items-center my-auto z-20">
-            <h2 class="font-calligraphy text-5xl sm:text-7xl shimmer-gold-rose mb-5 drop-shadow-sm text-center py-1">Thước Phim Kỷ Niệm</h2>
-
-            <div class="liquid-glass-27 video-glow-frame relative w-full p-3 sm:p-4">
-                <video id="tribute-video" class="w-full aspect-video rounded-[22px] shadow-lg bg-black" controls>
-                    <source src="giaovien2.mp4" type="video/mp4">
-                    Kĩ niệm cuối năm.
-                </video>
-            </div>
-
-            <p class="font-handwriting text-xl sm:text-2xl text-rose-800 mt-4 text-center font-semibold">Hãy xem đến hết video để nhận một bất ngờ nhé ♡</p>
-
-            <button onclick="startFireworks()" class="btn-luxe mt-3 px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> <span>Bắn pháo hoa chúc mừng</span>
-            </button>
-        </div>
-
-        <!-- Canvas chứa pháo hoa -->
-        <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-40 opacity-0 transition-opacity duration-1000"></canvas>
-
-        <!-- Thông điệp sau cùng -->
-        <div id="fireworks-msg" class="fixed inset-0 flex flex-col items-center justify-center pointer-events-none opacity-0 transition-opacity duration-1000 z-50 px-4">
-            <div class="liquid-glass-dark !bg-black/50 px-8 py-10 rounded-[36px] text-center max-w-2xl">
-                <h1 class="font-calligraphy text-6xl sm:text-8xl text-white drop-shadow-[0_0_25px_rgba(255,100,150,0.95)]">
-                    Cảm ơn Thầy Cô <br><span class="text-4xl sm:text-6xl font-handwriting mt-3 block text-amber-200">Mãi Mãi Một Tình Yêu ♡</span>
-                </h1>
-                <button onclick="resetApp()" class="btn-restart-fw mt-8 pointer-events-auto px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer mx-auto">
-                    <i class="fa-solid fa-rotate-left"></i> Xem lại từ đầu
-                </button>
-            </div>
-        </div>
-
-        <footer class="w-full max-w-4xl liquid-glass-27 text-rose-800 py-5 px-4 text-center mt-10 z-20 rounded-[28px] flex flex-col items-center">
-            <h2 class="font-calligraphy text-3xl font-bold mb-1 text-rose-700">Liên hệ</h2>
-            <p class="font-handwriting text-xl">Email: ngotrananhtuan906@gmail.com</p>
-            <p class="text-xs text-neutral-600 mt-2">designed by Ngô Tuấn</p>
-        </footer>
-    </div>
-
-    <!-- iOS 27 FLOATING GLASS DOCK & HOME INDICATOR -->
-    <nav class="ios27-dock-wrapper fixed bottom-2 left-1/2 -translate-x-1/2 z-[95] flex flex-col items-center gap-2 pointer-events-none">
-        <div class="ios27-dock pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 rounded-full">
-            <button onclick="goToScreen('screen-welcome')" class="dock-item active" data-target="screen-welcome" title="Mở đầu">
-                <i class="fa-solid fa-house"></i>
-                <span class="hidden sm:inline">Mở đầu</span>
-            </button>
-            <button onclick="goToScreen('screen-teacher')" class="dock-item" data-target="screen-teacher" title="Cô giáo">
-                <i class="fa-solid fa-heart"></i>
-                <span class="hidden sm:inline">Cô giáo</span>
-            </button>
-            <button onclick="goToScreen('screen-chalkboard')" class="dock-item" data-target="screen-chalkboard" title="Bảng & Thư">
-                <i class="fa-solid fa-envelope"></i>
-                <span class="hidden sm:inline">Thư</span>
-            </button>
-            <button onclick="goToScreen('screen-sky')" class="dock-item" data-target="screen-sky" title="Kỷ niệm 20/11">
-                <i class="fa-solid fa-images"></i>
-                <span class="hidden sm:inline">20/11</span>
-            </button>
-            <button onclick="goToScreen('screen-members')" class="dock-item" data-target="screen-members" title="Cấp 2">
-                <i class="fa-solid fa-user-group"></i>
-                <span class="hidden sm:inline">Cấp 2</span>
-            </button>
-            <button onclick="goToScreen('screen-video')" class="dock-item" data-target="screen-video" title="Video">
-                <i class="fa-solid fa-film"></i>
-                <span class="hidden sm:inline">Video</span>
-            </button>
-        </div>
-        <div class="ios-home-indicator"></div>
-    </nav>
-
-    <!-- MODAL LIGHTBOX ẢNH (iOS 27 GLASS PREVIEW) -->
-    <div id="photo-lightbox" class="fixed inset-0 bg-rose-950/25 backdrop-blur-2xl z-[120] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" onclick="if(event.target === this) closeLightbox()">
-        <div class="relative max-w-3xl w-full p-3 sm:p-4 rounded-[30px] border border-white/90 shadow-[0_25px_60px_rgba(136,19,55,0.25)]" style="background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 244, 247, 0.88)); backdrop-filter: blur(30px);">
-            <img id="lightbox-img" src="" class="w-full max-h-[74vh] object-contain rounded-[20px] shadow-sm" alt="Chi tiết ảnh">
-            <p id="lightbox-caption" class="font-handwriting text-center text-2xl sm:text-3xl text-rose-900 font-bold mt-3"></p>
-            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 bg-rose-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg border border-white/80 hover:bg-rose-700 active:scale-90 transition cursor-pointer z-50"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-    </div>
-
-    <script>
-        const bgAudio = document.getElementById('bg-audio');
-        const islandEq = document.getElementById('island-eq');
-        const dynamicIsland = document.getElementById('dynamic-island');
-        let isMuted = false;
-
-        /* =========================================================
-           iOS 27 DYNAMIC ISLAND 2.0 (MỞ RỘNG / THU GỌN)
-        ========================================================= */
-        function toggleDynamicIsland(e) {
-            if (e) e.stopPropagation();
-            if (dynamicIsland) {
-                dynamicIsland.classList.toggle('expanded');
-            }
-        }
-
-        function closeDynamicIsland() {
-            if (dynamicIsland) {
-                dynamicIsland.classList.remove('expanded');
-            }
-        }
-
-        document.addEventListener('click', (e) => {
-            if (dynamicIsland && !dynamicIsland.contains(e.target)) {
-                closeDynamicIsland();
-            }
-        });
-
-        /* =========================================================
-           QUẢN LÝ ÂM THANH NỀN
-        ========================================================= */
-        function updateAudioUI(playing) {
-            const statusEl = document.getElementById('bgm-status');
-            const iconEl = document.getElementById('bgm-icon');
-            if (playing) {
-                if (statusEl) statusEl.innerText = "Mở";
-                if (iconEl) iconEl.className = "fa-solid fa-volume-high text-rose-300";
-                if (islandEq) islandEq.classList.remove('eq-paused');
-            } else {
-                if (statusEl) statusEl.innerText = "Tắt";
-                if (iconEl) iconEl.className = "fa-solid fa-volume-xmark text-white/50";
-                if (islandEq) islandEq.classList.add('eq-paused');
-            }
-        }
-
-        if (bgAudio) {
-            updateAudioUI(false);
-            document.addEventListener('click', function () {
-                if (bgAudio.paused && !isMuted) {
-                    bgAudio.play().then(() => updateAudioUI(true)).catch(e => console.log(e));
-                }
-            }, { once: true });
-        }
-
-        const bgmToggle = document.getElementById('bgm-toggle');
-        if (bgmToggle) {
-            bgmToggle.addEventListener('click', function (e) {
-                e.stopPropagation();
-                isMuted = !isMuted;
-                if (isMuted) {
-                    if (bgAudio) bgAudio.pause();
-                    updateAudioUI(false);
-                } else {
-                    if (bgAudio) bgAudio.play().then(() => updateAudioUI(true)).catch(e => console.log(e));
-                }
-            });
-        }
-
-        /* =========================================================
-           iOS 27 SPATIAL 3D TILT & SPECULAR LIGHT REFLECTION
-        ========================================================= */
-        document.querySelectorAll('.spatial-tilt').forEach(card => {
-            card.addEventListener('pointermove', (e) => {
-                if (e.pointerType !== 'mouse') return;
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const mx = ((x / rect.width) * 100).toFixed(1) + '%';
-                const my = ((y / rect.height) * 100).toFixed(1) + '%';
-                const rotateY = ((x / rect.width) - 0.5) * 9;
-                const rotateX = (0.5 - (y / rect.height)) * 9;
-
-                card.style.setProperty('--mx', mx);
-                card.style.setProperty('--my', my);
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.015)`;
-            });
-
-            card.addEventListener('pointerleave', () => {
-                card.style.transform = '';
-            });
-        });
-
-        /* =========================================================
-           HIỆU ỨNG HẠT LƠ LỬNG & TIA SÁNG CHẠM MÀN HÌNH
-        ========================================================= */
-        function createFloatingHearts(containerId, count = 18) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            const icons = [
-                '<i class="fa-solid fa-heart text-rose-400/45"></i>',
-                '<i class="fa-solid fa-spa text-pink-400/50"></i>',
-                '<i class="fa-solid fa-sparkles text-amber-400/55"></i>',
-                '<span class="inline-block w-2.5 h-2.5 rounded-full bg-white/80 shadow-[0_0_10px_#fff]"></span>'
-            ];
-            for (let i = 0; i < count; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle text-lg sm:text-xl';
-                p.style.left = Math.random() * 100 + '%';
-                p.style.animationDelay = Math.random() * 6 + 's';
-                p.style.animationDuration = (7 + Math.random() * 7) + 's';
-                p.innerHTML = icons[i % icons.length];
-                container.appendChild(p);
-            }
-        }
-        createFloatingHearts('welcome-particles', 20);
-        createFloatingHearts('teacher-particles', 16);
-        createFloatingHearts('video-particles', 18);
-
-        function createChalkDust() {
-            const container = document.getElementById('chalk-dust-container');
-            if (!container) return;
-            for (let i = 0; i < 18; i++) {
-                const d = document.createElement('div');
-                d.className = 'particle';
-                d.style.left = Math.random() * 100 + '%';
-                d.style.animationDelay = Math.random() * 5 + 's';
-                d.style.animationDuration = (8 + Math.random() * 6) + 's';
-                d.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-white/40 shadow-[0_0_6px_#fff]"></span>';
-                container.appendChild(d);
-            }
-        }
-        createChalkDust();
-
-        document.addEventListener('pointerdown', (e) => {
-            const symbols = ['♡', '✦', '✿', '✧'];
-            const colors = ['#f43f5e', '#fbbf24', '#ec4899', '#fb7185'];
-            for (let i = 0; i < 6; i++) {
-                const spark = document.createElement('span');
-                spark.className = 'click-spark';
-                spark.textContent = symbols[i % symbols.length];
-                spark.style.color = colors[i % colors.length];
-                spark.style.left = e.clientX + 'px';
-                spark.style.top = e.clientY + 'px';
-                const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4);
-                const dist = 35 + Math.random() * 35;
-                spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-                spark.style.setProperty('--ty', `${Math.sin(angle) * dist - 15}px`);
-                document.body.appendChild(spark);
-                setTimeout(() => spark.remove(), 750);
-            }
-        });
-
-        /* =========================================================
-           ĐIỀU HƯỚNG MÀN HÌNH & ĐỒNG BỘ DOCK / DYNAMIC ISLAND
-        ========================================================= */
-        const screenTitles = {
-            'screen-welcome': '20/11 · Tri Ân',
-            'screen-teacher': '1/5 · Cô Huyền Trang',
-            'screen-chalkboard': '2/5 · Bảng Phấn',
-            'screen-sky': '3/5 · Kỷ Niệm Trường',
-            'screen-members': '4/5 · Thanh Xuân Cấp 2',
-            'screen-video': '5/5 · Thước Phim'
-        };
-
-        function goToScreen(screenId) {
-            const screens = document.querySelectorAll('.screen');
-            screens.forEach(s => s.classList.remove('active'));
-
-            const target = document.getElementById(screenId);
-            if (target) {
-                target.classList.add('active');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            const islandLabel = document.getElementById('island-label');
-            if (islandLabel && screenTitles[screenId]) {
-                islandLabel.innerText = screenTitles[screenId];
-            }
-
-            document.querySelectorAll('.island-dot, .dock-item').forEach(el => {
-                el.classList.toggle('active', el.dataset.target === screenId);
-            });
-
-            if (screenId === 'screen-chalkboard') startChalkWriting();
-            if (screenId === 'screen-sky') initSkyCanvas('sky-canvas', 'screen-sky');
-            if (screenId === 'screen-members') initSkyCanvas('members-canvas', 'screen-members');
-        }
-
-        function resetApp() {
-            chalkWritingStarted = false;
-            const btnEnvelope = document.getElementById('btn-open-envelope');
-            const underline = document.getElementById('chalk-underline');
-            if (btnEnvelope) {
-                btnEnvelope.classList.add('hidden', 'opacity-0');
-                btnEnvelope.classList.remove('flex');
-            }
-            if (underline) {
-                underline.classList.remove('drawn');
-            }
-
-            const tributeVideo = document.getElementById('tribute-video');
-            if (tributeVideo) {
-                tributeVideo.pause();
-                tributeVideo.currentTime = 0;
-            }
-            if (fwAnimationId) {
-                cancelAnimationFrame(fwAnimationId);
-                fwAnimationId = null;
-            }
-            fwParticles = [];
-
-            const fwCanvas = document.getElementById('fireworks-canvas');
-            const fwMsg = document.getElementById('fireworks-msg');
-            if (fwCanvas) {
-                fwCanvas.classList.add('opacity-0');
-                const ctx = fwCanvas.getContext('2d');
-                ctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-            }
-            if (fwMsg) {
-                fwMsg.classList.add('opacity-0');
-                fwMsg.classList.remove('pointer-events-auto');
-            }
-            goToScreen('screen-welcome');
-        }
-
-        /* =========================================================
-           HIỆU ỨNG VIẾT PHẤN & MỞ PHONG BÌ
-        ========================================================= */
-        let chalkWritingStarted = false;
-        function startChalkWriting() {
-            if (chalkWritingStarted) return;
-            chalkWritingStarted = true;
-            const el1 = document.getElementById('chalk-line-1');
-            const el2 = document.getElementById('chalk-line-2');
-            const el3 = document.getElementById('chalk-line-3');
-            const btnEnvelope = document.getElementById('btn-open-envelope');
-            const underline = document.getElementById('chalk-underline');
-            if (!el1 || !el2 || !el3 || !btnEnvelope) return;
-            el1.textContent = "";
-            el2.textContent = "";
-            el3.textContent = "";
-
-            typeWriter(el1, "Chúc mừng", 90, () => {
-                setTimeout(() => {
-                    typeWriter(el2, "ngày nhà giáo Việt Nam", 75, () => {
-                        setTimeout(() => {
-                            typeWriter(el3, "20/11", 110, () => {
-                                if (underline) underline.classList.add('drawn');
-                                btnEnvelope.classList.remove('hidden');
-                                setTimeout(() => {
-                                    btnEnvelope.classList.remove('opacity-0');
-                                    btnEnvelope.classList.add('flex');
-                                }, 100);
-                            });
-                        }, 250);
-                    });
-                }, 250);
-            });
-        }
-
-        function typeWriter(element, text, speed, callback) {
-            let i = 0;
-            function type() {
-                if (i < text.length) {
-                    element.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
-                } else if (callback) {
-                    callback();
-                }
-            }
-            type();
-        }
-
-        const btnOpenEnvelope = document.getElementById('btn-open-envelope');
-        const envelopeModal = document.getElementById('envelope-modal');
-        const envelope = document.getElementById('envelope');
-        const sealHint = document.getElementById('seal-hint');
-
-        if (btnOpenEnvelope && envelopeModal) {
-            btnOpenEnvelope.addEventListener('click', () => {
-                envelopeModal.classList.remove('pointer-events-none', 'opacity-0');
-                envelopeModal.classList.add('opacity-100');
-                if (sealHint) sealHint.style.display = 'block';
-            });
-        }
-
-        function openLetter() {
-            if (envelope) envelope.classList.add('open');
-            if (sealHint) sealHint.style.display = 'none';
-        }
-
-        function closeEnvelopeModal() {
-            if (!envelopeModal) return;
-            envelopeModal.classList.add('opacity-0', 'pointer-events-none');
-            envelopeModal.classList.remove('opacity-100');
-            setTimeout(() => {
-                if (envelope) envelope.classList.remove('open');
-            }, 500);
-        }
-
-        /* =========================================================
-           LIGHTBOX XEM ẢNH CHI TIẾT
-        ========================================================= */
-        function openLightbox(src, caption) {
-            const modal = document.getElementById('photo-lightbox');
-            const img = document.getElementById('lightbox-img');
-            const cap = document.getElementById('lightbox-caption');
-            if (!modal || !img || !cap) return;
-            img.src = src;
-            cap.innerText = caption;
-            modal.classList.remove('pointer-events-none', 'opacity-0');
-            modal.classList.add('opacity-100');
-        }
-
-        function closeLightbox() {
-            const modal = document.getElementById('photo-lightbox');
-            if (!modal) return;
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            modal.classList.remove('opacity-100');
-        }
-
-        /* =========================================================
-           CANVAS BẦU TRỜI KỶ NIỆM
-        ========================================================= */
-        let skyAnimationId = null;
-        function initSkyCanvas(canvasId, screenId) {
-            const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
-            if (skyAnimationId !== null) {
-                cancelAnimationFrame(skyAnimationId);
-                skyAnimationId = null;
-            }
-            const ctx = canvas.getContext('2d');
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            resize();
-
-            const particles = [];
-            for (let i = 0; i < 55; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    radius: Math.random() * 3.2 + 1,
-                    alpha: Math.random() * 0.85 + 0.15,
-                    pulse: Math.random() * Math.PI * 2,
-                    speedY: -(Math.random() * 0.7 + 0.15),
-                    speedX: (Math.random() - 0.5) * 0.45,
-                    isGold: i % 3 === 0
-                });
-            }
-
-            function animateSky() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                particles.forEach(p => {
-                    p.y += p.speedY;
-                    p.x += p.speedX;
-                    p.pulse += 0.05;
-                    if (p.y < 0) p.y = canvas.height;
-                    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
-                    const currentAlpha = Math.max(0.15, p.alpha * (0.7 + 0.3 * Math.sin(p.pulse)));
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = p.isGold
-                        ? `rgba(254, 240, 138, ${currentAlpha})`
-                        : `rgba(255, 245, 247, ${currentAlpha})`;
-                    ctx.shadowBlur = 12;
-                    ctx.shadowColor = p.isGold ? '#fde047' : '#ffffff';
-                    ctx.fill();
-                });
-                if (document.getElementById(screenId)?.classList.contains('active')) {
-                    skyAnimationId = requestAnimationFrame(animateSky);
-                } else {
-                    skyAnimationId = null;
-                }
-            }
-            animateSky();
-            window.addEventListener('resize', resize);
-        }
-
-        /* =========================================================
-           VIDEO & PHÁO HOA CHÚC MỪNG
-        ========================================================= */
-        const tributeVideo = document.getElementById('tribute-video');
-        if (tributeVideo) {
-            tributeVideo.addEventListener('play', () => {
-                if (bgAudio && !bgAudio.paused) {
-                    bgAudio.pause();
-                    isMuted = true;
-                    updateAudioUI(false);
-                }
-            });
-            tributeVideo.addEventListener('ended', () => {
-                startFireworks();
-            });
-        }
-
-        const fwCanvas = document.getElementById('fireworks-canvas');
-        const fwCtx = fwCanvas.getContext('2d');
-        let fwParticles = [];
-        let fwAnimationId = null;
-
-        function startFireworks() {
-            if (fwAnimationId) return;
-            fwCanvas.classList.remove('opacity-0');
-            const msgObj = document.getElementById('fireworks-msg');
-            msgObj.classList.remove('opacity-0');
-            msgObj.classList.add('pointer-events-auto');
-
-            resizeFw();
-            animateFireworks();
-
-            setTimeout(() => createHeartFirework(fwCanvas.width / 2, fwCanvas.height / 3), 300);
-            setTimeout(() => createFirework(fwCanvas.width / 4, fwCanvas.height / 2.2), 800);
-            setTimeout(() => createFirework(fwCanvas.width * 3 / 4, fwCanvas.height / 2.2), 1200);
-        }
-
-        function resizeFw() {
-            fwCanvas.width = window.innerWidth;
-            fwCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeFw);
-
-        class FireworkParticle {
-            constructor(x, y, color, vx, vy) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
-                this.velocity = vx !== undefined ? { x: vx, y: vy } : {
-                    x: (Math.random() - 0.5) * (Math.random() * 9 + 4),
-                    y: (Math.random() - 0.5) * (Math.random() * 9 + 4)
-                };
-                this.alpha = 1;
-                this.friction = 0.975;
-                this.gravity = 0.13;
-            }
-            draw() {
-                fwCtx.globalAlpha = this.alpha;
-                fwCtx.beginPath();
-                fwCtx.arc(this.x, this.y, 2.5, 0, Math.PI * 2, false);
-                fwCtx.fillStyle = this.color;
-                fwCtx.fill();
-            }
-            update() {
-                this.velocity.x *= this.friction;
-                this.velocity.y *= this.friction;
-                this.velocity.y += this.gravity;
-                this.x += this.velocity.x;
-                this.y += this.velocity.y;
-                this.alpha -= 0.013;
-            }
-        }
-
-        function createFirework(x, y) {
-            const colors = ['#ff2a6d', '#05d9e8', '#f9c80e', '#ff6b9d', '#a855f7', '#fb923c', '#34d399'];
-            const color = colors[Math.floor(Math.random() * colors.length)];
-            for (let i = 0; i < 140; i++) fwParticles.push(new FireworkParticle(x, y, color));
-        }
-
-        function createHeartFirework(x, y) {
-            const colors = ['#ff4d6d', '#ff8fa3', '#ffd166'];
-            const color = colors[Math.floor(Math.random() * colors.length)];
-            for (let i = 0; i < 120; i++) {
-                const t = (Math.PI * 2 * i) / 120;
-                const hx = 16 * Math.pow(Math.sin(t), 3);
-                const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-                fwParticles.push(new FireworkParticle(x, y, color, hx * 0.32, hy * 0.32));
-            }
-        }
-
-        function animateFireworks() {
-            fwAnimationId = requestAnimationFrame(animateFireworks);
-            fwCtx.globalCompositeOperation = 'source-over';
-            fwCtx.fillStyle = 'rgba(10, 5, 15, 0.18)';
-            fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
-
-            fwCtx.globalCompositeOperation = 'lighter';
-            fwParticles.forEach((p, index) => {
-                if (p.alpha > 0) {
-                    p.update();
-                    p.draw();
-                } else {
-                    fwParticles.splice(index, 1);
-                }
-            });
-
-            if (Math.random() < 0.045) {
-                const rx = Math.random() * fwCanvas.width;
-                const ry = Math.random() * fwCanvas.height * 0.55;
-                if (Math.random() < 0.3) createHeartFirework(rx, ry);
-                else createFirework(rx, ry);
-            }
-        }
-    </script>
+<body class=relative>
+<audio id=bg-audio loop>
+<source src=op02.mp3 type=audio/mp3>
+</audio>
+<div id=dynamic-island class="dynamic-island fixed top-3 left-1/2 -translate-x-1/2 z-[100] text-white w-[92vw] max-w-[420px] sm:max-w-[460px] rounded-[28px] overflow-hidden">
+<div id=island-compact class="px-4 py-2.5 flex items-center justify-between gap-2 cursor-pointer" onclick=toggleDynamicIsland(event)>
+<div class="flex items-center gap-2.5 min-w-0">
+<div id=island-eq class="flex items-end gap-[2.5px] h-3.5 shrink-0">
+<span class=eq-bar></span>
+<span class=eq-bar></span>
+<span class=eq-bar></span>
+</div>
+<span id=island-label class="text-xs font-semibold text-white/95 truncate tracking-tight">20/11 · Tri Ân</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/10 shrink-0" onclick=event.stopPropagation()>
+<button onclick='goToScreen("screen-welcome")' class="island-dot active" data-target=screen-welcome title="Mở đầu"></button>
+<button onclick='goToScreen("screen-teacher")' class=island-dot data-target=screen-teacher title="Cô giáo"></button>
+<button onclick='goToScreen("screen-chalkboard")' class=island-dot data-target=screen-chalkboard title="Bảng phấn"></button>
+<button onclick='goToScreen("screen-sky")' class=island-dot data-target=screen-sky title="Kỷ niệm thầy cô"></button>
+<button onclick='goToScreen("screen-members")' class=island-dot data-target=screen-members title="Kỷ niệm cấp 2"></button>
+<button onclick='goToScreen("screen-video")' class=island-dot data-target=screen-video title="Thước phim"></button>
+</div>
+<button id=bgm-toggle class="bg-white/15 hover:bg-white/25 active:scale-95 text-white px-2.5 py-1 rounded-full transition flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer border border-white/20 shrink-0">
+<i id=bgm-icon class="fa-solid fa-volume-high text-rose-300"></i>
+<span id=bgm-status>Mở</span>
+</button>
+</div>
+<div id=island-expanded class="island-expanded px-4 pb-4 pt-1 border-t border-white/10">
+<div class="flex items-center justify-between bg-white/10 rounded-2xl p-2.5 mb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-pink-500 to-amber-400 flex items-center justify-center shadow">
+<i class="fa-solid fa-music text-white text-sm"></i>
+</div>
+<div>
+<p class="text-xs font-bold text-white leading-tight">Giai Điệu Tri Ân 20/11</p>
+<p class="text-[10px] text-white/65">Nhạc nền kỷ niệm · op02.mp3</p>
+</div>
+</div>
+<button onclick=startFireworks(),closeDynamicIsland() class="px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-[11px] font-bold text-white shadow hover:opacity-90 active:scale-95 transition cursor-pointer">
+<i class="fa-solid fa-sparkles mr-1"></i>Pháo hoa
+</button>
+</div>
+<div class="grid grid-cols-3 gap-1.5 text-[11px]">
+<button onclick='goToScreen("screen-welcome"),closeDynamicIsland()' class=island-nav-btn>
+<i class="fa-solid fa-lock-open text-rose-300"></i><span>Mở đầu</span>
+</button>
+<button onclick='goToScreen("screen-teacher"),closeDynamicIsland()' class=island-nav-btn>
+<i class="fa-solid fa-chalkboard-user text-amber-300"></i><span>Cô Trang</span>
+</button>
+<button onclick='goToScreen("screen-chalkboard"),closeDynamicIsland()' class=island-nav-btn>
+<i class="fa-solid fa-envelope-open-text text-pink-300"></i><span>Bảng & Thư</span>
+</button>
+<button onclick='goToScreen("screen-sky"),closeDynamicIsland()' class=island-nav-btn>
+<i class="fa-solid fa-images text-sky-300"></i><span>Thầy Cô</span>
+</button>
+<button onclick='goToScreen("screen-members"),closeDynamicIsland()' class=island-nav-btn>
+<i class="fa-solid fa-users text-emerald-300"></i><span>kĩ niệm</span>
+</button>
+<button onclick='goToScreen("screen-video"),closeDynamicIsland()' class=island-nav-btn>
+<i class="fa-solid fa-film text-purple-300"></i><span>Thước phim</span>
+</button>
+</div>
+</div>
+</div>
+<div id=screen-welcome class="screen ios-wallpaper active flex-col items-center justify-between pt-20 pb-24 px-4 min-h-screen">
+<div class="mesh-orb w-80 h-80 bg-rose-300/65 top-8 -left-16"></div>
+<div class="mesh-orb w-96 h-96 bg-amber-200/65 bottom-12 -right-16" style=animation-delay:-5s></div>
+<div class="mesh-orb w-72 h-72 bg-sky-200/55 top-1/3 right-1/4" style=animation-delay:-9s></div>
+<div id=welcome-particles class="absolute inset-0 pointer-events-none z-1"></div>
+<div class="text-center z-10 mt-1 select-none pointer-events-none">
+<div class="inline-flex items-center gap-2 liquid-glass-27 px-4 py-1 rounded-full text-xs font-semibold text-rose-900/90 mb-1">
+<i class="fa-solid fa-sparkles text-[10px] text-amber-500"></i>
+<span>Thứ Sáu, 20 Tháng 11</span>
+<span class=opacity-40>|</span>
+<span class="text-rose-600 font-bold">Kĩ niệm</span>
+</div>
+<div class="ios27-lock-clock font-extrabold tracking-tighter leading-none">
+20:11
+</div>
+</div>
+<div class="relative flex items-center justify-center my-auto -mt-8 sm:-mt-12 z-20">
+<div class=sunburst-aura></div>
+<div class=halo-ring></div>
+<div class=halo-ring></div>
+<div class="welcome-badge spatial-tilt relative w-72 h-72 sm:w-84 sm:h-84 rounded-full flex flex-col items-center justify-center text-center p-6 cursor-pointer z-10" onclick='goToScreen("screen-teacher")'>
+<div class="absolute inset-2.5 border border-white/80 rounded-full pointer-events-none"></div>
+<div class="w-12 h-12 rounded-2xl liquid-glass-subtle flex items-center justify-center text-rose-500 text-2xl mb-1 shadow-sm">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<h1 class="font-calligraphy text-6xl sm:text-7xl font-bold shimmer-gold-rose my-1 tracking-wider">
+20 <span class="text-3xl font-sans text-rose-400 font-light">/</span> 11
+</h1>
+<div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-rose-400/80 to-transparent my-1"></div>
+<p class="font-handwriting text-2xl sm:text-3xl text-rose-900 font-bold tracking-wide">Ngày Nhà Giáo Việt Nam</p>
+<div class="mt-2 text-rose-500 animate-bounce">
+<svg class="w-7 h-7 mx-auto fill-current drop-shadow" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+</div>
+</div>
+</div>
+<div class="text-center cursor-pointer z-20 w-full flex flex-col items-center" onclick='goToScreen("screen-teacher")'>
+<div class="ai-glow-pill p-[2px] rounded-full transition transform hover:scale-105 active:scale-95">
+<div class="liquid-glass-27 px-6 py-3 rounded-full inline-flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white flex items-center justify-center text-xs shadow">
+<i class="fa-solid fa-hand-pointer"></i>
+</span>
+<div class=text-left>
+<p class="text-[10px] uppercase tracking-wider text-rose-600 font-bold">Spatial Memory · 20/11</p>
+<p class="font-handwriting text-xl sm:text-2xl text-rose-950 font-bold leading-none">Chạm để mở khóa kỷ niệm ♡</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id=screen-teacher class="screen ios-wallpaper flex-col items-center justify-center pt-20 pb-24 px-4 sm:px-8 min-h-screen">
+<div class="mesh-orb w-96 h-96 bg-pink-300/60 top-16 right-10"></div>
+<div class="mesh-orb w-80 h-80 bg-rose-200/70 bottom-12 left-8" style=animation-delay:-4s></div>
+<div id=teacher-particles class="absolute inset-0 pointer-events-none"></div>
+<div class="liquid-glass-27 spatial-tilt teacher-card relative max-w-3xl w-full p-6 sm:p-10 z-20 flex flex-col md:flex-row items-center gap-6 sm:gap-10 my-auto">
+<div class="absolute -top-3.5 -left-3.5 bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg border border-white/70">
+<i class="fa-solid fa-heart"></i>
+</div>
+<div class=shrink-0>
+<div class="glass-photo-frame transform -rotate-2 w-52 sm:w-56" onclick='openLightbox("cotrang.jpg","Cô giáo kính yêu của chúng em ♡")'>
+<img src=cotrang.jpg class="w-full h-56 sm:h-60 object-cover rounded-[18px]" alt="Ảnh cô giáo">
+<p class="font-chalk text-center text-rose-800 text-lg sm:text-xl mt-2.5 font-bold whitespace-nowrap">Cô Đào Thị Huyền Trang ♡</p>
+</div>
+</div>
+<div class="text-center md:text-left flex-1">
+<span class="inline-flex items-center gap-1.5 liquid-glass-subtle text-rose-700 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-2">
+<i class="fa-solid fa-sparkles text-amber-500"></i> Giáo viên chủ nhiệm
+</span>
+<h2 class="font-calligraphy text-5xl sm:text-6xl shimmer-gold-rose mb-1 leading-tight py-1">Cô Đào Thị Huyền Trang</h2>
+<p class="text-xs sm:text-sm text-amber-900/90 font-semibold mb-4">
+<i class="fa-solid fa-book-open mr-1.5 text-rose-500"></i> Môn giảng dạy: Ngữ Văn
+</p>
+<div class="liquid-glass-subtle border-l-4 border-l-rose-500 p-4 rounded-2xl mb-6">
+<p class="text-sm sm:text-base text-rose-900 font-semibold leading-relaxed">
+"Một cô giáo giỏi giống như ngọn nến – thắp sáng tương lai của bao thế hệ bằng chính sự hy sinh thầm lặng của mình."
+</p>
+<p class="text-xs sm:text-sm text-neutral-700 mt-2 leading-relaxed">
+Cảm ơn cô đã luôn dịu dàng lắng nghe, bao dung cho những lần nghịch ngợm và dìu dắt tập thể lớp chúng em trưởng thành từng ngày.
+</p>
+</div>
+<div class="flex justify-center md:justify-end">
+<button onclick='goToScreen("screen-chalkboard")' class="btn-luxe text-sm font-semibold px-8 py-3.5 rounded-full flex items-center gap-2.5 cursor-pointer z-50">
+<span>Tiếp tục</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div id=screen-chalkboard class="screen flex-col justify-center items-center pt-20 pb-24 px-3 sm:px-6 min-h-screen">
+<div class="liquid-glass-dark chalkboard-container w-full max-w-5xl h-[70vh] sm:h-[73vh] flex flex-col justify-between p-4 sm:p-8 my-auto overflow-hidden">
+<div id=chalk-dust-container class="absolute inset-0 pointer-events-none z-5"></div>
+<div class="glass-widget-note relative sm:absolute top-0 left-0 sm:top-5 sm:left-5 px-3 py-2 text-amber-100 w-24 sm:w-28 text-center pointer-events-none z-10 self-start">
+<span class="font-handwriting text-lg sm:text-xl font-bold block text-amber-200">20/11 ♡</span>
+<span class="text-[9px] sm:text-[10px] text-amber-100/80 uppercase tracking-widest block">Kĩ niệm</span>
+</div>
+<div class="absolute top-5 right-6 text-white/45 pointer-events-none hidden sm:block text-right">
+<i class="fa-solid fa-paper-plane text-2xl mb-1 text-rose-300/60 transform -rotate-12 block"></i>
+<div class="text-sm font-handwriting text-pink-200/75">tri ân thầy cô...</div>
+</div>
+<div class="my-auto text-center px-2 sm:px-36 z-10">
+<div id=chalk-line-1 class="chalk-text font-chalk text-4xl sm:text-7xl md:text-8xl text-pink-200 min-h-[52px] sm:min-h-[105px]"></div>
+<div id=chalk-line-2 class="chalk-text font-chalk text-3xl sm:text-6xl md:text-7xl text-white mt-1 sm:mt-2 min-h-[48px] sm:min-h-[85px]"></div>
+<div id=chalk-line-3 class="chalk-text font-handwriting text-3xl sm:text-5xl text-rose-300 font-bold mt-1 sm:mt-3 min-h-[36px]"></div>
+<div id=chalk-underline class=chalk-underline></div>
+</div>
+<div class="flex flex-row justify-center items-center gap-2.5 sm:block z-20 my-2 sm:my-0">
+<div class="sm:absolute sm:left-6 sm:top-24 flex flex-row sm:flex-col gap-2.5 sm:gap-5">
+<div class="glass-photo-frame transform -rotate-3 sm:-rotate-6 w-24 sm:w-36 !p-1.5 sm:!p-2 !rounded-[18px]" onclick='openLightbox("anh03.jpg","Những ngày bên nhau ♡")'>
+<img src=anh03.jpg class="w-full h-16 sm:h-24 object-cover rounded-[12px]" alt="Kỷ niệm">
+<p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1 font-bold truncate">Những ngày bên nhau ♡</p>
+</div>
+<div class="glass-photo-frame transform rotate-2 sm:rotate-3 w-24 sm:w-36 !p-1.5 sm:!p-2 !rounded-[18px]" onclick='openLightbox("anh01.jpg","Một thời áo trắng ♡")'>
+<img src=anh01.jpg class="w-full h-16 sm:h-24 object-cover rounded-[12px]" alt="Lớp học">
+<p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1 font-bold truncate">Một thời áo trắng ♡</p>
+</div>
+</div>
+<div class="sm:absolute sm:right-6 sm:top-24">
+<div class="glass-photo-frame transform -rotate-2 sm:rotate-6 w-24 sm:w-36 !p-1.5 sm:!p-2 !rounded-[18px]" onclick='openLightbox("anh02.jpg","Thanh xuân của chúng mình")'>
+<img src=anh02.jpg class="w-full h-16 sm:h-24 object-cover rounded-[12px]" alt="Thanh xuân">
+<p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1 font-bold truncate">Thanh xuân của chúng mình</p>
+</div>
+</div>
+</div>
+<div class="text-center z-20 pt-2 pb-1">
+<button id=btn-open-envelope class="hidden opacity-0 glow-pulse-btn btn-luxe font-handwriting text-xl sm:text-2xl px-8 py-2.5 rounded-full items-center gap-3 mx-auto cursor-pointer">
+<i class="fa-solid fa-envelope-open-text text-amber-300"></i> <span>Mở thư tri ân</span>
+</button>
+</div>
+</div>
+</div>
+<div id=envelope-modal class="fixed inset-0 bg-black/65 backdrop-blur-2xl z-[110] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-500">
+<div class="envelope-wrapper relative">
+<div id=envelope class=envelope>
+<div class=flap></div>
+<div id=wax-seal class=wax-seal onclick=openLetter()><i class="fa-solid fa-heart"></i></div>
+<div class=pocket></div>
+<div id=letter-content class="letter flex flex-col justify-between">
+<div>
+<h3 class="font-handwriting text-2xl sm:text-3xl font-bold text-rose-800 border-b border-rose-200/80 pb-2 mb-3">Kính gửi thầy cô,</h3>
+<p class="font-handwriting text-xl sm:text-2xl text-neutral-800 leading-relaxed space-y-2">
+Nhân ngày <strong class=text-rose-700>Nhà giáo Việt Nam 20/11</strong>, chúng em kính chúc thầy cô luôn mạnh khỏe, hạnh phúc và luôn tràn đầy niềm vui trong sự nghiệp trồng người.<br><br>
+Cảm ơn thầy cô đã luôn tận tâm dạy dỗ, kiên nhẫn uốn nắn và đồng hành cùng chúng em trên hành trình trưởng thành. Những lời thầy cô giảng dạy sẽ mãi là hành trang quý giá theo chúng em suốt cuộc đời.
+</p>
+</div>
+<div class="pt-4 border-t border-rose-100 flex flex-col items-end pb-1">
+<p class="font-handwriting text-2xl text-rose-800 font-bold mb-2">Học trò của thầy cô ♡</p>
+<button onclick='closeEnvelopeModal(),goToScreen("screen-sky")' class="btn-luxe text-sm font-semibold px-7 py-3 rounded-full flex items-center gap-2 cursor-pointer z-50">
+<span>Tiếp tục</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<p id=seal-hint class="text-white/95 liquid-glass-subtle !bg-white/15 px-5 py-2 rounded-full font-handwriting text-xl mt-6 animate-pulse">Chạm vào dấu sáp trái tim để mở thư nhé ♡</p>
+<button onclick=closeEnvelopeModal() class="fixed top-6 right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg cursor-pointer transition"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div id=screen-sky class="screen sky-stage flex-col items-center justify-between pt-20 pb-24 px-3 sm:px-6 min-h-screen">
+<div class=sky-bg></div><div class=sun-ray></div><div class=horizon-glow></div>
+<canvas id=sky-canvas class="absolute inset-0 pointer-events-none z-10"></canvas>
+<header class="relative z-20 text-center mt-2">
+<h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl md:text-8xl">Ngày nhà giáo Việt Nam</h2>
+<p class="font-handwriting text-xl sm:text-3xl text-rose-800/90 mt-1 font-bold tracking-widest">Lưu giữ những khoảnh khắc thanh xuân · 20 / 11</p>
+</header>
+<main class="relative z-20 my-auto w-full flex justify-center items-center py-4">
+<div class=memory-wall>
+<span class=memory-heart style=left:4%;top:53%>♡</span><span class=memory-heart style=left:21%;top:20%;animation-delay:.7s>♡</span>
+<span class=memory-heart style=left:48%;top:42%;animation-delay:1.3s>♡</span><span class=memory-heart style=right:19%;top:18%;animation-delay:.4s>♡</span>
+<div class=memory-photo style=left:2%;top:15%;--tilt:-7deg onclick='openLightbox(this.querySelector("img").src,"Những ngày bên nhau ♡")'>
+<img src=anh04.jpg alt="Kỷ niệm"><span>Những ngày bên nhau ♡</span>
+</div>
+<div class=memory-photo style=left:14%;top:3%;--tilt:6deg onclick='openLightbox(this.querySelector("img").src,"Một thời áo trắng ♡")'>
+<img src=anh05.jpg alt="Lớp học"><span>Một thời áo trắng ♡</span>
+</div>
+<div class=memory-photo style=left:10%;top:55%;--tilt:4deg onclick='openLightbox(this.querySelector("img").src,"Thanh xuân rực rỡ")'>
+<img src=anh06.jpg alt="Bạn bè"><span>Thanh xuân rực rỡ</span>
+</div>
+<div class=memory-photo style=left:25%;top:28%;--tilt:-4deg onclick='openLightbox(this.querySelector("img").src,"Kỷ niệm không quên")'>
+<img src=anh07.jpg alt="Kỷ niệm lớp"><span>Kỷ niệm không quên</span>
+</div>
+<div class=memory-photo style=left:29%;top:65%;--tilt:7deg onclick='openLightbox(this.querySelector("img").src,"Ngày tháng thân thương")'>
+<img src=anh08.jpg alt="Học sinh"><span>Ngày tháng thân thương</span>
+</div>
+<div class=memory-photo style=left:37%;top:8%;--tilt:-5deg onclick='openLightbox(this.querySelector("img").src,"Nụ cười học trò")'>
+<img src=anh09.jpg alt="Trong lớp học"><span>Nụ cười học trò</span>
+</div>
+<div class=memory-photo style=left:43%;top:53%;--tilt:5deg onclick='openLightbox(this.querySelector("img").src,"Mãi nhớ thầy cô")'>
+<img src=anh010.jpg alt="Thầy cô"><span>Mãi nhớ thầy cô</span>
+</div>
+<div class=memory-photo style=left:52%;top:19%;--tilt:4deg onclick='openLightbox(this.querySelector("img").src,"Một chặng đường đẹp")'>
+<img src=anh019.jpg alt="Bạn bè"><span>Một chặng đường đẹp</span>
+</div>
+<div class=memory-photo style=left:59%;top:62%;--tilt:-6deg onclick='openLightbox(this.querySelector("img").src,"Tháng năm rực rỡ")'>
+<img src=anh012.jpg alt="Kỷ niệm"><span>Tháng năm rực rỡ</span>
+</div>
+<div class=memory-photo style=left:68%;top:7%;--tilt:-3deg onclick='openLightbox(this.querySelector("img").src,"Bên mái trường xưa")'>
+<img src=anh018.jpg alt="Mái trường"><span>Bên mái trường xưa</span>
+</div>
+<div class=memory-photo style=left:75%;top:37%;--tilt:6deg onclick='openLightbox(this.querySelector("img").src,"Chúng mình của năm ấy")'>
+<img src=anh014.jpg alt="Tập thể"><span>Chúng mình của năm ấy</span>
+</div>
+<div class=memory-photo style=right:1%;top:12%;--tilt:5deg onclick='openLightbox(this.querySelector("img").src,"Cùng nhau trưởng thành")'>
+<img src=anh015.jpg alt="Lớp học vui vẻ"><span>Cùng nhau trưởng thành</span>
+</div>
+<div class=memory-photo style=right:4%;top:62%;--tilt:-4deg onclick='openLightbox(this.querySelector("img").src,"Tri ân thầy cô")'>
+<img src=anh020.jpg alt="Tri ân thầy cô"><span>Tri ân thầy cô ♡</span>
+</div>
+</div>
+</main>
+<footer class="relative z-20 text-center flex flex-col items-center gap-3">
+<div class="liquid-glass-27 px-5 py-2 rounded-full">
+<p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">Cảm ơn thầy cô vì đã viết nên những trang thanh xuân đẹp nhất ♡</p>
+</div>
+<button onclick='goToScreen("screen-members")' class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer z-50">
+<span>Kỷ niệm đẹp năm cấp 2</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</footer>
+</div>
+<div id=screen-members class="screen sky-stage flex-col items-center justify-between pt-20 pb-24 px-3 sm:px-6 min-h-screen">
+<div class=sky-bg></div><div class=sun-ray></div><div class=horizon-glow></div>
+<canvas id=members-canvas class="absolute inset-0 pointer-events-none z-10"></canvas>
+<header class="relative z-20 text-center mt-2">
+<h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl md:text-8xl">Những Kĩ Niệm Đẹp Vào Năm Cấp 2</h2>
+<p class="font-handwriting text-xl sm:text-3xl text-rose-800/90 mt-1 font-bold tracking-widest">Những mảnh ghép tạo nên thanh xuân rực rỡ ♡</p>
+</header>
+<main class="relative z-20 my-auto w-full flex justify-center items-center py-4">
+<div class=memory-wall>
+<span class=memory-heart style=left:5%;top:50%>♡</span><span class=memory-heart style=left:22%;top:18%;animation-delay:.6s>♡</span><span class=memory-heart style=left:49%;top:40%;animation-delay:1.2s>♡</span>
+<div class="memory-photo member-card" style=left:2%;top:14%;--tilt:-6deg onclick='openLightbox(this.querySelector("img").src,"Chào cờ — Nghi thức được thực hiện vào mỗi thứ 2 hàng tuần")'>
+<img src=anhchaocothu2.jpg alt="ảnh chào cờ"><span>Chào cờ · Trang Nghiêm</span>
+</div>
+<div class="memory-photo member-card" style=left:14%;top:3%;--tilt:5deg onclick='openLightbox(this.querySelector("img").src,"Tập thể 9.6 — Những khoẳng khắc tươi đẹp")'>
+<img src=anhdichoi.jpg alt="Đi chơi cuối năm"><span>Kĩ niệm · Đi chơi cuối năm</span>
+</div>
+<div class="memory-photo member-card" style=left:10%;top:55%;--tilt:4deg onclick='openLightbox(this.querySelector("img").src,"Thục Quyên — Người Hóa trang")'>
+<img src=anhhoatrangma.jpg alt=Halloween><span>Kĩ niệm halowwin · Nhớ</span>
+</div>
+<div class="memory-photo member-card" style=left:25%;top:28%;--tilt:-4deg onclick='openLightbox(this.querySelector("img").src,"20/10 — Kĩ niệm cô Trang với tập thể trong lớp")'>
+<img src=anhtapthe.jpg alt="Tập thể 20/10"><span>Kĩ niệm 20/10 · Cô Trang với học sinh</span>
+</div>
+<div class="memory-photo member-card" style=left:29%;top:65%;--tilt:7deg onclick='openLightbox(this.querySelector("img").src,"Chụp làm kĩ niệm và bị cô Trang Phát hiện")'>
+<img src=aodabong.jpg alt="Áo đá bóng"><span>Aó đá bóng</span>
+</div>
+<div class="memory-photo member-card" style=left:37%;top:8%;--tilt:-5deg onclick='openLightbox(this.querySelector("img").src,"Kĩ niệm 20/10 cùng lớp 9.6 và cô Trang")'>
+<img src=tapthe966.jpg alt=20/10><span>Kĩ niệm 20/10</span>
+</div>
+<div class="memory-photo member-card" style=left:43%;top:53%;--tilt:5deg onclick='openLightbox(this.querySelector("img").src,"Hội nghị viên chức")'>
+<img src=anh07.jpg alt="Hội Nghị"><span>Hội nghị ở trường</span>
+</div>
+<div class="memory-photo member-card" style=left:52%;top:19%;--tilt:4deg onclick='openLightbox(this.querySelector("img").src,"Hội Nghị Viên Chức")'>
+<img src=anh08.jpg alt="Hội Nghị"><span>Hội Nghị · Viên Chức</span>
+</div>
+<div class="memory-photo member-card" style=left:59%;top:62%;--tilt:-6deg onclick='openLightbox(this.querySelector("img").src,"Thầy cô tặng quà trung thu cho các bạn nhỏ")'>
+<img src=anh09.jpg alt="Trung Thu"><span>Thầy cô tặng quà trung thu tặng các bạn nhỏ</span>
+</div>
+<div class="memory-photo member-card" style=left:68%;top:7%;--tilt:-3deg onclick='openLightbox(this.querySelector("img").src,"Họp Viên chức — Thầy cô trang nghiêm")'>
+<img src=anh010.jpg alt="Thầy cô"><span>Thầy Cô Trang Nghiêm làm lễ</span>
+</div>
+<div class="memory-photo member-card" style=left:75%;top:37%;--tilt:6deg onclick='openLightbox(this.querySelector("img").src,"lễ kĩ niệm năm truyền thống ngành giáo dục")'>
+<img src=anhtapthedaunam.jpg alt="Lễ Kĩ Niệm"><span>Lễ Kỉ Niệm</span>
+</div>
+<div class="memory-photo member-card" style=right:1%;top:12%;--tilt:5deg onclick='openLightbox(this.querySelector("img").src,"Thầy cô chụp tập thể với nhau")'>
+<img src=anhtapthetruong.jpg alt="Kĩ niệm"><span>Kĩ niệm thầy cô</span>
+</div>
+<div class="memory-photo member-card" style=right:4%;top:62%;--tilt:-4deg onclick='openLightbox(this.querySelector("img").src,"Buỗi chào cờ khai giảng đầu năm")'>
+<img src=anh015.jpg alt="Khai giảng"><span>Khai giảng đầu năm</span>
+</div>
+</div>
+</main>
+<footer class="relative z-20 text-center flex flex-col items-center gap-3">
+<div class="liquid-glass-27 px-5 py-2 rounded-full">
+<p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">Mãi là một tập thể đoàn kết dưới mái nhà chung của cô ♡</p>
+</div>
+<button onclick='goToScreen("screen-video")' class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer z-50">
+<span>Tiếp tục: Xem thước phim Kỷ Niệm</span> <i class="fa-solid fa-play"></i>
+</button>
+</footer>
+</div>
+<div id=screen-video class="screen ios-wallpaper flex-col items-center justify-between pt-20 pb-24 px-4 sm:px-8 min-h-screen">
+<div class="mesh-orb w-96 h-96 bg-rose-300/60 top-12 left-10"></div>
+<div class="mesh-orb w-80 h-80 bg-amber-200/65 bottom-16 right-10"></div>
+<div id=video-particles class="absolute inset-0 pointer-events-none"></div>
+<div class="w-full max-w-4xl flex flex-col items-center my-auto z-20">
+<h2 class="font-calligraphy text-5xl sm:text-7xl shimmer-gold-rose mb-5 drop-shadow-sm text-center py-1">Thước Phim Kỷ Niệm</h2>
+<div class="liquid-glass-27 video-glow-frame relative w-full p-3 sm:p-4">
+<video id=tribute-video class="w-full aspect-video rounded-[22px] shadow-lg bg-black" controls>
+<source src=giaovien2.mp4 type=video/mp4>
+Kĩ niệm cuối năm.
+</video>
+</div>
+<p class="font-handwriting text-xl sm:text-2xl text-rose-800 mt-4 text-center font-semibold">Hãy xem đến hết video để nhận một bất ngờ nhé ♡</p>
+<button onclick=startFireworks() class="btn-luxe mt-3 px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+<i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> <span>Bắn pháo hoa chúc mừng</span>
+</button>
+</div>
+<canvas id=fireworks-canvas class="fixed inset-0 pointer-events-none z-40 opacity-0 transition-opacity duration-1000"></canvas>
+<div id=fireworks-msg class="fixed inset-0 flex flex-col items-center justify-center pointer-events-none opacity-0 transition-opacity duration-1000 z-50 px-4">
+<div class="liquid-glass-dark !bg-black/50 px-8 py-10 rounded-[36px] text-center max-w-2xl">
+<h1 class="font-calligraphy text-6xl sm:text-8xl text-white drop-shadow-[0_0_25px_rgba(255,100,150,0.95)]">
+Cảm ơn Thầy Cô <br><span class="text-4xl sm:text-6xl font-handwriting mt-3 block text-amber-200">Mãi Mãi Một Tình Yêu ♡</span>
+</h1>
+<button onclick=resetApp() class="btn-restart-fw mt-8 pointer-events-auto px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer mx-auto">
+<i class="fa-solid fa-rotate-left"></i> Xem lại từ đầu
+</button>
+</div>
+</div>
+<footer class="w-full max-w-4xl liquid-glass-27 text-rose-800 py-5 px-4 text-center mt-10 z-20 rounded-[28px] flex flex-col items-center">
+<h2 class="font-calligraphy text-3xl font-bold mb-1 text-rose-700">Liên hệ</h2>
+<p class="font-handwriting text-xl">Email: ngotrananhtuan906@gmail.com</p>
+<p class="text-xs text-neutral-600 mt-2">designed by Ngô Tuấn</p>
+</footer>
+</div>
+<nav class="ios27-dock-wrapper fixed bottom-2 left-1/2 -translate-x-1/2 z-[95] flex flex-col items-center gap-2 pointer-events-none">
+<div class="ios27-dock pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 rounded-full">
+<button onclick='goToScreen("screen-welcome")' class="dock-item active" data-target=screen-welcome title="Mở đầu">
+<i class="fa-solid fa-house"></i>
+<span class="hidden sm:inline">Mở đầu</span>
+</button>
+<button onclick='goToScreen("screen-teacher")' class=dock-item data-target=screen-teacher title="Cô giáo">
+<i class="fa-solid fa-heart"></i>
+<span class="hidden sm:inline">Cô giáo</span>
+</button>
+<button onclick='goToScreen("screen-chalkboard")' class=dock-item data-target=screen-chalkboard title="Bảng & Thư">
+<i class="fa-solid fa-envelope"></i>
+<span class="hidden sm:inline">Thư</span>
+</button>
+<button onclick='goToScreen("screen-sky")' class=dock-item data-target=screen-sky title="Kỷ niệm 20/11">
+<i class="fa-solid fa-images"></i>
+<span class="hidden sm:inline">20/11</span>
+</button>
+<button onclick='goToScreen("screen-members")' class=dock-item data-target=screen-members title="Cấp 2">
+<i class="fa-solid fa-user-group"></i>
+<span class="hidden sm:inline">Cấp 2</span>
+</button>
+<button onclick='goToScreen("screen-video")' class=dock-item data-target=screen-video title=Video>
+<i class="fa-solid fa-film"></i>
+<span class="hidden sm:inline">Video</span>
+</button>
+</div>
+<div class=ios-home-indicator></div>
+</nav>
+<div id=photo-lightbox class="fixed inset-0 bg-rose-950/25 backdrop-blur-2xl z-[120] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" onclick="event.target===this&&closeLightbox()">
+<div class="relative max-w-3xl w-full p-3 sm:p-4 rounded-[30px] border border-white/90 shadow-[0_25px_60px_rgba(136,19,55,0.25)]" style=background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,244,247,.88));backdrop-filter:blur(30px)>
+<img id=lightbox-img src="" class="w-full max-h-[74vh] object-contain rounded-[20px] shadow-sm" alt="Chi tiết ảnh">
+<p id=lightbox-caption class="font-handwriting text-center text-2xl sm:text-3xl text-rose-900 font-bold mt-3"></p>
+<button onclick=closeLightbox() class="absolute -top-3 -right-3 bg-rose-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg border border-white/80 hover:bg-rose-700 active:scale-90 transition cursor-pointer z-50"><i class="fa-solid fa-xmark"></i></button>
+</div>
+</div>
+<script>const bgAudio=document.getElementById("bg-audio"),islandEq=document.getElementById("island-eq"),dynamicIsland=document.getElementById("dynamic-island");let isMuted=!1;function toggleDynamicIsland(e){e&&e.stopPropagation(),dynamicIsland&&dynamicIsland.classList.toggle("expanded")}function closeDynamicIsland(){dynamicIsland&&dynamicIsland.classList.remove("expanded")}function updateAudioUI(e){const t=document.getElementById("bgm-status"),n=document.getElementById("bgm-icon");e?(t&&(t.innerText="Mở"),n&&(n.className="fa-solid fa-volume-high text-rose-300"),islandEq&&islandEq.classList.remove("eq-paused")):(t&&(t.innerText="Tắt"),n&&(n.className="fa-solid fa-volume-xmark text-white/50"),islandEq&&islandEq.classList.add("eq-paused"))}document.addEventListener("click",(e=>{dynamicIsland&&!dynamicIsland.contains(e.target)&&closeDynamicIsland()})),bgAudio&&(updateAudioUI(!1),document.addEventListener("click",(function(){bgAudio.paused&&!isMuted&&bgAudio.play().then((()=>updateAudioUI(!0))).catch((e=>console.log(e)))}),{once:!0}));const bgmToggle=document.getElementById("bgm-toggle");function createFloatingHearts(e,t=18){const n=document.getElementById(e);if(!n)return;const a=['<i class="fa-solid fa-heart text-rose-400/45"></i>','<i class="fa-solid fa-spa text-pink-400/50"></i>','<i class="fa-solid fa-sparkles text-amber-400/55"></i>','<span class="inline-block w-2.5 h-2.5 rounded-full bg-white/80 shadow-[0_0_10px_#fff]"></span>'];for(let e=0;e<t;e++){const t=document.createElement("div");t.className="particle text-lg sm:text-xl",t.style.left=100*Math.random()+"%",t.style.animationDelay=6*Math.random()+"s",t.style.animationDuration=7+7*Math.random()+"s",t.innerHTML=a[e%a.length],n.appendChild(t)}}function createChalkDust(){const e=document.getElementById("chalk-dust-container");if(e)for(let t=0;t<18;t++){const t=document.createElement("div");t.className="particle",t.style.left=100*Math.random()+"%",t.style.animationDelay=5*Math.random()+"s",t.style.animationDuration=8+6*Math.random()+"s",t.innerHTML='<span class="inline-block w-1.5 h-1.5 rounded-full bg-white/40 shadow-[0_0_6px_#fff]"></span>',e.appendChild(t)}}bgmToggle&&bgmToggle.addEventListener("click",(function(e){e.stopPropagation(),isMuted=!isMuted,isMuted?(bgAudio&&bgAudio.pause(),updateAudioUI(!1)):bgAudio&&bgAudio.play().then((()=>updateAudioUI(!0))).catch((e=>console.log(e)))})),document.querySelectorAll(".spatial-tilt").forEach((e=>{e.addEventListener("pointermove",(t=>{if("mouse"!==t.pointerType)return;const n=e.getBoundingClientRect(),a=t.clientX-n.left,i=t.clientY-n.top,o=(a/n.width*100).toFixed(1)+"%",s=(i/n.height*100).toFixed(1)+"%",l=9*(a/n.width-.5),d=9*(.5-i/n.height);e.style.setProperty("--mx",o),e.style.setProperty("--my",s),e.style.transform=`perspective(1000px) rotateX(${d}deg) rotateY(${l}deg) scale(1.015)`})),e.addEventListener("pointerleave",(()=>{e.style.transform=""}))})),createFloatingHearts("welcome-particles",20),createFloatingHearts("teacher-particles",16),createFloatingHearts("video-particles",18),createChalkDust(),document.addEventListener("pointerdown",(e=>{const t=["♡","✦","✿","✧"],n=["#f43f5e","#fbbf24","#ec4899","#fb7185"];for(let a=0;a<6;a++){const i=document.createElement("span");i.className="click-spark",i.textContent=t[a%t.length],i.style.color=n[a%n.length],i.style.left=e.clientX+"px",i.style.top=e.clientY+"px";const o=2*Math.PI*a/6+.4*Math.random(),s=35+35*Math.random();i.style.setProperty("--tx",Math.cos(o)*s+"px"),i.style.setProperty("--ty",Math.sin(o)*s-15+"px"),document.body.appendChild(i),setTimeout((()=>i.remove()),750)}}));const screenTitles={"screen-welcome":"20/11 · Tri Ân","screen-teacher":"1/5 · Cô Huyền Trang","screen-chalkboard":"2/5 · Bảng Phấn","screen-sky":"3/5 · Kỷ Niệm Trường","screen-members":"4/5 · Thanh Xuân Cấp 2","screen-video":"5/5 · Thước Phim"};function goToScreen(e){document.querySelectorAll(".screen").forEach((e=>e.classList.remove("active")));const t=document.getElementById(e);t&&(t.classList.add("active"),window.scrollTo({top:0,behavior:"smooth"}));const n=document.getElementById("island-label");n&&screenTitles[e]&&(n.innerText=screenTitles[e]),document.querySelectorAll(".island-dot, .dock-item").forEach((t=>{t.classList.toggle("active",t.dataset.target===e)})),"screen-chalkboard"===e&&startChalkWriting(),"screen-sky"===e&&initSkyCanvas("sky-canvas","screen-sky"),"screen-members"===e&&initSkyCanvas("members-canvas","screen-members")}function resetApp(){chalkWritingStarted=!1;const e=document.getElementById("btn-open-envelope"),t=document.getElementById("chalk-underline");e&&(e.classList.add("hidden","opacity-0"),e.classList.remove("flex")),t&&t.classList.remove("drawn");const n=document.getElementById("tribute-video");n&&(n.pause(),n.currentTime=0),fwAnimationId&&(cancelAnimationFrame(fwAnimationId),fwAnimationId=null),fwParticles=[];const a=document.getElementById("fireworks-canvas"),i=document.getElementById("fireworks-msg");if(a){a.classList.add("opacity-0");a.getContext("2d").clearRect(0,0,a.width,a.height)}i&&(i.classList.add("opacity-0"),i.classList.remove("pointer-events-auto")),goToScreen("screen-welcome")}let chalkWritingStarted=!1;function startChalkWriting(){if(chalkWritingStarted)return;chalkWritingStarted=!0;const e=document.getElementById("chalk-line-1"),t=document.getElementById("chalk-line-2"),n=document.getElementById("chalk-line-3"),a=document.getElementById("btn-open-envelope"),i=document.getElementById("chalk-underline");e&&t&&n&&a&&(e.textContent="",t.textContent="",n.textContent="",typeWriter(e,"Chúc mừng",90,(()=>{setTimeout((()=>{typeWriter(t,"ngày nhà giáo Việt Nam",75,(()=>{setTimeout((()=>{typeWriter(n,"20/11",110,(()=>{i&&i.classList.add("drawn"),a.classList.remove("hidden"),setTimeout((()=>{a.classList.remove("opacity-0"),a.classList.add("flex")}),100)}))}),250)}))}),250)})))}function typeWriter(e,t,n,a){let i=0;!function o(){i<t.length?(e.textContent+=t.charAt(i),i++,setTimeout(o,n)):a&&a()}()}const btnOpenEnvelope=document.getElementById("btn-open-envelope"),envelopeModal=document.getElementById("envelope-modal"),envelope=document.getElementById("envelope"),sealHint=document.getElementById("seal-hint");function openLetter(){envelope&&envelope.classList.add("open"),sealHint&&(sealHint.style.display="none")}function closeEnvelopeModal(){envelopeModal&&(envelopeModal.classList.add("opacity-0","pointer-events-none"),envelopeModal.classList.remove("opacity-100"),setTimeout((()=>{envelope&&envelope.classList.remove("open")}),500))}function openLightbox(e,t){const n=document.getElementById("photo-lightbox"),a=document.getElementById("lightbox-img"),i=document.getElementById("lightbox-caption");n&&a&&i&&(a.src=e,i.innerText=t,n.classList.remove("pointer-events-none","opacity-0"),n.classList.add("opacity-100"))}function closeLightbox(){const e=document.getElementById("photo-lightbox");e&&(e.classList.add("opacity-0","pointer-events-none"),e.classList.remove("opacity-100"))}btnOpenEnvelope&&envelopeModal&&btnOpenEnvelope.addEventListener("click",(()=>{envelopeModal.classList.remove("pointer-events-none","opacity-0"),envelopeModal.classList.add("opacity-100"),sealHint&&(sealHint.style.display="block")}));let skyAnimationId=null;function initSkyCanvas(e,t){const n=document.getElementById(e);if(!n)return;null!==skyAnimationId&&(cancelAnimationFrame(skyAnimationId),skyAnimationId=null);const a=n.getContext("2d");function i(){n.width=window.innerWidth,n.height=window.innerHeight}i();const o=[];for(let e=0;e<55;e++)o.push({x:Math.random()*n.width,y:Math.random()*n.height,radius:3.2*Math.random()+1,alpha:.85*Math.random()+.15,pulse:Math.random()*Math.PI*2,speedY:-(.7*Math.random()+.15),speedX:.45*(Math.random()-.5),isGold:e%3==0});!function e(){a.clearRect(0,0,n.width,n.height),o.forEach((e=>{e.y+=e.speedY,e.x+=e.speedX,e.pulse+=.05,e.y<0&&(e.y=n.height),(e.x<0||e.x>n.width)&&(e.speedX*=-1);const t=Math.max(.15,e.alpha*(.7+.3*Math.sin(e.pulse)));a.beginPath(),a.arc(e.x,e.y,e.radius,0,2*Math.PI),a.fillStyle=e.isGold?`rgba(254, 240, 138, ${t})`:`rgba(255, 245, 247, ${t})`,a.shadowBlur=12,a.shadowColor=e.isGold?"#fde047":"#ffffff",a.fill()})),skyAnimationId=document.getElementById(t)?.classList.contains("active")?requestAnimationFrame(e):null}(),window.addEventListener("resize",i)}const tributeVideo=document.getElementById("tribute-video");tributeVideo&&(tributeVideo.addEventListener("play",(()=>{bgAudio&&!bgAudio.paused&&(bgAudio.pause(),isMuted=!0,updateAudioUI(!1))})),tributeVideo.addEventListener("ended",(()=>{startFireworks()})));const fwCanvas=document.getElementById("fireworks-canvas"),fwCtx=fwCanvas.getContext("2d");let fwParticles=[],fwAnimationId=null;function startFireworks(){if(fwAnimationId)return;fwCanvas.classList.remove("opacity-0");const e=document.getElementById("fireworks-msg");e.classList.remove("opacity-0"),e.classList.add("pointer-events-auto"),resizeFw(),animateFireworks(),setTimeout((()=>createHeartFirework(fwCanvas.width/2,fwCanvas.height/3)),300),setTimeout((()=>createFirework(fwCanvas.width/4,fwCanvas.height/2.2)),800),setTimeout((()=>createFirework(3*fwCanvas.width/4,fwCanvas.height/2.2)),1200)}function resizeFw(){fwCanvas.width=window.innerWidth,fwCanvas.height=window.innerHeight}window.addEventListener("resize",resizeFw);class FireworkParticle{constructor(e,t,n,a,i){this.x=e,this.y=t,this.color=n,this.velocity=void 0!==a?{x:a,y:i}:{x:(Math.random()-.5)*(9*Math.random()+4),y:(Math.random()-.5)*(9*Math.random()+4)},this.alpha=1,this.friction=.975,this.gravity=.13}draw(){fwCtx.globalAlpha=this.alpha,fwCtx.beginPath(),fwCtx.arc(this.x,this.y,2.5,0,2*Math.PI,!1),fwCtx.fillStyle=this.color,fwCtx.fill()}update(){this.velocity.x*=this.friction,this.velocity.y*=this.friction,this.velocity.y+=this.gravity,this.x+=this.velocity.x,this.y+=this.velocity.y,this.alpha-=.013}}function createFirework(e,t){const n=["#ff2a6d","#05d9e8","#f9c80e","#ff6b9d","#a855f7","#fb923c","#34d399"],a=n[Math.floor(Math.random()*n.length)];for(let n=0;n<140;n++)fwParticles.push(new FireworkParticle(e,t,a))}function createHeartFirework(e,t){const n=["#ff4d6d","#ff8fa3","#ffd166"],a=n[Math.floor(Math.random()*n.length)];for(let n=0;n<120;n++){const i=2*Math.PI*n/120,o=16*Math.pow(Math.sin(i),3),s=-(13*Math.cos(i)-5*Math.cos(2*i)-2*Math.cos(3*i)-Math.cos(4*i));fwParticles.push(new FireworkParticle(e,t,a,.32*o,.32*s))}}function animateFireworks(){if(fwAnimationId=requestAnimationFrame(animateFireworks),fwCtx.globalCompositeOperation="source-over",fwCtx.fillStyle="rgba(10, 5, 15, 0.18)",fwCtx.fillRect(0,0,fwCanvas.width,fwCanvas.height),fwCtx.globalCompositeOperation="lighter",fwParticles.forEach(((e,t)=>{e.alpha>0?(e.update(),e.draw()):fwParticles.splice(t,1)})),Math.random()<.045){const e=Math.random()*fwCanvas.width,t=Math.random()*fwCanvas.height*.55;Math.random()<.3?createHeartFirework(e,t):createFirework(e,t)}}</script>
 </body>
 </html>
