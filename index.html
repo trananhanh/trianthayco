@@ -1,1872 +1,421 @@
 <!doctype html>
-<html lang="vi">
+<html lang=vi>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Tri Ân Ngày Nhà Giáo Việt Nam 20/11 · Kỷ Niệm Thanh Xuân</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --ios-spring: cubic-bezier(0.32, 1.45, 0.62, 1);
-      --ios-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-      --glass-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.32) 55%, rgba(255, 240, 245, 0.45) 100%);
-      --glass-subtle: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 100%);
-      --glass-dark: linear-gradient(145deg, rgba(16, 33, 29, 0.88) 0%, rgba(10, 20, 20, 0.94) 100%);
-      --ai-gradient: linear-gradient(120deg, #ff5f8f, #ff9e5e, #ffd166, #60a5fa, #c084fc, #ff5f8f);
-    }
-
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
-      user-select: none;
-      background-color: #140f16;
-      margin: 0;
-      padding: 0;
-      color: #24161e;
-    }
-
-    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-chalk { font-family: 'Dancing Script', cursive; }
-    .font-handwriting { font-family: 'Patrick Hand', cursive; }
-    .font-calligraphy { font-family: 'Great Vibes', cursive; }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(225, 29, 72, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(225, 29, 72, 0.45); }
-
-    /* Glass Surfaces */
-    .liquid-glass {
-      position: relative;
-      background: var(--glass-surface);
-      backdrop-filter: blur(32px) saturate(210%);
-      -webkit-backdrop-filter: blur(32px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow:
-        0 24px 54px -14px rgba(136, 19, 55, 0.18),
-        0 4px 16px rgba(0, 0, 0, 0.04),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
-        inset 0 -1.5px 2px rgba(255, 228, 238, 0.45);
-    }
-
-    .liquid-glass-subtle {
-      background: var(--glass-subtle);
-      backdrop-filter: blur(20px) saturate(185%);
-      -webkit-backdrop-filter: blur(20px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.68);
-      box-shadow: 0 10px 28px -8px rgba(136, 19, 55, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-    }
-
-    .liquid-glass-dark {
-      background: var(--glass-dark);
-      backdrop-filter: blur(36px) saturate(190%);
-      -webkit-backdrop-filter: blur(36px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        0 32px 68px -15px rgba(0, 0, 0, 0.58),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.36),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.08);
-    }
-
-    .spatial-tilt {
-      transform-style: preserve-3d;
-      transition: transform 0.25s var(--ios-smooth), box-shadow 0.35s ease;
-      will-change: transform;
-    }
-
-    .spatial-tilt::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.1) 38%, transparent 72%);
-      opacity: 0.72;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Dynamic Island */
-    .dynamic-island {
-      background: rgba(15, 13, 20, 0.84);
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.28);
-      transition: all 0.45s var(--ios-spring);
-    }
-
-    .dynamic-island.expanded {
-      background: rgba(15, 13, 20, 0.94);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.24), inset 0 1px 1.5px rgba(255, 255, 255, 0.34);
-    }
-
-    .island-expanded {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      transition: max-height 0.42s var(--ios-smooth), opacity 0.28s ease, padding 0.32s ease;
-    }
-
-    .dynamic-island.expanded .island-expanded {
-      max-height: 240px;
-      opacity: 1;
-      padding-top: 0.55rem !important;
-      padding-bottom: 0.9rem !important;
-    }
-
-    .island-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.92);
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .island-nav-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .island-nav-btn.active {
-      background: rgba(225, 29, 72, 0.42);
-      border-color: rgba(251, 113, 133, 0.6);
-    }
-
-    .eq-bar {
-      width: 2.5px;
-      height: 11px;
-      border-radius: 999px;
-      background: linear-gradient(to top, #fb7185, #fde047);
-      animation: eqBounce 0.85s ease-in-out infinite alternate;
-    }
-    .eq-bar:nth-child(2) { animation-delay: 0.2s; height: 15px; }
-    .eq-bar:nth-child(3) { animation-delay: 0.4s; height: 8px; }
-    .eq-paused .eq-bar { animation-play-state: paused; height: 4px !important; opacity: 0.45; }
-    @keyframes eqBounce { 0% { transform: scaleY(0.35); } 100% { transform: scaleY(1); } }
-
-    .island-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      transition: all 0.35s var(--ios-spring);
-      cursor: pointer;
-      border: none;
-      padding: 0;
-    }
-
-    .island-dot.active {
-      width: 18px;
-      background: linear-gradient(90deg, #fb7185, #fbbf24);
-      box-shadow: 0 0 8px rgba(251, 113, 133, 0.75);
-    }
-
-    /* Bottom Dock */
-    .ios-dock {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.44) 100%);
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 14px 36px rgba(136, 19, 55, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.96);
-    }
-
-    .dock-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #881337;
-      transition: all 0.32s var(--ios-spring);
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      white-space: nowrap;
-    }
-
-    .dock-item:hover { background: rgba(255, 255, 255, 0.62); }
-
-    .dock-item.active {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.38);
-    }
-
-    /* Screens */
-    .screen {
-      display: none;
-      opacity: 0;
-      transform: scale(0.98) translateY(10px);
-      transition: opacity 0.5s var(--ios-smooth), transform 0.55s var(--ios-spring);
-      width: 100%;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    .screen.active {
-      display: flex;
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-
-    /* Backgrounds */
-    .ios-wallpaper {
-      background:
-        radial-gradient(circle at 14% 18%, rgba(255, 182, 193, 0.72) 0%, transparent 44%),
-        radial-gradient(circle at 86% 18%, rgba(253, 224, 171, 0.78) 0%, transparent 46%),
-        radial-gradient(circle at 76% 84%, rgba(244, 162, 184, 0.66) 0%, transparent 48%),
-        radial-gradient(circle at 20% 85%, rgba(196, 219, 255, 0.62) 0%, transparent 48%),
-        linear-gradient(145deg, #fff8f5 0%, #fde6e9 52%, #f8d5de 100%);
-      background-attachment: fixed;
-    }
-
-    .mesh-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(58px);
-      opacity: 0.65;
-      pointer-events: none;
-      z-index: 0;
-      animation: orbDrift 15s ease-in-out infinite alternate;
-    }
-    @keyframes orbDrift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, -22px) scale(1.1); }
-    }
-
-    /* Welcome Screen */
-    .ios-lock-clock {
-      font-size: clamp(4rem, 13vw, 7rem);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(225, 29, 72, 0.42) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 10px 24px rgba(190, 18, 60, 0.16));
-    }
-
-    .ai-glow-pill {
-      background: var(--ai-gradient);
-      background-size: 250% 250%;
-      animation: aiShift 5s ease infinite;
-      box-shadow: 0 14px 32px -6px rgba(225, 29, 72, 0.32);
-    }
-    @keyframes aiShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .sunburst-aura {
-      position: absolute;
-      width: min(470px, 92vw);
-      height: min(470px, 92vw);
-      border-radius: 50%;
-      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.4) 0deg 10deg, transparent 10deg 20deg);
-      mask-image: radial-gradient(circle, black 25%, transparent 68%);
-      -webkit-mask-image: radial-gradient(circle, black 25%, transparent 68%);
-      animation: spinAura 34s linear infinite;
-      pointer-events: none;
-      z-index: 2;
-    }
-    @keyframes spinAura { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .halo-ring {
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 0 28px rgba(244, 63, 94, 0.22);
-      animation: pulseRing 3.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .halo-ring:nth-child(2) { animation-delay: 1.7s; }
-    @keyframes pulseRing {
-      0% { transform: scale(0.94); opacity: 0.9; }
-      100% { transform: scale(1.42); opacity: 0; }
-    }
-
-    .welcome-badge {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 240, 244, 0.38) 100%);
-      backdrop-filter: blur(34px) saturate(215%);
-      -webkit-backdrop-filter: blur(34px) saturate(215%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 28px 64px rgba(190, 24, 93, 0.22),
-        0 0 42px rgba(255, 255, 255, 0.52),
-        inset 0 2px 3px rgba(255, 255, 255, 0.98),
-        inset 0 -3px 8px rgba(244, 63, 94, 0.14);
-      animation: floatSlow 4.8s ease-in-out infinite;
-      overflow: hidden;
-    }
-    .welcome-badge::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -75%;
-      width: 50%;
-      height: 200%;
-      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.78) 50%, rgba(255, 255, 255, 0) 100%);
-      transform: rotate(25deg);
-      animation: badgeShimmer 4.5s infinite;
-      pointer-events: none;
-    }
-    @keyframes badgeShimmer { 0%, 40% { left: -75%; } 100% { left: 135%; } }
-    @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
-    .shimmer-gold-rose {
-      background: linear-gradient(120deg, #9f1239 12%, #e11d48 36%, #d97706 50%, #e11d48 64%, #9f1239 88%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: textShine 5.5s linear infinite;
-    }
-    @keyframes textShine { to { background-position: 220% center; } }
-
-    /* Buttons */
-    .btn-luxe {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.92) 0%, rgba(159, 18, 57, 0.98) 100%);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 12px 28px -6px rgba(225, 29, 72, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
-      transition: transform 0.32s var(--ios-spring), box-shadow 0.32s ease;
-    }
-    .btn-luxe:hover {
-      transform: scale(1.03) translateY(-1px);
-      box-shadow: 0 16px 34px -6px rgba(225, 29, 72, 0.54), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72);
-    }
-    .btn-luxe:active { transform: scale(0.96); }
-    .btn-luxe::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      transform: skewX(-20deg);
-      animation: btnSweep 3.8s infinite;
-    }
-    @keyframes btnSweep { 0%, 55% { left: -100%; } 100% { left: 160%; } }
-
-    /* Photo Polaroid Frames */
-    .glass-photo-frame {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.5));
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 22px;
-      padding: 10px 10px 14px;
-      box-shadow: 0 14px 32px rgba(136, 19, 55, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
-      transition: transform 0.4s var(--ios-spring), box-shadow 0.35s ease;
-      cursor: pointer;
-    }
-    .glass-photo-frame:hover {
-      transform: translateY(-6px) rotate(0deg) scale(1.03) !important;
-      z-index: 30;
-      box-shadow: 0 22px 44px rgba(136, 19, 55, 0.24), inset 0 1.5px 1.5px #fff;
-    }
-
-    /* Chalkboard Screen */
-    #screen-chalkboard {
-      background:
-        radial-gradient(circle at 20% 25%, rgba(232, 213, 196, 0.9) 0%, transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(199, 166, 137, 0.9) 0%, transparent 50%),
-        linear-gradient(135deg, #cbb096 0%, #8b6f56 100%);
-      background-attachment: fixed;
-    }
-
-    .chalkboard-container {
-      border-radius: 32px;
-      position: relative;
-      background-image:
-        radial-gradient(circle at 50% 38%, rgba(42, 94, 74, 0.48) 0%, rgba(11, 25, 21, 0.92) 100%);
-      border: 6px solid rgba(112, 82, 56, 0.72);
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.52),
-        inset 0 0 40px rgba(0, 0, 0, 0.35),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.25);
-    }
-
-    .chalk-text {
-      color: rgba(255, 246, 248, 0.98);
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.72), 0 0 20px rgba(244, 114, 182, 0.42);
-    }
-
-    .chalk-underline {
-      width: 0;
-      height: 3px;
-      margin: 12px auto 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, #fbcfe8, #fde68a, #fbcfe8, transparent);
-      box-shadow: 0 0 14px rgba(253, 230, 138, 0.85);
-      transition: width 1s var(--ios-smooth);
-    }
-    .chalk-underline.drawn { width: min(260px, 65%); }
-
-    .glass-widget-note {
-      background: linear-gradient(135deg, rgba(254, 240, 138, 0.38), rgba(253, 224, 71, 0.2));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(254, 249, 195, 0.58);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      border-radius: 16px;
-    }
-
-    .glow-pulse-btn { animation: btnHalo 2.2s infinite; }
-    @keyframes btnHalo {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65), 0 12px 24px rgba(0, 0, 0, 0.3); }
-      50% { box-shadow: 0 0 0 12px rgba(244, 63, 94, 0), 0 14px 28px rgba(0, 0, 0, 0.35); }
-    }
-
-    /* Envelope Modal */
-    .envelope-wrapper { perspective: 1200px; }
-    .envelope {
-      width: min(460px, 90vw);
-      height: 275px;
-      background: linear-gradient(145deg, rgba(255, 248, 242, 0.96), rgba(244, 226, 211, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      position: relative;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
-      border-radius: 22px;
-      transition: transform 0.55s var(--ios-spring);
-    }
-    .envelope.open {
-      transform: translateY(85px);
-    }
-    .envelope .flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 53%;
-      background: linear-gradient(180deg, #eed7c4, #dfc1a8);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top;
-      transition: transform 0.6s var(--ios-smooth) 0.1s, z-index 0.2s ease 0.35s;
-      z-index: 4;
-      border-radius: 22px 22px 0 0;
-    }
-    .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
-    .envelope .pocket {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(145deg, #fcf2e8, #f0dcc9);
-      clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%);
-      z-index: 3;
-      border-radius: 22px;
-    }
-    .letter {
-      position: absolute;
-      left: 4%; right: 4%; bottom: 12px; top: 12px;
-      background: rgba(255, 253, 250, 0.98);
-      background-image: repeating-linear-gradient(transparent 0, transparent 28px, rgba(225, 29, 72, 0.07) 29px);
-      padding: 22px 22px;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-      transition: all 0.7s var(--ios-spring);
-      z-index: 2;
-      opacity: 0;
-      transform: translateY(0);
-      overflow-y: auto;
-    }
-    .envelope.open .letter {
-      opacity: 1;
-      transform: translateY(-200px);
-      height: min(440px, 66vh);
-      z-index: 10;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.35);
-    }
-    .wax-seal {
-      position: absolute;
-      top: 47%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 58px; height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #f43f5e 0%, #9f1239 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 8px 20px rgba(159, 18, 57, 0.45), 0 0 24px rgba(251, 191, 36, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fef08a;
-      font-size: 22px;
-      cursor: pointer;
-      z-index: 5;
-      animation: sealPulse 2s infinite;
-    }
-    @keyframes sealPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -50%) scale(1.1); }
-    }
-    .envelope.open .wax-seal { display: none; }
-
-    /* Sky & Gallery Stage */
-    .sky-stage {
-      background: linear-gradient(180deg, #b8d4f8 0%, #f7ced6 44%, #ffe7cc 78%, #f8cbbd 100%);
-      position: relative;
-      isolation: isolate;
-    }
-
-    .sky-bg {
-      position: absolute;
-      inset: 0;
-      z-index: -3;
-      background:
-        radial-gradient(ellipse at 15% 20%, rgba(255, 255, 255, 0.85) 0 6%, transparent 25%),
-        radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.78) 0 8%, transparent 28%),
-        radial-gradient(ellipse at 50% 5%, rgba(255, 255, 255, 0.48), transparent 36%),
-        linear-gradient(180deg, #b4d1f7 0%, #edd0e5 38%, #ffe5ca 72%, #f8cdbf 100%);
-    }
-
-    .sun-ray {
-      position: absolute;
-      inset: -15% -10% auto;
-      height: 70%;
-      background: radial-gradient(ellipse at 50% 75%, rgba(255, 250, 218, 0.72), transparent 58%);
-      pointer-events: none;
-      z-index: -1;
-      animation: pulseRay 7s ease-in-out infinite alternate;
-    }
-    @keyframes pulseRay { from { opacity: 0.55; transform: scale(0.97); } to { opacity: 0.92; transform: scale(1.03); } }
-
-    .gallery-title {
-      color: #be123c;
-      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
-      line-height: 1.15;
-    }
-
-    .gallery-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 6px auto 0;
-      width: min(340px, 70vw);
-    }
-    .gallery-divider::before,
-    .gallery-divider::after {
-      content: "";
-      flex: 1;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, rgba(225, 29, 72, 0.5), transparent);
-    }
-
-    /* Organized Staggered Polaroid Grid */
-    .polaroid-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 20px;
-      width: min(1160px, 100%);
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .polaroid-grid {
-        grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
-        gap: 24px;
-      }
-    }
-
-    .polaroid-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.54) 100%);
-      backdrop-filter: blur(18px) saturate(190%);
-      -webkit-backdrop-filter: blur(18px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 20px;
-      padding: 9px 9px 14px;
-      box-shadow: 0 14px 30px rgba(96, 52, 62, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
-      cursor: pointer;
-      transition: transform 0.38s var(--ios-spring), box-shadow 0.32s ease;
-      transform: rotate(var(--tilt, 0deg));
-      display: flex;
-      flex-direction: column;
-    }
-
-    .polaroid-card:hover {
-      transform: translateY(-8px) rotate(0deg) scale(1.04);
-      z-index: 25;
-      box-shadow: 0 24px 44px rgba(159, 18, 57, 0.22), 0 0 20px rgba(255, 255, 255, 0.85);
-    }
-
-    .polaroid-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 13px;
-      overflow: hidden;
-      background: #f5e6e8;
-    }
-
-    .polaroid-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s var(--ios-smooth);
-    }
-
-    .polaroid-card:hover .polaroid-thumb img {
-      transform: scale(1.07);
-    }
-
-    .polaroid-caption {
-      padding-top: 9px;
-      color: #6b2137;
-      text-align: center;
-      font-family: 'Patrick Hand', cursive;
-      font-size: 15px;
-      line-height: 1.25;
-      font-weight: 600;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .filter-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #881337;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .filter-pill:hover { background: rgba(255, 255, 255, 0.85); }
-    .filter-pill.active {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
-    }
-
-    /* Particles & Click Sparks */
-    .particle {
-      position: fixed;
-      pointer-events: none;
-      animation: floatUp 10s linear infinite;
-      z-index: 4;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(105vh) translateX(0) scale(0.6) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.78; }
-      50% { transform: translateY(50vh) translateX(22px) scale(1) rotate(180deg); }
-      85% { opacity: 0.75; }
-      100% { transform: translateY(-10vh) translateX(-18px) scale(1.1) rotate(360deg); opacity: 0; }
-    }
-
-    .click-spark {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      font-size: 14px;
-      animation: sparkBurst 0.72s ease-out forwards;
-    }
-    @keyframes sparkBurst {
-      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(45deg); opacity: 0; }
-    }
-
-    .btn-restart-fw {
-      background: rgba(225, 29, 72, 0.88);
-      backdrop-filter: blur(20px);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
-      transition: transform 0.32s var(--ios-spring), background 0.25s ease;
-    }
-    .btn-restart-fw:hover { background: rgba(225, 29, 72, 0.98); transform: scale(1.05); }
-  </style>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tri Ân Ngày Nhà Giáo Việt Nam 20/11 · Kỷ Niệm Thanh Xuân</title>
+<script src=https://cdn.tailwindcss.com></script>
+<link rel=preconnect href=https://fonts.googleapis.com>
+<link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Patrick+Hand&display=swap" rel=stylesheet>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css>
+<style>:root{--ios-spring:cubic-bezier(0.32, 1.45, 0.62, 1);--ios-smooth:cubic-bezier(0.22, 1, 0.36, 1);--glass-surface:linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.32) 55%, rgba(255, 240, 245, 0.45) 100%);--glass-subtle:linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 100%);--glass-dark:linear-gradient(145deg, rgba(16, 33, 29, 0.88) 0%, rgba(10, 20, 20, 0.94) 100%);--ai-gradient:linear-gradient(120deg, #ff5f8f, #ff9e5e, #ffd166, #60a5fa, #c084fc, #ff5f8f)}*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:hidden;user-select:none;background-color:#140f16;margin:0;padding:0;color:#24161e}.font-editorial{font-family:'Cormorant Garamond',Georgia,serif}.font-chalk{font-family:'Dancing Script',cursive}.font-handwriting{font-family:'Patrick Hand',cursive}.font-calligraphy{font-family:'Great Vibes',cursive}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:0 0}::-webkit-scrollbar-thumb{background:rgba(225,29,72,.25);border-radius:999px}::-webkit-scrollbar-thumb:hover{background:rgba(225,29,72,.45)}.liquid-glass{position:relative;background:var(--glass-surface);backdrop-filter:blur(32px) saturate(210%);-webkit-backdrop-filter:blur(32px) saturate(210%);border:1px solid rgba(255,255,255,.82);box-shadow:0 24px 54px -14px rgba(136,19,55,.18),0 4px 16px rgba(0,0,0,.04),inset 0 1.5px 1.5px rgba(255,255,255,.96),inset 0 -1.5px 2px rgba(255,228,238,.45)}.liquid-glass-subtle{background:var(--glass-subtle);backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%);border:1px solid rgba(255,255,255,.68);box-shadow:0 10px 28px -8px rgba(136,19,55,.12),inset 0 1px 1px rgba(255,255,255,.9)}.liquid-glass-dark{background:var(--glass-dark);backdrop-filter:blur(36px) saturate(190%);-webkit-backdrop-filter:blur(36px) saturate(190%);border:1px solid rgba(255,255,255,.28);box-shadow:0 32px 68px -15px rgba(0,0,0,.58),inset 0 1.5px 1.5px rgba(255,255,255,.36),inset 0 -1px 2px rgba(255,255,255,.08)}.spatial-tilt{transform-style:preserve-3d;transition:transform .25s var(--ios-smooth),box-shadow .35s ease;will-change:transform}.spatial-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,50%) var(--my,20%),rgba(255,255,255,.52) 0,rgba(255,255,255,.1) 38%,transparent 72%);opacity:.72;pointer-events:none;z-index:1}.dynamic-island{background:rgba(15,13,20,.84);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border:1px solid rgba(255,255,255,.2);box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 1px rgba(255,255,255,.28);transition:all .45s var(--ios-spring)}.dynamic-island.expanded{background:rgba(15,13,20,.94);box-shadow:0 24px 55px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.24),inset 0 1px 1.5px rgba(255,255,255,.34)}.island-expanded{max-height:0;opacity:0;overflow:hidden;padding-top:0!important;padding-bottom:0!important;transition:max-height .42s var(--ios-smooth),opacity .28s ease,padding .32s ease}.dynamic-island.expanded .island-expanded{max-height:240px;opacity:1;padding-top:.55rem!important;padding-bottom:.9rem!important}.island-nav-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.92);font-weight:600;cursor:pointer;transition:all .22s ease}.island-nav-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}.island-nav-btn.active{background:rgba(225,29,72,.42);border-color:rgba(251,113,133,.6)}.eq-bar{width:2.5px;height:11px;border-radius:999px;background:linear-gradient(to top,#fb7185,#fde047);animation:eqBounce .85s ease-in-out infinite alternate}.eq-bar:nth-child(2){animation-delay:.2s;height:15px}.eq-bar:nth-child(3){animation-delay:.4s;height:8px}.eq-paused .eq-bar{animation-play-state:paused;height:4px!important;opacity:.45}@keyframes eqBounce{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}.island-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.28);transition:all .35s var(--ios-spring);cursor:pointer;border:none;padding:0}.island-dot.active{width:18px;background:linear-gradient(90deg,#fb7185,#fbbf24);box-shadow:0 0 8px rgba(251,113,133,.75)}.ios-dock{background:linear-gradient(135deg,rgba(255,255,255,.76) 0,rgba(255,255,255,.44) 100%);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 36px rgba(136,19,55,.16),inset 0 1px 1px rgba(255,255,255,.96)}.dock-item{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#881337;transition:all .32s var(--ios-spring);cursor:pointer;border:none;background:0 0;white-space:nowrap}.dock-item:hover{background:rgba(255,255,255,.62)}.dock-item.active{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;box-shadow:0 6px 18px rgba(225,29,72,.38)}.screen{display:none;opacity:0;transform:scale(.98) translateY(10px);transition:opacity .5s var(--ios-smooth),transform .55s var(--ios-spring);width:100%;min-height:100vh;position:relative;overflow-x:hidden}.screen.active{display:flex;opacity:1;transform:scale(1) translateY(0)}.ios-wallpaper{background:radial-gradient(circle at 14% 18%,rgba(255,182,193,.72) 0,transparent 44%),radial-gradient(circle at 86% 18%,rgba(253,224,171,.78) 0,transparent 46%),radial-gradient(circle at 76% 84%,rgba(244,162,184,.66) 0,transparent 48%),radial-gradient(circle at 20% 85%,rgba(196,219,255,.62) 0,transparent 48%),linear-gradient(145deg,#fff8f5 0,#fde6e9 52%,#f8d5de 100%);background-attachment:fixed}.mesh-orb{position:absolute;border-radius:50%;filter:blur(58px);opacity:.65;pointer-events:none;z-index:0;animation:orbDrift 15s ease-in-out infinite alternate}@keyframes orbDrift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(28px,-22px) scale(1.1)}}.ios-lock-clock{font-size:clamp(4rem, 13vw, 7rem);background:linear-gradient(180deg,rgba(255,255,255,.96) 0,rgba(225,29,72,.42) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 24px rgba(190, 18, 60, .16))}.ai-glow-pill{background:var(--ai-gradient);background-size:250% 250%;animation:aiShift 5s ease infinite;box-shadow:0 14px 32px -6px rgba(225,29,72,.32)}@keyframes aiShift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}.sunburst-aura{position:absolute;width:min(470px,92vw);height:min(470px,92vw);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.4) 0deg 10deg,transparent 10deg 20deg);mask-image:radial-gradient(circle,black 25%,transparent 68%);-webkit-mask-image:radial-gradient(circle,black 25%,transparent 68%);animation:spinAura 34s linear infinite;pointer-events:none;z-index:2}@keyframes spinAura{from{transform:rotate(0)}to{transform:rotate(360deg)}}.halo-ring{position:absolute;width:300px;height:300px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 28px rgba(244,63,94,.22);animation:pulseRing 3.4s cubic-bezier(.2,.8,.4,1) infinite;pointer-events:none;z-index:3}.halo-ring:nth-child(2){animation-delay:1.7s}@keyframes pulseRing{0%{transform:scale(.94);opacity:.9}100%{transform:scale(1.42);opacity:0}}.welcome-badge{background:linear-gradient(145deg,rgba(255,255,255,.78) 0,rgba(255,240,244,.38) 100%);backdrop-filter:blur(34px) saturate(215%);-webkit-backdrop-filter:blur(34px) saturate(215%);border:1.5px solid rgba(255,255,255,.92);box-shadow:0 28px 64px rgba(190,24,93,.22),0 0 42px rgba(255,255,255,.52),inset 0 2px 3px rgba(255,255,255,.98),inset 0 -3px 8px rgba(244,63,94,.14);animation:floatSlow 4.8s ease-in-out infinite;overflow:hidden}.welcome-badge::after{content:"";position:absolute;top:-50%;left:-75%;width:50%;height:200%;background:linear-gradient(to right,rgba(255,255,255,0) 0,rgba(255,255,255,.78) 50%,rgba(255,255,255,0) 100%);transform:rotate(25deg);animation:badgeShimmer 4.5s infinite;pointer-events:none}@keyframes badgeShimmer{0%,40%{left:-75%}100%{left:135%}}@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.shimmer-gold-rose{background:linear-gradient(120deg,#9f1239 12%,#e11d48 36%,#d97706 50%,#e11d48 64%,#9f1239 88%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:textShine 5.5s linear infinite}@keyframes textShine{to{background-position:220% center}}.btn-luxe{background:linear-gradient(135deg,rgba(225,29,72,.92) 0,rgba(159,18,57,.98) 100%);color:#fff;border:1px solid rgba(255,255,255,.48);position:relative;overflow:hidden;box-shadow:0 12px 28px -6px rgba(225,29,72,.42),inset 0 1.5px 1px rgba(255,255,255,.55);transition:transform .32s var(--ios-spring),box-shadow .32s ease}.btn-luxe:hover{transform:scale(1.03) translateY(-1px);box-shadow:0 16px 34px -6px rgba(225,29,72,.54),inset 0 1.5px 1.5px rgba(255,255,255,.72)}.btn-luxe:active{transform:scale(.96)}.btn-luxe::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:btnSweep 3.8s infinite}@keyframes btnSweep{0%,55%{left:-100%}100%{left:160%}}.glass-photo-frame{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.5));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.92);border-radius:22px;padding:10px 10px 14px;box-shadow:0 14px 32px rgba(136,19,55,.14),inset 0 1.5px 1px rgba(255,255,255,.98);transition:transform .4s var(--ios-spring),box-shadow .35s ease;cursor:pointer}.glass-photo-frame:hover{transform:translateY(-6px) rotate(0) scale(1.03)!important;z-index:30;box-shadow:0 22px 44px rgba(136,19,55,.24),inset 0 1.5px 1.5px #fff}#screen-chalkboard{background:radial-gradient(circle at 20% 25%,rgba(232,213,196,.9) 0,transparent 45%),radial-gradient(circle at 80% 75%,rgba(199,166,137,.9) 0,transparent 50%),linear-gradient(135deg,#cbb096 0,#8b6f56 100%);background-attachment:fixed}.chalkboard-container{border-radius:32px;position:relative;background-image:radial-gradient(circle at 50% 38%,rgba(42,94,74,.48) 0,rgba(11,25,21,.92) 100%);border:6px solid rgba(112,82,56,.72);box-shadow:0 30px 70px rgba(0,0,0,.52),inset 0 0 40px rgba(0,0,0,.35),inset 0 1.5px 2px rgba(255,255,255,.25)}.chalk-text{color:rgba(255,246,248,.98);text-shadow:0 0 8px rgba(255,255,255,.72),0 0 20px rgba(244,114,182,.42)}.chalk-underline{width:0;height:3px;margin:12px auto 0;border-radius:999px;background:linear-gradient(90deg,transparent,#fbcfe8,#fde68a,#fbcfe8,transparent);box-shadow:0 0 14px rgba(253,230,138,.85);transition:width 1s var(--ios-smooth)}.chalk-underline.drawn{width:min(260px,65%)}.glass-widget-note{background:linear-gradient(135deg,rgba(254,240,138,.38),rgba(253,224,71,.2));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(254,249,195,.58);box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.6);border-radius:16px}.glow-pulse-btn{animation:btnHalo 2.2s infinite}@keyframes btnHalo{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.65),0 12px 24px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 12px rgba(244,63,94,0),0 14px 28px rgba(0,0,0,.35)}}.envelope-wrapper{perspective:1200px}.envelope{width:min(460px,90vw);height:275px;background:linear-gradient(145deg,rgba(255,248,242,.96),rgba(244,226,211,.92));border:1px solid rgba(255,255,255,.9);position:relative;box-shadow:0 28px 65px rgba(0,0,0,.45);border-radius:22px;transition:transform .55s var(--ios-spring)}.envelope.open{transform:translateY(85px)}.envelope .flap{position:absolute;top:0;left:0;right:0;height:53%;background:linear-gradient(180deg,#eed7c4,#dfc1a8);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s var(--ios-smooth) .1s,z-index .2s ease .35s;z-index:4;border-radius:22px 22px 0 0}.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope .pocket{position:absolute;inset:0;background:linear-gradient(145deg,#fcf2e8,#f0dcc9);clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);z-index:3;border-radius:22px}.letter{position:absolute;left:4%;right:4%;bottom:12px;top:12px;background:rgba(255,253,250,.98);background-image:repeating-linear-gradient(transparent 0,transparent 28px,rgba(225,29,72,.07) 29px);padding:22px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.98);box-shadow:0 12px 30px rgba(0,0,0,.15);transition:all .7s var(--ios-spring);z-index:2;opacity:0;transform:translateY(0);overflow-y:auto}.envelope.open .letter{opacity:1;transform:translateY(-200px);height:min(440px,66vh);z-index:10;box-shadow:0 28px 65px rgba(0,0,0,.35)}.wax-seal{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f43f5e 0,#9f1239 100%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 8px 20px rgba(159,18,57,.45),0 0 24px rgba(251,191,36,.65),inset 0 2px 4px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#fef08a;font-size:22px;cursor:pointer;z-index:5;animation:sealPulse 2s infinite}@keyframes sealPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}.envelope.open .wax-seal{display:none}.sky-stage{background:linear-gradient(180deg,#b8d4f8 0,#f7ced6 44%,#ffe7cc 78%,#f8cbbd 100%);position:relative;isolation:isolate}.sky-bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 20%,rgba(255,255,255,.85) 0 6%,transparent 25%),radial-gradient(ellipse at 82% 18%,rgba(255,255,255,.78) 0 8%,transparent 28%),radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.48),transparent 36%),linear-gradient(180deg,#b4d1f7 0,#edd0e5 38%,#ffe5ca 72%,#f8cdbf 100%)}.sun-ray{position:absolute;inset:-15% -10% auto;height:70%;background:radial-gradient(ellipse at 50% 75%,rgba(255,250,218,.72),transparent 58%);pointer-events:none;z-index:-1;animation:pulseRay 7s ease-in-out infinite alternate}@keyframes pulseRay{from{opacity:.55;transform:scale(.97)}to{opacity:.92;transform:scale(1.03)}}.gallery-title{color:#be123c;text-shadow:0 2px 14px rgba(255,255,255,.9);line-height:1.15}.gallery-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 0;width:min(340px,70vw)}.gallery-divider::after,.gallery-divider::before{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,rgba(225,29,72,.5),transparent)}.polaroid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:20px;width:min(1160px,100%);margin:0 auto}@media (min-width:768px){.polaroid-grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:24px}}.polaroid-card{background:linear-gradient(145deg,rgba(255,255,255,.88) 0,rgba(255,255,255,.54) 100%);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);border:1px solid rgba(255,255,255,.92);border-radius:20px;padding:9px 9px 14px;box-shadow:0 14px 30px rgba(96,52,62,.14),inset 0 1.5px 1px rgba(255,255,255,.96);cursor:pointer;transition:transform .38s var(--ios-spring),box-shadow .32s ease;transform:rotate(var(--tilt,0deg));display:flex;flex-direction:column}.polaroid-card:hover{transform:translateY(-8px) rotate(0) scale(1.04);z-index:25;box-shadow:0 24px 44px rgba(159,18,57,.22),0 0 20px rgba(255,255,255,.85)}.polaroid-thumb{position:relative;width:100%;aspect-ratio:4/3;border-radius:13px;overflow:hidden;background:#f5e6e8}.polaroid-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ios-smooth)}.polaroid-card:hover .polaroid-thumb img{transform:scale(1.07)}.polaroid-caption{padding-top:9px;color:#6b2137;text-align:center;font-family:'Patrick Hand',cursive;font-size:15px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.filter-pill{padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;color:#881337;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);cursor:pointer;transition:all .25s ease}.filter-pill:hover{background:rgba(255,255,255,.85)}.filter-pill.active{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(225,29,72,.3)}.particle{position:fixed;pointer-events:none;animation:floatUp 10s linear infinite;z-index:4}@keyframes floatUp{0%{transform:translateY(105vh) translateX(0) scale(.6) rotate(0);opacity:0}15%{opacity:.78}50%{transform:translateY(50vh) translateX(22px) scale(1) rotate(180deg)}85%{opacity:.75}100%{transform:translateY(-10vh) translateX(-18px) scale(1.1) rotate(360deg);opacity:0}}.click-spark{position:fixed;pointer-events:none;z-index:9999;font-size:14px;animation:sparkBurst .72s ease-out forwards}@keyframes sparkBurst{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.15) rotate(45deg);opacity:0}}.btn-restart-fw{background:rgba(225,29,72,.88);backdrop-filter:blur(20px);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.65);transition:transform .32s var(--ios-spring),background .25s ease}.btn-restart-fw:hover{background:rgba(225,29,72,.98);transform:scale(1.05)}</style>
 </head>
-<body class="relative">
-
-  <!-- Background Music -->
-  <audio id="bg-audio" loop preload="metadata">
-    <source src="op02.mp3" type="audio/mp3">
-  </audio>
-
-  <!-- Top Floating Dynamic Island -->
-  <header id="dynamic-island" class="dynamic-island fixed top-3 left-1/2 -translate-x-1/2 z-[100] text-white w-[94vw] max-w-[460px] rounded-[26px] overflow-hidden">
-    <div id="island-compact" class="px-3.5 py-2 flex items-center justify-between gap-2 cursor-pointer" onclick="toggleDynamicIsland(event)">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div id="island-eq" class="flex items-end gap-[2.5px] h-3.5 shrink-0 eq-paused">
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-        </div>
-        <span id="island-label" class="text-xs font-semibold text-white/95 truncate tracking-tight">20/11 · Tri Ân</span>
-      </div>
-
-      <div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/10 shrink-0" onclick="event.stopPropagation()">
-        <button onclick='goToScreen("screen-welcome")' class="island-dot active" data-target="screen-welcome" title="Mở đầu" aria-label="Mở đầu"></button>
-        <button onclick='goToScreen("screen-teacher")' class="island-dot" data-target="screen-teacher" title="Cô Huyền Trang" aria-label="Cô giáo"></button>
-        <button onclick='goToScreen("screen-chalkboard")' class="island-dot" data-target="screen-chalkboard" title="Bảng phấn & Thư" aria-label="Bảng phấn"></button>
-        <button onclick='goToScreen("screen-sky")' class="island-dot" data-target="screen-sky" title="Kỷ niệm 20/11" aria-label="Kỷ niệm 20/11"></button>
-        <button onclick='goToScreen("screen-members")' class="island-dot" data-target="screen-members" title="Thanh xuân cấp 2" aria-label="Thanh xuân cấp 2"></button>
-        <button onclick='goToScreen("screen-video")' class="island-dot" data-target="screen-video" title="Thước phim" aria-label="Thước phim"></button>
-      </div>
-
-      <button id="bgm-toggle" type="button" class="bg-white/15 hover:bg-white/25 active:scale-95 text-white px-2.5 py-1 rounded-full transition flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer border border-white/20 shrink-0">
-        <i id="bgm-icon" class="fa-solid fa-volume-xmark text-white/60"></i>
-        <span id="bgm-status">Nhạc</span>
-      </button>
-    </div>
-
-    <div id="island-expanded" class="island-expanded px-4 pb-4 pt-1 border-t border-white/10">
-      <div class="flex items-center justify-between bg-white/10 rounded-2xl p-2.5 mb-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-pink-500 to-amber-400 flex items-center justify-center shadow shrink-0">
-            <i class="fa-solid fa-music text-white text-sm"></i>
-          </div>
-          <div class="min-w-0">
-            <p class="text-xs font-bold text-white leading-tight truncate">Giai Điệu Tri Ân 20/11</p>
-            <p class="text-[10px] text-white/65 truncate">Nhạc nền kỷ niệm · op02.mp3</p>
-          </div>
-        </div>
-        <button type="button" onclick="startFireworks(); closeDynamicIsland();" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-[11px] font-bold text-white shadow hover:opacity-90 active:scale-95 transition cursor-pointer shrink-0">
-          <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Pháo hoa
-        </button>
-      </div>
-
-      <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-        <button type="button" onclick='goToScreen("screen-welcome"); closeDynamicIsland();' class="island-nav-btn active" data-target="screen-welcome">
-          <i class="fa-solid fa-lock-open text-rose-300"></i><span>Mở đầu</span>
-        </button>
-        <button type="button" onclick='goToScreen("screen-teacher"); closeDynamicIsland();' class="island-nav-btn" data-target="screen-teacher">
-          <i class="fa-solid fa-chalkboard-user text-amber-300"></i><span>Cô Trang</span>
-        </button>
-        <button type="button" onclick='goToScreen("screen-chalkboard"); closeDynamicIsland();' class="island-nav-btn" data-target="screen-chalkboard">
-          <i class="fa-solid fa-envelope-open-text text-pink-300"></i><span>Bảng & Thư</span>
-        </button>
-        <button type="button" onclick='goToScreen("screen-sky"); closeDynamicIsland();' class="island-nav-btn" data-target="screen-sky">
-          <i class="fa-solid fa-images text-sky-300"></i><span>Thầy Cô</span>
-        </button>
-        <button type="button" onclick='goToScreen("screen-members"); closeDynamicIsland();' class="island-nav-btn" data-target="screen-members">
-          <i class="fa-solid fa-users text-emerald-300"></i><span>Cấp 2</span>
-        </button>
-        <button type="button" onclick='goToScreen("screen-video"); closeDynamicIsland();' class="island-nav-btn" data-target="screen-video">
-          <i class="fa-solid fa-film text-purple-300"></i><span>Thước phim</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- SCREEN 0: WELCOME -->
-  <section id="screen-welcome" class="screen ios-wallpaper active flex-col items-center justify-between pt-20 pb-24 px-4 min-h-screen">
-    <div class="mesh-orb w-80 h-80 bg-rose-300/65 top-8 -left-16"></div>
-    <div class="mesh-orb w-96 h-96 bg-amber-200/65 bottom-12 -right-16" style="animation-delay: -5s;"></div>
-    <div class="mesh-orb w-72 h-72 bg-sky-200/55 top-1/3 right-1/4" style="animation-delay: -9s;"></div>
-    <div id="welcome-particles" class="absolute inset-0 pointer-events-none z-[1]"></div>
-
-    <div class="text-center z-10 mt-2 select-none pointer-events-none">
-      <div class="inline-flex items-center gap-2 liquid-glass px-4 py-1.5 rounded-full text-xs font-semibold text-rose-900/90 mb-2">
-        <i class="fa-solid fa-sparkles text-[10px] text-amber-500"></i>
-        <span>20 Tháng 11</span>
-        <span class="opacity-35">|</span>
-        <span class="text-rose-600 font-bold">Kỷ Niệm Thanh Xuân</span>
-      </div>
-      <div class="ios-lock-clock font-extrabold tracking-tighter leading-none">20:11</div>
-    </div>
-
-    <div class="relative flex items-center justify-center my-auto z-20">
-      <div class="sunburst-aura"></div>
-      <div class="halo-ring"></div>
-      <div class="halo-ring"></div>
-      <div class="welcome-badge spatial-tilt relative w-72 h-72 sm:w-80 sm:h-80 rounded-full flex flex-col items-center justify-center text-center p-6 cursor-pointer z-10" onclick='unlockJourney()'>
-        <div class="absolute inset-2.5 border border-white/80 rounded-full pointer-events-none"></div>
-        <div class="w-12 h-12 rounded-2xl liquid-glass-subtle flex items-center justify-center text-rose-500 text-2xl mb-1 shadow-sm">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <h1 class="font-calligraphy text-6xl sm:text-7xl font-bold shimmer-gold-rose my-1 tracking-wider">
-          20 <span class="text-3xl font-sans text-rose-400 font-light">/</span> 11
-        </h1>
-        <div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-rose-400/80 to-transparent my-1"></div>
-        <p class="font-handwriting text-2xl sm:text-3xl text-rose-900 font-bold tracking-wide">Ngày Nhà Giáo Việt Nam</p>
-        <p class="text-[11px] uppercase tracking-[0.22em] text-rose-600/85 font-bold mt-1">Tập thể lớp 9.6 · Kính tặng</p>
-        <div class="mt-2.5 text-rose-500 animate-bounce">
-          <svg class="w-6 h-6 mx-auto fill-current drop-shadow" viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center cursor-pointer z-20 w-full flex flex-col items-center" onclick='unlockJourney()'>
-      <div class="ai-glow-pill p-[2px] rounded-full transition transform hover:scale-105 active:scale-95">
-        <div class="liquid-glass px-6 py-3 rounded-full inline-flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white flex items-center justify-center text-xs shadow">
-            <i class="fa-solid fa-hand-pointer"></i>
-          </span>
-          <div class="text-left">
-            <p class="text-[10px] uppercase tracking-wider text-rose-700 font-bold">Chạm để mở khóa · Bật nhạc kỷ niệm</p>
-            <p class="font-handwriting text-xl sm:text-2xl text-rose-950 font-bold leading-none">Mở Khóa Kỷ Niệm 20/11 ♡</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREEN 1: TEACHER TRIBUTE -->
-  <section id="screen-teacher" class="screen ios-wallpaper flex-col items-center justify-center pt-20 pb-24 px-4 sm:px-8 min-h-screen">
-    <div class="mesh-orb w-96 h-96 bg-pink-300/60 top-16 right-10"></div>
-    <div class="mesh-orb w-80 h-80 bg-rose-200/70 bottom-12 left-8" style="animation-delay: -4s;"></div>
-    <div id="teacher-particles" class="absolute inset-0 pointer-events-none"></div>
-
-    <div class="liquid-glass spatial-tilt relative max-w-4xl w-full rounded-[34px] p-6 sm:p-10 z-20 flex flex-col md:flex-row items-center gap-7 sm:gap-10 my-auto">
-      <div class="absolute -top-3.5 -left-3.5 bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg border border-white/75">
-        <i class="fa-solid fa-heart"></i>
-      </div>
-
-      <div class="shrink-0">
-        <div class="glass-photo-frame transform -rotate-2 w-56 sm:w-64" onclick='openStandaloneLightbox("cotrang.jpg", "Cô Đào Thị Huyền Trang · Cô giáo kính yêu của chúng em ♡")'>
-          <img src="cotrang.jpg" class="w-full h-64 sm:h-72 object-cover rounded-[16px]" alt="Cô Đào Thị Huyền Trang">
-          <p class="font-chalk text-center text-rose-800 text-xl mt-2.5 font-bold">Cô Đào Thị Huyền Trang ♡</p>
-        </div>
-      </div>
-
-      <div class="text-center md:text-left flex-1 min-w-0">
-        <span class="inline-flex items-center gap-1.5 liquid-glass-subtle text-rose-700 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
-          <i class="fa-solid fa-sparkles text-amber-500"></i> Giáo viên chủ nhiệm · Lớp 9.6
-        </span>
-
-        <h2 class="font-calligraphy text-5xl sm:text-6xl shimmer-gold-rose mb-1 leading-tight py-1">Cô Đào Thị Huyền Trang</h2>
-        <p class="text-xs sm:text-sm text-amber-900/90 font-semibold mb-4">
-          <i class="fa-solid fa-book-open mr-1.5 text-rose-500"></i> Môn giảng dạy: Ngữ Văn
-        </p>
-
-        <div class="liquid-glass-subtle border-l-4 border-l-rose-500 p-4 sm:p-5 rounded-2xl mb-6 text-left">
-          <p class="font-editorial italic text-lg sm:text-xl text-rose-950 font-semibold leading-relaxed">
-            “Một cô giáo giỏi giống như ngọn nến – thắp sáng tương lai của bao thế hệ bằng chính sự hy sinh thầm lặng của mình.”
-          </p>
-          <p class="text-xs sm:text-sm text-neutral-700 mt-3 leading-relaxed">
-            Cảm ơn cô đã luôn dịu dàng lắng nghe, bao dung cho những lần nghịch ngợm và tận tâm dìu dắt tập thể lớp chúng em trưởng thành từng ngày.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center md:justify-between gap-3">
-          <button type="button" onclick="sendLoveBurst(this)" class="liquid-glass-subtle hover:bg-white/80 active:scale-95 text-rose-700 text-xs sm:text-sm font-semibold px-4 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer transition">
-            <i class="fa-solid fa-heart text-rose-500"></i>
-            <span>Gửi tim tri ân (<span id="love-count">96</span>)</span>
-          </button>
-          <button type="button" onclick='goToScreen("screen-chalkboard")' class="btn-luxe text-sm font-semibold px-8 py-3.5 rounded-full inline-flex items-center gap-2.5 cursor-pointer">
-            <span>Tiếp tục: Bảng phấn & Thư</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREEN 2: CHALKBOARD & LETTER -->
-  <section id="screen-chalkboard" class="screen flex-col justify-center items-center pt-20 pb-24 px-3 sm:px-6 min-h-screen">
-    <div class="chalkboard-container w-full max-w-5xl flex flex-col justify-between gap-6 p-5 sm:p-8 my-auto overflow-hidden">
-      <div id="chalk-dust-container" class="absolute inset-0 pointer-events-none z-[2]"></div>
-
-      <!-- Top Bar Inside Board -->
-      <div class="relative z-10 flex items-center justify-between gap-3">
-        <div class="glass-widget-note px-3.5 py-2 text-amber-100 text-center">
-          <span class="font-handwriting text-lg sm:text-xl font-bold block text-amber-200 leading-none">20/11 ♡</span>
-          <span class="text-[9px] text-amber-100/80 uppercase tracking-widest block mt-0.5">Kỷ niệm</span>
-        </div>
-
-        <div class="flex items-center gap-3 text-white/70">
-          <div class="hidden sm:flex items-center gap-2 text-sm font-handwriting text-pink-200/85">
-            <i class="fa-solid fa-paper-plane text-rose-300/80 -rotate-12"></i>
-            <span>Viết lên bảng xanh lời tri ân...</span>
-          </div>
-          <button type="button" onclick="replayChalkWriting()" title="Viết lại bảng phấn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs text-white/90 font-medium transition cursor-pointer flex items-center gap-1.5">
-            <i class="fa-solid fa-rotate-right"></i>
-            <span class="hidden sm:inline">Viết lại</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Center Chalk Calligraphy -->
-      <div class="text-center px-2 py-2 sm:py-4 z-10">
-        <div id="chalk-line-1" class="chalk-text font-chalk text-4xl sm:text-6xl md:text-7xl text-pink-200 min-h-[48px] sm:min-h-[82px]"></div>
-        <div id="chalk-line-2" class="chalk-text font-chalk text-3xl sm:text-5xl md:text-6xl text-white mt-1 sm:mt-2 min-h-[44px] sm:min-h-[72px]"></div>
-        <div id="chalk-line-3" class="chalk-text font-handwriting text-3xl sm:text-5xl text-rose-300 font-bold mt-2 min-h-[38px]"></div>
-        <div id="chalk-underline" class="chalk-underline"></div>
-      </div>
-
-      <!-- Clean Polaroid Trio (No Overlap!) -->
-      <div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-2xl w-full mx-auto z-10">
-        <div class="glass-photo-frame transform -rotate-2 !p-1.5 sm:!p-2 !rounded-[16px]" onclick='openStandaloneLightbox("anh03.jpg", "Những ngày bên nhau ♡")'>
-          <img src="anh03.jpg" class="w-full h-20 sm:h-32 object-cover rounded-[11px]" alt="Những ngày bên nhau">
-          <p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1.5 font-bold truncate">Những ngày bên nhau ♡</p>
-        </div>
-        <div class="glass-photo-frame transform rotate-1 !p-1.5 sm:!p-2 !rounded-[16px]" onclick='openStandaloneLightbox("anh01.jpg", "Một thời áo trắng ♡")'>
-          <img src="anh01.jpg" class="w-full h-20 sm:h-32 object-cover rounded-[11px]" alt="Một thời áo trắng">
-          <p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1.5 font-bold truncate">Một thời áo trắng ♡</p>
-        </div>
-        <div class="glass-photo-frame transform rotate-2 !p-1.5 sm:!p-2 !rounded-[16px]" onclick='openStandaloneLightbox("anh02.jpg", "Thanh xuân của chúng mình")'>
-          <img src="anh02.jpg" class="w-full h-20 sm:h-32 object-cover rounded-[11px]" alt="Thanh xuân của chúng mình">
-          <p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1.5 font-bold truncate">Thanh xuân chúng mình</p>
-        </div>
-      </div>
-
-      <!-- Envelope CTA -->
-      <div class="text-center z-20 pt-1">
-        <button id="btn-open-envelope" type="button" class="hidden opacity-0 glow-pulse-btn btn-luxe font-handwriting text-xl sm:text-2xl px-8 py-2.5 rounded-full items-center gap-3 mx-auto cursor-pointer transition-opacity duration-500">
-          <i class="fa-solid fa-envelope-open-text text-amber-300"></i>
-          <span>Mở thư tri ân</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ENVELOPE MODAL -->
-  <div id="envelope-modal" class="fixed inset-0 bg-black/68 backdrop-blur-2xl z-[110] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-500">
-    <div class="envelope-wrapper relative">
-      <div id="envelope" class="envelope">
-        <div class="flap"></div>
-        <div id="wax-seal" class="wax-seal" onclick="openLetter()" title="Chạm để mở thư">
-          <i class="fa-solid fa-heart"></i>
-        </div>
-        <div class="pocket"></div>
-        <div id="letter-content" class="letter flex flex-col justify-between">
-          <div>
-            <h3 class="font-handwriting text-2xl sm:text-3xl font-bold text-rose-800 border-b border-rose-200/80 pb-2 mb-3">
-              Kính gửi thầy cô,
-            </h3>
-            <p class="font-handwriting text-xl sm:text-2xl text-neutral-800 leading-relaxed">
-              Nhân ngày <strong class="text-rose-700">Nhà giáo Việt Nam 20/11</strong>, chúng em kính chúc thầy cô luôn mạnh khỏe, hạnh phúc và mãi giữ trọn ngọn lửa nhiệt huyết trong sự nghiệp trồng người.<br><br>
-              Cảm ơn thầy cô đã luôn tận tâm dạy dỗ, kiên nhẫn uốn nắn và đồng hành cùng chúng em trên hành trình trưởng thành. Những bài học của thầy cô sẽ mãi là hành trang quý giá theo chúng em suốt cuộc đời.
-            </p>
-          </div>
-          <div class="pt-4 mt-3 border-t border-rose-100 flex flex-wrap items-center justify-between gap-3">
-            <p class="font-handwriting text-2xl text-rose-800 font-bold">Học trò của thầy cô ♡</p>
-            <button type="button" onclick='closeEnvelopeModal(); goToScreen("screen-sky");' class="btn-luxe text-sm font-semibold px-6 py-2.5 rounded-full inline-flex items-center gap-2 cursor-pointer">
-              <span>Xem kỷ niệm 20/11</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p id="seal-hint" class="text-white/95 bg-white/15 backdrop-blur-md border border-white/25 px-5 py-2 rounded-full font-handwriting text-xl mt-6 animate-pulse">
-      Chạm vào dấu sáp trái tim để mở thư nhé ♡
-    </p>
-    <button type="button" onclick="closeEnvelopeModal()" aria-label="Đóng hộp thư" class="fixed top-6 right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg cursor-pointer transition">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-  </div>
-
-  <!-- SCREEN 3: 20/11 SKY GALLERY -->
-  <section id="screen-sky" class="screen sky-stage flex-col items-center justify-between pt-20 pb-28 px-4 sm:px-8 min-h-screen">
-    <div class="sky-bg"></div>
-    <div class="sun-ray"></div>
-    <canvas id="sky-canvas" class="fixed inset-0 pointer-events-none z-[1]"></canvas>
-
-    <header class="relative z-10 text-center mt-2 max-w-3xl">
-      <span class="inline-flex items-center gap-2 liquid-glass-subtle px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-rose-800 mb-2">
-        <i class="fa-solid fa-camera-retro text-rose-500"></i> Album Tri Ân · 13 Khoảnh Khắc
-      </span>
-      <h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl">Ngày Nhà Giáo Việt Nam</h2>
-      <div class="gallery-divider text-rose-500 text-sm">♡</div>
-      <p class="font-handwriting text-xl sm:text-2xl text-rose-900/90 mt-1 font-bold tracking-wide">
-        Lưu giữ những khoảnh khắc thanh xuân rực rỡ · 20 / 11
-      </p>
-    </header>
-
-    <main class="relative z-10 w-full my-6">
-      <div id="sky-gallery-grid" class="polaroid-grid"></div>
-    </main>
-
-    <footer class="relative z-10 text-center flex flex-col items-center gap-3">
-      <div class="liquid-glass px-5 py-2.5 rounded-full">
-        <p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">
-          Cảm ơn thầy cô vì đã viết nên những trang thanh xuân đẹp nhất ♡
-        </p>
-      </div>
-      <button type="button" onclick='goToScreen("screen-members")' class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
-        <span>Tiếp tục: Kỷ niệm năm cấp 2</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
-    </footer>
-  </section>
-
-  <!-- SCREEN 4: MIDDLE SCHOOL MEMORIES -->
-  <section id="screen-members" class="screen sky-stage flex-col items-center justify-between pt-20 pb-28 px-4 sm:px-8 min-h-screen">
-    <div class="sky-bg"></div>
-    <div class="sun-ray"></div>
-    <canvas id="members-canvas" class="fixed inset-0 pointer-events-none z-[1]"></canvas>
-
-    <header class="relative z-10 text-center mt-2 max-w-4xl">
-      <span class="inline-flex items-center gap-2 liquid-glass-subtle px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-rose-800 mb-2">
-        <i class="fa-solid fa-school text-rose-500"></i> Nhật Ký Thanh Xuân · Lớp 9.6
-      </span>
-      <h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl">Kỷ Niệm Đẹp Năm Cấp 2</h2>
-      <div class="gallery-divider text-rose-500 text-sm">♡</div>
-      <p class="font-handwriting text-xl sm:text-2xl text-rose-900/90 mt-1 font-bold tracking-wide">
-        Những mảnh ghép tạo nên thanh xuân không thể nào quên ♡
-      </p>
-
-      <!-- Category Filter -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
-        <button type="button" class="filter-pill active" onclick='filterMemberGallery("all", this)'>Tất cả (13)</button>
-        <button type="button" class="filter-pill" onclick='filterMemberGallery("class", this)'>Lớp 9.6 & Cô Trang</button>
-        <button type="button" class="filter-pill" onclick='filterMemberGallery("school", this)'>Hoạt động trường</button>
-      </div>
-    </header>
-
-    <main class="relative z-10 w-full my-6">
-      <div id="members-gallery-grid" class="polaroid-grid"></div>
-    </main>
-
-    <footer class="relative z-10 text-center flex flex-col items-center gap-3">
-      <div class="liquid-glass px-5 py-2.5 rounded-full">
-        <p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">
-          Mãi là một tập thể đoàn kết dưới mái nhà chung của cô ♡
-        </p>
-      </div>
-      <button type="button" onclick='goToScreen("screen-video")' class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
-        <span>Tiếp tục: Xem thước phim kỷ niệm</span>
-        <i class="fa-solid fa-play"></i>
-      </button>
-    </footer>
-  </section>
-
-  <!-- SCREEN 5: VIDEO & FIREWORKS -->
-  <section id="screen-video" class="screen ios-wallpaper flex-col items-center justify-between pt-20 pb-28 px-4 sm:px-8 min-h-screen">
-    <div class="mesh-orb w-96 h-96 bg-rose-300/60 top-12 left-10"></div>
-    <div class="mesh-orb w-80 h-80 bg-amber-200/65 bottom-16 right-10"></div>
-    <div id="video-particles" class="absolute inset-0 pointer-events-none"></div>
-
-    <div class="w-full max-w-4xl flex flex-col items-center my-auto z-20">
-      <span class="inline-flex items-center gap-2 liquid-glass-subtle px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-rose-800 mb-2">
-        <i class="fa-solid fa-clapperboard text-rose-500"></i> Chương Cuối · Lời Kết
-      </span>
-      <h2 class="font-calligraphy text-5xl sm:text-7xl shimmer-gold-rose mb-5 drop-shadow-sm text-center py-1">
-        Thước Phim Kỷ Niệm
-      </h2>
-
-      <div class="liquid-glass w-full rounded-[30px] p-3 sm:p-4">
-        <video id="tribute-video" class="w-full aspect-video rounded-[20px] shadow-lg bg-black" controls playsinline>
-          <source src="giaovien2.mp4" type="video/mp4">
-          Trình duyệt của bạn không hỗ trợ phát video.
-        </video>
-      </div>
-
-      <p class="font-handwriting text-xl sm:text-2xl text-rose-800 mt-4 text-center font-semibold">
-        Hãy xem đến hết video để nhận một bất ngờ rực rỡ nhé ♡
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 mt-3">
-        <button type="button" onclick="startFireworks()" class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-          <span>Bắn pháo hoa chúc mừng</span>
-        </button>
-        <button type="button" onclick="resetApp()" class="liquid-glass-subtle hover:bg-white/80 text-rose-800 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition">
-          <i class="fa-solid fa-rotate-left"></i>
-          <span>Xem lại từ đầu</span>
-        </button>
-      </div>
-    </div>
-
-    <footer class="w-full max-w-4xl liquid-glass text-rose-900 py-5 px-5 text-center mt-8 z-20 rounded-[26px] flex flex-col items-center">
-      <h3 class="font-calligraphy text-3xl font-bold mb-1 text-rose-700">Tri Ân 20/11 · Lớp 9.6</h3>
-      <p class="font-handwriting text-lg sm:text-xl text-rose-950">Email: ngotrananhtuan906@gmail.com</p>
-      <p class="text-xs text-neutral-600 mt-1.5 font-medium">Designed by Ngô Tuấn</p>
-    </footer>
-  </section>
-
-  <!-- FIREWORKS OVERLAY -->
-  <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-[105] opacity-0 transition-opacity duration-700"></canvas>
-  <div id="fireworks-msg" class="fixed inset-0 flex flex-col items-center justify-center pointer-events-none opacity-0 transition-opacity duration-700 z-[106] px-4">
-    <div class="liquid-glass-dark !bg-black/55 px-8 py-10 rounded-[36px] text-center max-w-2xl border border-white/25">
-      <p class="text-xs uppercase tracking-[0.28em] text-amber-200/90 font-semibold mb-2">Chúc mừng Ngày Nhà Giáo Việt Nam 20/11</p>
-      <h1 class="font-calligraphy text-6xl sm:text-8xl text-white drop-shadow-[0_0_25px_rgba(255,100,150,0.95)] leading-tight">
-        Cảm ơn Thầy Cô
-        <span class="text-4xl sm:text-6xl font-handwriting mt-2 block text-amber-200">Mãi Mãi Một Tình Yêu ♡</span>
-      </h1>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
-        <button type="button" onclick="stopFireworks()" class="px-6 py-3 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/30 inline-flex items-center gap-2 cursor-pointer transition">
-          <i class="fa-solid fa-xmark"></i> Đóng pháo hoa
-        </button>
-        <button type="button" onclick="resetApp()" class="btn-restart-fw px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-rotate-left"></i> Xem lại từ đầu
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- BOTTOM FLOATING DOCK -->
-  <nav aria-label="Điều hướng chương" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-[95] pointer-events-none">
-    <div class="ios-dock pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 rounded-full">
-      <button type="button" onclick='goToScreen("screen-welcome")' class="dock-item active" data-target="screen-welcome" title="Mở đầu">
-        <i class="fa-solid fa-house"></i>
-        <span class="hidden md:inline">Mở đầu</span>
-      </button>
-      <button type="button" onclick='goToScreen("screen-teacher")' class="dock-item" data-target="screen-teacher" title="Cô giáo">
-        <i class="fa-solid fa-heart"></i>
-        <span class="hidden md:inline">Cô giáo</span>
-      </button>
-      <button type="button" onclick='goToScreen("screen-chalkboard")' class="dock-item" data-target="screen-chalkboard" title="Bảng & Thư">
-        <i class="fa-solid fa-envelope"></i>
-        <span class="hidden md:inline">Thư</span>
-      </button>
-      <button type="button" onclick='goToScreen("screen-sky")' class="dock-item" data-target="screen-sky" title="Kỷ niệm 20/11">
-        <i class="fa-solid fa-images"></i>
-        <span class="hidden md:inline">20/11</span>
-      </button>
-      <button type="button" onclick='goToScreen("screen-members")' class="dock-item" data-target="screen-members" title="Cấp 2">
-        <i class="fa-solid fa-user-group"></i>
-        <span class="hidden md:inline">Cấp 2</span>
-      </button>
-      <button type="button" onclick='goToScreen("screen-video")' class="dock-item" data-target="screen-video" title="Thước phim">
-        <i class="fa-solid fa-film"></i>
-        <span class="hidden md:inline">Video</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- PHOTO LIGHTBOX WITH PREV / NEXT -->
-  <div id="photo-lightbox" class="fixed inset-0 bg-rose-950/35 backdrop-blur-2xl z-[120] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" onclick="if (event.target === this) closeLightbox();">
-    <div class="relative max-w-3xl w-full p-3 sm:p-4 rounded-[28px] border border-white/90 shadow-[0_25px_65px_rgba(136,19,55,0.28)]" style="background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 244, 247, 0.9)); backdrop-filter: blur(30px);">
-      <div class="relative flex items-center justify-center">
-        <img id="lightbox-img" src="" class="w-full max-h-[72vh] object-contain rounded-[18px] shadow-sm bg-rose-50" alt="Chi tiết ảnh">
-        <button id="lightbox-prev" type="button" onclick="navigateLightbox(-1)" aria-label="Ảnh trước" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-rose-700 shadow-lg flex items-center justify-center cursor-pointer transition active:scale-90">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button id="lightbox-next" type="button" onclick="navigateLightbox(1)" aria-label="Ảnh tiếp theo" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-rose-700 shadow-lg flex items-center justify-center cursor-pointer transition active:scale-90">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-      </div>
-      <div class="flex items-center justify-between gap-3 mt-3 px-1">
-        <p id="lightbox-caption" class="font-handwriting text-xl sm:text-3xl text-rose-900 font-bold"></p>
-        <span id="lightbox-counter" class="text-xs font-bold text-rose-500 shrink-0"></span>
-      </div>
-      <button type="button" onclick="closeLightbox()" aria-label="Đóng ảnh" class="absolute -top-3 -right-3 bg-rose-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg border border-white/85 hover:bg-rose-700 active:scale-90 transition cursor-pointer z-50">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-  </div>
-
-  <script>
-    /* =========================================
-       1. DATA & GRACEFUL FALLBACK
-       ========================================= */
-    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffe4e6"/>
-            <stop offset="100%" stop-color="#fef3c7"/>
-          </linearGradient>
-        </defs>
-        <rect width="400" height="300" fill="url(#g)"/>
-        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-size="44" fill="#e11d48">♡</text>
-        <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#9f1239">Kỷ Niệm 20/11</text>
-      </svg>`
-    );
-
-    const SKY_PHOTOS = [
-      { src: "anh04.jpg", caption: "Những ngày bên nhau ♡", tilt: "-2deg" },
-      { src: "anh05.jpg", caption: "Một thời áo trắng ♡", tilt: "1.8deg" },
-      { src: "anh06.jpg", caption: "Thanh xuân rực rỡ", tilt: "-1.5deg" },
-      { src: "anh07.jpg", caption: "Kỷ niệm không quên", tilt: "2deg" },
-      { src: "anh08.jpg", caption: "Ngày tháng thân thương", tilt: "-2.2deg" },
-      { src: "anh09.jpg", caption: "Nụ cười học trò", tilt: "1.4deg" },
-      { src: "anh010.jpg", caption: "Mãi nhớ thầy cô", tilt: "-1.8deg" },
-      { src: "anh019.jpg", caption: "Một chặng đường đẹp", tilt: "2.2deg" },
-      { src: "anh012.jpg", caption: "Tháng năm rực rỡ", tilt: "-1.2deg" },
-      { src: "anh018.jpg", caption: "Bên mái trường xưa", tilt: "1.6deg" },
-      { src: "anh014.jpg", caption: "Chúng mình của năm ấy", tilt: "-2deg" },
-      { src: "anh015.jpg", caption: "Cùng nhau trưởng thành", tilt: "1.5deg" },
-      { src: "anh020.jpg", caption: "Tri ân thầy cô ♡", tilt: "-1.4deg" }
-    ];
-
-    const MEMBER_PHOTOS = [
-      { src: "anhchaocothu2.jpg", label: "Chào cờ · Trang nghiêm", caption: "Chào cờ — Nghi thức trang nghiêm mỗi sáng thứ 2 hàng tuần", category: "school", tilt: "-2deg" },
-      { src: "anhdichoi.jpg", label: "Đi chơi cuối năm · 9.6", caption: "Tập thể 9.6 — Những khoảnh khắc tươi đẹp bên nhau", category: "class", tilt: "1.8deg" },
-      { src: "anhhoatrangma.jpg", label: "Kỷ niệm Halloween", caption: "Thục Quyên — Khoảnh khắc hóa trang Halloween đáng nhớ", category: "class", tilt: "-1.5deg" },
-      { src: "anhtapthe.jpg", label: "20/10 · Cô Trang & lớp", caption: "Kỷ niệm 20/10 — Cô Trang cùng tập thể lớp 9.6", category: "class", tilt: "2deg" },
-      { src: "aodabong.jpg", label: "Áo đá bóng", caption: "Chụp ảnh áo đá bóng làm kỷ niệm và bị cô Trang phát hiện", category: "class", tilt: "-1.8deg" },
-      { src: "tapthe966.jpg", label: "Kỷ niệm 20/10 · 9.6", caption: "Kỷ niệm 20/10 cùng tập thể lớp 9.6 và cô Trang", category: "class", tilt: "1.6deg" },
-      { src: "anh07.jpg", label: "Hội nghị ở trường", caption: "Hội nghị viên chức tại trường", category: "school", tilt: "-2deg" },
-      { src: "anh08.jpg", label: "Hội nghị · Viên chức", caption: "Hội nghị viên chức trang trọng", category: "school", tilt: "1.4deg" },
-      { src: "anh09.jpg", label: "Quà Trung Thu yêu thương", caption: "Thầy cô tặng quà Trung Thu cho các bạn học sinh", category: "school", tilt: "-1.5deg" },
-      { src: "anh010.jpg", label: "Thầy cô trang nghiêm", caption: "Họp viên chức — Khoảnh khắc trang nghiêm của thầy cô", category: "school", tilt: "2deg" },
-      { src: "anhtapthedaunam.jpg", label: "Lễ kỷ niệm truyền thống", caption: "Lễ kỷ niệm ngày truyền thống ngành giáo dục", category: "school", tilt: "-1.6deg" },
-      { src: "anhtapthetruong.jpg", label: "Kỷ niệm thầy cô", caption: "Thầy cô chụp ảnh tập thể lưu giữ kỷ niệm", category: "school", tilt: "1.8deg" },
-      { src: "anh015.jpg", label: "Khai giảng đầu năm", caption: "Buổi chào cờ khai giảng đầu năm học mới", category: "school", tilt: "-1.2deg" }
-    ];
-
-    function attachFallbackHandlers() {
-      document.querySelectorAll("img").forEach((img) => {
-        if (img.dataset.fallbackBound) return;
-        img.dataset.fallbackBound = "1";
-        img.addEventListener("error", () => {
-          if (img.src !== FALLBACK_IMG) img.src = FALLBACK_IMG;
-        });
-      });
-    }
-
-    function renderPolaroidGallery(containerId, items, showShortLabel = false) {
-      const grid = document.getElementById(containerId);
-      if (!grid) return;
-      grid.innerHTML = "";
-
-      items.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "polaroid-card";
-        card.style.setProperty("--tilt", item.tilt || "0deg");
-        card.innerHTML = `
-          <div class="polaroid-thumb">
-            <img src="${item.src}" alt="${item.label || item.caption}" loading="lazy">
-          </div>
-          <span class="polaroid-caption">${showShortLabel ? item.label : item.caption}</span>
-        `;
-        card.addEventListener("click", () => openGalleryLightbox(items, idx));
-        grid.appendChild(card);
-      });
-
-      attachFallbackHandlers();
-    }
-
-    function filterMemberGallery(category, btn) {
-      document.querySelectorAll(".filter-pill").forEach((pill) => pill.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const filtered = category === "all"
-        ? MEMBER_PHOTOS
-        : MEMBER_PHOTOS.filter((item) => item.category === category);
-      renderPolaroidGallery("members-gallery-grid", filtered, true);
-    }
-
-    renderPolaroidGallery("sky-gallery-grid", SKY_PHOTOS, false);
-    renderPolaroidGallery("members-gallery-grid", MEMBER_PHOTOS, true);
-    attachFallbackHandlers();
-
-    /* =========================================
-       2. DYNAMIC ISLAND & BACKGROUND AUDIO
-       ========================================= */
-    const bgAudio = document.getElementById("bg-audio");
-    const islandEq = document.getElementById("island-eq");
-    const dynamicIsland = document.getElementById("dynamic-island");
-    const bgmToggle = document.getElementById("bgm-toggle");
-    let isMuted = false;
-
-    function toggleDynamicIsland(e) {
-      if (e) e.stopPropagation();
-      dynamicIsland?.classList.toggle("expanded");
-    }
-
-    function closeDynamicIsland() {
-      dynamicIsland?.classList.remove("expanded");
-    }
-
-    function updateAudioUI(playing) {
-      const status = document.getElementById("bgm-status");
-      const icon = document.getElementById("bgm-icon");
-      if (playing) {
-        if (status) status.innerText = "Mở";
-        if (icon) icon.className = "fa-solid fa-volume-high text-rose-300";
-        islandEq?.classList.remove("eq-paused");
-      } else {
-        if (status) status.innerText = "Tắt";
-        if (icon) icon.className = "fa-solid fa-volume-xmark text-white/55";
-        islandEq?.classList.add("eq-paused");
-      }
-    }
-
-    function playBackgroundAudio() {
-      if (!bgAudio || isMuted) return;
-      bgAudio.play().then(() => updateAudioUI(true)).catch(() => {});
-    }
-
-    document.addEventListener("click", (e) => {
-      if (dynamicIsland && !dynamicIsland.contains(e.target)) {
-        closeDynamicIsland();
-      }
-    });
-
-    document.addEventListener("click", () => {
-      if (bgAudio && bgAudio.paused && !isMuted) {
-        playBackgroundAudio();
-      }
-    }, { once: true });
-
-    updateAudioUI(false);
-
-    bgmToggle?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      isMuted = !isMuted;
-      if (isMuted) {
-        bgAudio?.pause();
-        updateAudioUI(false);
-      } else {
-        playBackgroundAudio();
-      }
-    });
-
-    /* =========================================
-       3. NAVIGATION & SCREEN TRANSITIONS
-       ========================================= */
-    const SCREEN_ORDER = [
-      "screen-welcome",
-      "screen-teacher",
-      "screen-chalkboard",
-      "screen-sky",
-      "screen-members",
-      "screen-video"
-    ];
-
-    const SCREEN_TITLES = {
-      "screen-welcome": "20/11 · Mở Đầu",
-      "screen-teacher": "1/5 · Cô Huyền Trang",
-      "screen-chalkboard": "2/5 · Bảng Phấn & Thư",
-      "screen-sky": "3/5 · Kỷ Niệm 20/11",
-      "screen-members": "4/5 · Thanh Xuân Cấp 2",
-      "screen-video": "5/5 · Thước Phim"
-    };
-
-    let currentScreen = "screen-welcome";
-
-    function unlockJourney() {
-      if (!isMuted) playBackgroundAudio();
-      goToScreen("screen-teacher");
-    }
-
-    function goToScreen(targetId) {
-      if (!SCREEN_ORDER.includes(targetId)) return;
-      currentScreen = targetId;
-
-      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        targetEl.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      const label = document.getElementById("island-label");
-      if (label && SCREEN_TITLES[targetId]) label.innerText = SCREEN_TITLES[targetId];
-
-      document.querySelectorAll(".island-dot, .dock-item, .island-nav-btn").forEach((el) => {
-        el.classList.toggle("active", el.dataset.target === targetId);
-      });
-
-      if (targetId === "screen-chalkboard") startChalkWriting();
-      if (targetId === "screen-sky") initSkyCanvas("sky-canvas", "screen-sky");
-      if (targetId === "screen-members") initSkyCanvas("members-canvas", "screen-members");
-    }
-
-    /* =========================================
-       4. LOVE BURST, PARTICLES & SPATIAL TILT
-       ========================================= */
-    let loveCount = 96;
-    function sendLoveBurst(btn) {
-      loveCount += 1;
-      const countEl = document.getElementById("love-count");
-      if (countEl) countEl.innerText = loveCount;
-
-      const rect = btn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      spawnClickSparks(cx, cy, 12);
-    }
-
-    function createFloatingHearts(containerId, count = 16) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      const icons = [
-        '<i class="fa-solid fa-heart text-rose-400/45"></i>',
-        '<i class="fa-solid fa-spa text-pink-400/45"></i>',
-        '<i class="fa-solid fa-sparkles text-amber-400/50"></i>',
-        '<span class="inline-block w-2 h-2 rounded-full bg-white/80 shadow-[0_0_8px_#fff]"></span>'
-      ];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("div");
-        el.className = "particle text-base sm:text-lg";
-        el.style.left = (Math.random() * 100) + "%";
-        el.style.animationDelay = (Math.random() * 7) + "s";
-        el.style.animationDuration = (8 + Math.random() * 6) + "s";
-        el.innerHTML = icons[i % icons.length];
-        container.appendChild(el);
-      }
-    }
-
-    function createChalkDust() {
-      const container = document.getElementById("chalk-dust-container");
-      if (!container) return;
-      for (let i = 0; i < 16; i++) {
-        const el = document.createElement("div");
-        el.className = "particle";
-        el.style.left = (Math.random() * 100) + "%";
-        el.style.animationDelay = (Math.random() * 5) + "s";
-        el.style.animationDuration = (8 + Math.random() * 6) + "s";
-        el.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-white/35 shadow-[0_0_6px_#fff]"></span>';
-        container.appendChild(el);
-      }
-    }
-
-    function spawnClickSparks(x, y, total = 6) {
-      const symbols = ["♡", "✦", "✿", "✧"];
-      const colors = ["#f43f5e", "#fbbf24", "#ec4899", "#fb7185"];
-      for (let i = 0; i < total; i++) {
-        const spark = document.createElement("span");
-        spark.className = "click-spark";
-        spark.textContent = symbols[i % symbols.length];
-        spark.style.color = colors[i % colors.length];
-        spark.style.left = x + "px";
-        spark.style.top = y + "px";
-        const angle = (2 * Math.PI * i) / total + Math.random() * 0.4;
-        const dist = 32 + Math.random() * 38;
-        spark.style.setProperty("--tx", Math.cos(angle) * dist + "px");
-        spark.style.setProperty("--ty", Math.sin(angle) * dist - 14 + "px");
-        document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 720);
-      }
-    }
-
-    document.addEventListener("pointerdown", (e) => {
-      spawnClickSparks(e.clientX, e.clientY, 6);
-    });
-
-    document.querySelectorAll(".spatial-tilt").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", ((x / rect.width) * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", ((y / rect.height) * 100).toFixed(1) + "%");
-        const rotY = 7 * (x / rect.width - 0.5);
-        const rotX = 7 * (0.5 - y / rect.height);
-        card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.01)`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
-
-    createFloatingHearts("welcome-particles", 16);
-    createFloatingHearts("teacher-particles", 14);
-    createFloatingHearts("video-particles", 14);
-    createChalkDust();
-
-    /* =========================================
-       5. CHALKBOARD TYPEWRITER & ENVELOPE
-       ========================================= */
-    let chalkWritingStarted = false;
-    let chalkTimers = [];
-
-    function clearChalkTimers() {
-      chalkTimers.forEach((id) => clearTimeout(id));
-      chalkTimers = [];
-    }
-
-    function replayChalkWriting() {
-      chalkWritingStarted = false;
-      clearChalkTimers();
-      const btn = document.getElementById("btn-open-envelope");
-      const underline = document.getElementById("chalk-underline");
-      if (btn) {
-        btn.classList.add("hidden", "opacity-0");
-        btn.classList.remove("inline-flex");
-      }
-      underline?.classList.remove("drawn");
-      startChalkWriting();
-    }
-
-    function typeWriter(el, text, speed, done) {
-      let i = 0;
-      function step() {
-        if (i < text.length) {
-          el.textContent += text.charAt(i);
-          i++;
-          chalkTimers.push(setTimeout(step, speed));
-        } else if (done) {
-          done();
-        }
-      }
-      step();
-    }
-
-    function startChalkWriting() {
-      if (chalkWritingStarted) return;
-      chalkWritingStarted = true;
-      clearChalkTimers();
-
-      const l1 = document.getElementById("chalk-line-1");
-      const l2 = document.getElementById("chalk-line-2");
-      const l3 = document.getElementById("chalk-line-3");
-      const btn = document.getElementById("btn-open-envelope");
-      const underline = document.getElementById("chalk-underline");
-
-      if (!l1 || !l2 || !l3 || !btn) return;
-      l1.textContent = "";
-      l2.textContent = "";
-      l3.textContent = "";
-
-      typeWriter(l1, "Chúc mừng", 80, () => {
-        chalkTimers.push(setTimeout(() => {
-          typeWriter(l2, "Ngày Nhà Giáo Việt Nam", 65, () => {
-            chalkTimers.push(setTimeout(() => {
-              typeWriter(l3, "20/11", 95, () => {
-                underline?.classList.add("drawn");
-                btn.classList.remove("hidden");
-                btn.classList.add("inline-flex");
-                chalkTimers.push(setTimeout(() => btn.classList.remove("opacity-0"), 80));
-              });
-            }, 220));
-          });
-        }, 220));
-      });
-    }
-
-    const btnOpenEnvelope = document.getElementById("btn-open-envelope");
-    const envelopeModal = document.getElementById("envelope-modal");
-    const envelope = document.getElementById("envelope");
-    const sealHint = document.getElementById("seal-hint");
-
-    btnOpenEnvelope?.addEventListener("click", () => {
-      envelopeModal?.classList.remove("pointer-events-none", "opacity-0");
-      envelopeModal?.classList.add("opacity-100");
-      if (sealHint) sealHint.style.display = "block";
-    });
-
-    function openLetter() {
-      envelope?.classList.add("open");
-      if (sealHint) sealHint.style.display = "none";
-    }
-
-    function closeEnvelopeModal() {
-      envelopeModal?.classList.add("opacity-0", "pointer-events-none");
-      envelopeModal?.classList.remove("opacity-100");
-      setTimeout(() => envelope?.classList.remove("open"), 450);
-    }
-
-    /* =========================================
-       6. LIGHTBOX (SINGLE OR GALLERY)
-       ========================================= */
-    let activeLightboxItems = [];
-    let activeLightboxIndex = 0;
-
-    function renderLightboxState() {
-      const img = document.getElementById("lightbox-img");
-      const caption = document.getElementById("lightbox-caption");
-      const counter = document.getElementById("lightbox-counter");
-      const prevBtn = document.getElementById("lightbox-prev");
-      const nextBtn = document.getElementById("lightbox-next");
-      const item = activeLightboxItems[activeLightboxIndex];
-      if (!item || !img || !caption) return;
-
-      img.src = item.src;
-      caption.innerText = item.caption;
-
-      const isMulti = activeLightboxItems.length > 1;
-      prevBtn?.classList.toggle("hidden", !isMulti);
-      nextBtn?.classList.toggle("hidden", !isMulti);
-      if (counter) {
-        counter.innerText = isMulti ? `${activeLightboxIndex + 1} / ${activeLightboxItems.length}` : "";
-      }
-    }
-
-    function openStandaloneLightbox(src, caption) {
-      activeLightboxItems = [{ src, caption }];
-      activeLightboxIndex = 0;
-      renderLightboxState();
-      showLightbox();
-    }
-
-    function openGalleryLightbox(items, index) {
-      activeLightboxItems = items;
-      activeLightboxIndex = index;
-      renderLightboxState();
-      showLightbox();
-    }
-
-    function showLightbox() {
-      const box = document.getElementById("photo-lightbox");
-      box?.classList.remove("pointer-events-none", "opacity-0");
-      box?.classList.add("opacity-100");
-    }
-
-    function closeLightbox() {
-      const box = document.getElementById("photo-lightbox");
-      box?.classList.add("opacity-0", "pointer-events-none");
-      box?.classList.remove("opacity-100");
-    }
-
-    function navigateLightbox(step) {
-      if (activeLightboxItems.length <= 1) return;
-      activeLightboxIndex = (activeLightboxIndex + step + activeLightboxItems.length) % activeLightboxItems.length;
-      renderLightboxState();
-    }
-
-    /* =========================================
-       7. SKY BOKEH CANVAS (NO LISTENER LEAKS)
-       ========================================= */
-    let skyAnimationId = null;
-    let activeSkyCanvas = null;
-
-    function initSkyCanvas(canvasId, screenId) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      if (skyAnimationId !== null) {
-        cancelAnimationFrame(skyAnimationId);
-        skyAnimationId = null;
-      }
-      activeSkyCanvas = canvas;
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const ctx = canvas.getContext("2d");
-      const dots = Array.from({ length: 48 }, (_, i) => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.8 + 1,
-        alpha: Math.random() * 0.75 + 0.2,
-        pulse: Math.random() * Math.PI * 2,
-        vy: -(Math.random() * 0.65 + 0.15),
-        vx: (Math.random() - 0.5) * 0.4,
-        isGold: i % 3 === 0
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const d of dots) {
-          d.y += d.vy;
-          d.x += d.vx;
-          d.pulse += 0.045;
-          if (d.y < 0) d.y = canvas.height;
-          if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
-
-          const a = Math.max(0.15, d.alpha * (0.7 + 0.3 * Math.sin(d.pulse)));
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-          ctx.fillStyle = d.isGold ? `rgba(254, 240, 138, ${a})` : `rgba(255, 245, 247, ${a})`;
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = d.isGold ? "#fde047" : "#ffffff";
-          ctx.fill();
-        }
-        skyAnimationId = document.getElementById(screenId)?.classList.contains("active")
-          ? requestAnimationFrame(draw)
-          : null;
-      }
-      draw();
-    }
-
-    /* =========================================
-       8. VIDEO & GRAND FIREWORKS FINALE
-       ========================================= */
-    const tributeVideo = document.getElementById("tribute-video");
-    tributeVideo?.addEventListener("play", () => {
-      if (bgAudio && !bgAudio.paused) {
-        bgAudio.pause();
-        isMuted = true;
-        updateAudioUI(false);
-      }
-    });
-    tributeVideo?.addEventListener("ended", () => startFireworks());
-
-    const fwCanvas = document.getElementById("fireworks-canvas");
-    const fwCtx = fwCanvas.getContext("2d");
-    let fwParticles = [];
-    let fwAnimationId = null;
-    let fwBurstTimers = [];
-
-    class FireworkParticle {
-      constructor(x, y, color, vx, vy) {
-        this.x = x;
-        this.y = y;
-        this.color = color;
-        this.vx = vx !== undefined ? vx : (Math.random() - 0.5) * (Math.random() * 9 + 4);
-        this.vy = vy !== undefined ? vy : (Math.random() - 0.5) * (Math.random() * 9 + 4);
-        this.alpha = 1;
-        this.friction = 0.975;
-        this.gravity = 0.12;
-        this.radius = Math.random() * 1.6 + 1.8;
-      }
-      draw() {
-        fwCtx.globalAlpha = Math.max(0, this.alpha);
-        fwCtx.beginPath();
-        fwCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        fwCtx.fillStyle = this.color;
-        fwCtx.fill();
-      }
-      update() {
-        this.vx *= this.friction;
-        this.vy *= this.friction;
-        this.vy += this.gravity;
-        this.x += this.vx;
-        this.y += this.vy;
-        this.alpha -= 0.012;
-      }
-    }
-
-    function createFirework(x, y) {
-      const palette = ["#ff2a6d", "#05d9e8", "#f9c80e", "#ff6b9d", "#c084fc", "#fb923c", "#34d399"];
-      const color = palette[Math.floor(Math.random() * palette.length)];
-      for (let i = 0; i < 120; i++) {
-        fwParticles.push(new FireworkParticle(x, y, color));
-      }
-    }
-
-    function createHeartFirework(x, y) {
-      const palette = ["#ff4d6d", "#ff8fa3", "#ffd166"];
-      const color = palette[Math.floor(Math.random() * palette.length)];
-      for (let i = 0; i < 110; i++) {
-        const t = (2 * Math.PI * i) / 110;
-        const hx = 16 * Math.pow(Math.sin(t), 3);
-        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-        fwParticles.push(new FireworkParticle(x, y, color, 0.32 * hx, 0.32 * hy));
-      }
-    }
-
-    function animateFireworks() {
-      fwAnimationId = requestAnimationFrame(animateFireworks);
-      fwCtx.globalCompositeOperation = "source-over";
-      fwCtx.fillStyle = "rgba(10, 5, 16, 0.2)";
-      fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
-
-      fwCtx.globalCompositeOperation = "lighter";
-      for (let i = fwParticles.length - 1; i >= 0; i--) {
-        const p = fwParticles[i];
-        p.update();
-        if (p.alpha <= 0) {
-          fwParticles.splice(i, 1);
-        } else {
-          p.draw();
-        }
-      }
-
-      if (Math.random() < 0.05) {
-        const rx = Math.random() * fwCanvas.width;
-        const ry = Math.random() * fwCanvas.height * 0.55;
-        if (Math.random() < 0.32) createHeartFirework(rx, ry);
-        else createFirework(rx, ry);
-      }
-    }
-
-    function startFireworks() {
-      if (fwAnimationId) return;
-      fwCanvas.width = window.innerWidth;
-      fwCanvas.height = window.innerHeight;
-      fwCanvas.classList.remove("opacity-0");
-
-      const msg = document.getElementById("fireworks-msg");
-      msg?.classList.remove("opacity-0");
-      msg?.classList.add("pointer-events-auto");
-
-      animateFireworks();
-      fwBurstTimers.push(setTimeout(() => createHeartFirework(fwCanvas.width / 2, fwCanvas.height / 3), 250));
-      fwBurstTimers.push(setTimeout(() => createFirework(fwCanvas.width / 4, fwCanvas.height / 2.2), 700));
-      fwBurstTimers.push(setTimeout(() => createFirework((3 * fwCanvas.width) / 4, fwCanvas.height / 2.2), 1100));
-    }
-
-    function stopFireworks() {
-      fwBurstTimers.forEach((id) => clearTimeout(id));
-      fwBurstTimers = [];
-      if (fwAnimationId) {
-        cancelAnimationFrame(fwAnimationId);
-        fwAnimationId = null;
-      }
-      fwParticles = [];
-      fwCanvas.classList.add("opacity-0");
-      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-
-      const msg = document.getElementById("fireworks-msg");
-      msg?.classList.add("opacity-0");
-      msg?.classList.remove("pointer-events-auto");
-    }
-
-    function resetApp() {
-      chalkWritingStarted = false;
-      clearChalkTimers();
-      ["chalk-line-1", "chalk-line-2", "chalk-line-3"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = "";
-      });
-      const btn = document.getElementById("btn-open-envelope");
-      if (btn) {
-        btn.classList.add("hidden", "opacity-0");
-        btn.classList.remove("inline-flex");
-      }
-      document.getElementById("chalk-underline")?.classList.remove("drawn");
-      closeEnvelopeModal();
-      closeLightbox();
-      stopFireworks();
-
-      if (tributeVideo) {
-        tributeVideo.pause();
-        tributeVideo.currentTime = 0;
-      }
-      goToScreen("screen-welcome");
-    }
-
-    /* =========================================
-       9. GLOBAL RESIZE & KEYBOARD SHORTCUTS
-       ========================================= */
-    window.addEventListener("resize", () => {
-      if (activeSkyCanvas) {
-        activeSkyCanvas.width = window.innerWidth;
-        activeSkyCanvas.height = window.innerHeight;
-      }
-      if (fwAnimationId) {
-        fwCanvas.width = window.innerWidth;
-        fwCanvas.height = window.innerHeight;
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      const lightboxOpen = document.getElementById("photo-lightbox")?.classList.contains("opacity-100");
-      const envelopeOpen = envelopeModal?.classList.contains("opacity-100");
-
-      if (e.key === "Escape") {
-        if (lightboxOpen) closeLightbox();
-        else if (envelopeOpen) closeEnvelopeModal();
-        else if (fwAnimationId) stopFireworks();
-        closeDynamicIsland();
-        return;
-      }
-
-      if (lightboxOpen) {
-        if (e.key === "ArrowLeft") navigateLightbox(-1);
-        if (e.key === "ArrowRight") navigateLightbox(1);
-        return;
-      }
-
-      const idx = SCREEN_ORDER.indexOf(currentScreen);
-      if (e.key === "ArrowRight" && idx < SCREEN_ORDER.length - 1) {
-        goToScreen(SCREEN_ORDER[idx + 1]);
-      } else if (e.key === "ArrowLeft" && idx > 0) {
-        goToScreen(SCREEN_ORDER[idx - 1]);
-      }
-    });
-  </script>
+<body class=relative>
+<audio id=bg-audio loop preload=metadata>
+<source src=op02.mp3 type=audio/mp3>
+</audio>
+<header id=dynamic-island class="dynamic-island fixed top-3 left-1/2 -translate-x-1/2 z-[100] text-white w-[94vw] max-w-[460px] rounded-[26px] overflow-hidden">
+<div id=island-compact class="px-3.5 py-2 flex items-center justify-between gap-2 cursor-pointer" onclick=toggleDynamicIsland(event)>
+<div class="flex items-center gap-2.5 min-w-0">
+<div id=island-eq class="flex items-end gap-[2.5px] h-3.5 shrink-0 eq-paused">
+<span class=eq-bar></span>
+<span class=eq-bar></span>
+<span class=eq-bar></span>
+</div>
+<span id=island-label class="text-xs font-semibold text-white/95 truncate tracking-tight">20/11 · Tri Ân</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/10 shrink-0" onclick=event.stopPropagation()>
+<button onclick='goToScreen("screen-welcome")' class="island-dot active" data-target=screen-welcome title="Mở đầu" aria-label="Mở đầu"></button>
+<button onclick='goToScreen("screen-teacher")' class=island-dot data-target=screen-teacher title="Cô Huyền Trang" aria-label="Cô giáo"></button>
+<button onclick='goToScreen("screen-chalkboard")' class=island-dot data-target=screen-chalkboard title="Bảng phấn & Thư" aria-label="Bảng phấn"></button>
+<button onclick='goToScreen("screen-sky")' class=island-dot data-target=screen-sky title="Kỷ niệm 20/11" aria-label="Kỷ niệm 20/11"></button>
+<button onclick='goToScreen("screen-members")' class=island-dot data-target=screen-members title="Thanh xuân cấp 2" aria-label="Thanh xuân cấp 2"></button>
+<button onclick='goToScreen("screen-video")' class=island-dot data-target=screen-video title="Thước phim" aria-label="Thước phim"></button>
+</div>
+<button id=bgm-toggle type=button class="bg-white/15 hover:bg-white/25 active:scale-95 text-white px-2.5 py-1 rounded-full transition flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer border border-white/20 shrink-0">
+<i id=bgm-icon class="fa-solid fa-volume-xmark text-white/60"></i>
+<span id=bgm-status>Nhạc</span>
+</button>
+</div>
+<div id=island-expanded class="island-expanded px-4 pb-4 pt-1 border-t border-white/10">
+<div class="flex items-center justify-between bg-white/10 rounded-2xl p-2.5 mb-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-pink-500 to-amber-400 flex items-center justify-center shadow shrink-0">
+<i class="fa-solid fa-music text-white text-sm"></i>
+</div>
+<div class=min-w-0>
+<p class="text-xs font-bold text-white leading-tight truncate">Giai Điệu Tri Ân 20/11</p>
+<p class="text-[10px] text-white/65 truncate">Nhạc nền kỷ niệm · op02.mp3</p>
+</div>
+</div>
+<button type=button onclick=startFireworks(),closeDynamicIsland() class="px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-[11px] font-bold text-white shadow hover:opacity-90 active:scale-95 transition cursor-pointer shrink-0">
+<i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Pháo hoa
+</button>
+</div>
+<div class="grid grid-cols-3 gap-1.5 text-[11px]">
+<button type=button onclick='goToScreen("screen-welcome"),closeDynamicIsland()' class="island-nav-btn active" data-target=screen-welcome>
+<i class="fa-solid fa-lock-open text-rose-300"></i><span>Mở đầu</span>
+</button>
+<button type=button onclick='goToScreen("screen-teacher"),closeDynamicIsland()' class=island-nav-btn data-target=screen-teacher>
+<i class="fa-solid fa-chalkboard-user text-amber-300"></i><span>Cô Trang</span>
+</button>
+<button type=button onclick='goToScreen("screen-chalkboard"),closeDynamicIsland()' class=island-nav-btn data-target=screen-chalkboard>
+<i class="fa-solid fa-envelope-open-text text-pink-300"></i><span>Bảng & Thư</span>
+</button>
+<button type=button onclick='goToScreen("screen-sky"),closeDynamicIsland()' class=island-nav-btn data-target=screen-sky>
+<i class="fa-solid fa-images text-sky-300"></i><span>Thầy Cô</span>
+</button>
+<button type=button onclick='goToScreen("screen-members"),closeDynamicIsland()' class=island-nav-btn data-target=screen-members>
+<i class="fa-solid fa-users text-emerald-300"></i><span>Cấp 2</span>
+</button>
+<button type=button onclick='goToScreen("screen-video"),closeDynamicIsland()' class=island-nav-btn data-target=screen-video>
+<i class="fa-solid fa-film text-purple-300"></i><span>Thước phim</span>
+</button>
+</div>
+</div>
+</header>
+<section id=screen-welcome class="screen ios-wallpaper active flex-col items-center justify-between pt-20 pb-24 px-4 min-h-screen">
+<div class="mesh-orb w-80 h-80 bg-rose-300/65 top-8 -left-16"></div>
+<div class="mesh-orb w-96 h-96 bg-amber-200/65 bottom-12 -right-16" style=animation-delay:-5s></div>
+<div class="mesh-orb w-72 h-72 bg-sky-200/55 top-1/3 right-1/4" style=animation-delay:-9s></div>
+<div id=welcome-particles class="absolute inset-0 pointer-events-none z-[1]"></div>
+<div class="text-center z-10 mt-2 select-none pointer-events-none">
+<div class="inline-flex items-center gap-2 liquid-glass px-4 py-1.5 rounded-full text-xs font-semibold text-rose-900/90 mb-2">
+<i class="fa-solid fa-sparkles text-[10px] text-amber-500"></i>
+<span>20 Tháng 11</span>
+<span class=opacity-35>|</span>
+<span class="text-rose-600 font-bold">Kỷ Niệm Thanh Xuân</span>
+</div>
+<div class="ios-lock-clock font-extrabold tracking-tighter leading-none">20:11</div>
+</div>
+<div class="relative flex items-center justify-center my-auto z-20">
+<div class=sunburst-aura></div>
+<div class=halo-ring></div>
+<div class=halo-ring></div>
+<div class="welcome-badge spatial-tilt relative w-72 h-72 sm:w-80 sm:h-80 rounded-full flex flex-col items-center justify-center text-center p-6 cursor-pointer z-10" onclick=unlockJourney()>
+<div class="absolute inset-2.5 border border-white/80 rounded-full pointer-events-none"></div>
+<div class="w-12 h-12 rounded-2xl liquid-glass-subtle flex items-center justify-center text-rose-500 text-2xl mb-1 shadow-sm">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<h1 class="font-calligraphy text-6xl sm:text-7xl font-bold shimmer-gold-rose my-1 tracking-wider">
+20 <span class="text-3xl font-sans text-rose-400 font-light">/</span> 11
+</h1>
+<div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-rose-400/80 to-transparent my-1"></div>
+<p class="font-handwriting text-2xl sm:text-3xl text-rose-900 font-bold tracking-wide">Ngày Nhà Giáo Việt Nam</p>
+<p class="text-[11px] uppercase tracking-[0.22em] text-rose-600/85 font-bold mt-1">Tập thể lớp 9.6 · Kính tặng</p>
+<div class="mt-2.5 text-rose-500 animate-bounce">
+<svg class="w-6 h-6 mx-auto fill-current drop-shadow" viewBox="0 0 24 24">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+</svg>
+</div>
+</div>
+</div>
+<div class="text-center cursor-pointer z-20 w-full flex flex-col items-center" onclick=unlockJourney()>
+<div class="ai-glow-pill p-[2px] rounded-full transition transform hover:scale-105 active:scale-95">
+<div class="liquid-glass px-6 py-3 rounded-full inline-flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white flex items-center justify-center text-xs shadow">
+<i class="fa-solid fa-hand-pointer"></i>
+</span>
+<div class=text-left>
+<p class="text-[10px] uppercase tracking-wider text-rose-700 font-bold">Chạm để mở khóa · Bật nhạc kỷ niệm</p>
+<p class="font-handwriting text-xl sm:text-2xl text-rose-950 font-bold leading-none">Mở Khóa Kỷ Niệm 20/11 ♡</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id=screen-teacher class="screen ios-wallpaper flex-col items-center justify-center pt-20 pb-24 px-4 sm:px-8 min-h-screen">
+<div class="mesh-orb w-96 h-96 bg-pink-300/60 top-16 right-10"></div>
+<div class="mesh-orb w-80 h-80 bg-rose-200/70 bottom-12 left-8" style=animation-delay:-4s></div>
+<div id=teacher-particles class="absolute inset-0 pointer-events-none"></div>
+<div class="liquid-glass spatial-tilt relative max-w-4xl w-full rounded-[34px] p-6 sm:p-10 z-20 flex flex-col md:flex-row items-center gap-7 sm:gap-10 my-auto">
+<div class="absolute -top-3.5 -left-3.5 bg-gradient-to-br from-rose-500 via-pink-500 to-amber-500 text-white w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg border border-white/75">
+<i class="fa-solid fa-heart"></i>
+</div>
+<div class=shrink-0>
+<div class="glass-photo-frame transform -rotate-2 w-56 sm:w-64" onclick='openStandaloneLightbox("cotrang.jpg","Cô Đào Thị Huyền Trang · Cô giáo kính yêu của chúng em ♡")'>
+<img src=cotrang.jpg class="w-full h-64 sm:h-72 object-cover rounded-[16px]" alt="Cô Đào Thị Huyền Trang">
+<p class="font-chalk text-center text-rose-800 text-xl mt-2.5 font-bold">Cô Đào Thị Huyền Trang ♡</p>
+</div>
+</div>
+<div class="text-center md:text-left flex-1 min-w-0">
+<span class="inline-flex items-center gap-1.5 liquid-glass-subtle text-rose-700 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
+<i class="fa-solid fa-sparkles text-amber-500"></i> Giáo viên chủ nhiệm · Lớp 9.6
+</span>
+<h2 class="font-calligraphy text-5xl sm:text-6xl shimmer-gold-rose mb-1 leading-tight py-1">Cô Đào Thị Huyền Trang</h2>
+<p class="text-xs sm:text-sm text-amber-900/90 font-semibold mb-4">
+<i class="fa-solid fa-book-open mr-1.5 text-rose-500"></i> Môn giảng dạy: Ngữ Văn
+</p>
+<div class="liquid-glass-subtle border-l-4 border-l-rose-500 p-4 sm:p-5 rounded-2xl mb-6 text-left">
+<p class="font-editorial italic text-lg sm:text-xl text-rose-950 font-semibold leading-relaxed">
+“Một cô giáo giỏi giống như ngọn nến – thắp sáng tương lai của bao thế hệ bằng chính sự hy sinh thầm lặng của mình.”
+</p>
+<p class="text-xs sm:text-sm text-neutral-700 mt-3 leading-relaxed">
+Cảm ơn cô đã luôn dịu dàng lắng nghe, bao dung cho những lần nghịch ngợm và tận tâm dìu dắt tập thể lớp chúng em trưởng thành từng ngày.
+</p>
+</div>
+<div class="flex flex-wrap items-center justify-center md:justify-between gap-3">
+<button type=button onclick=sendLoveBurst(this) class="liquid-glass-subtle hover:bg-white/80 active:scale-95 text-rose-700 text-xs sm:text-sm font-semibold px-4 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer transition">
+<i class="fa-solid fa-heart text-rose-500"></i>
+<span>Gửi tim tri ân (<span id=love-count>96</span>)</span>
+</button>
+<button type=button onclick='goToScreen("screen-chalkboard")' class="btn-luxe text-sm font-semibold px-8 py-3.5 rounded-full inline-flex items-center gap-2.5 cursor-pointer">
+<span>Tiếp tục: Bảng phấn & Thư</span>
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section id=screen-chalkboard class="screen flex-col justify-center items-center pt-20 pb-24 px-3 sm:px-6 min-h-screen">
+<div class="chalkboard-container w-full max-w-5xl flex flex-col justify-between gap-6 p-5 sm:p-8 my-auto overflow-hidden">
+<div id=chalk-dust-container class="absolute inset-0 pointer-events-none z-[2]"></div>
+<div class="relative z-10 flex items-center justify-between gap-3">
+<div class="glass-widget-note px-3.5 py-2 text-amber-100 text-center">
+<span class="font-handwriting text-lg sm:text-xl font-bold block text-amber-200 leading-none">20/11 ♡</span>
+<span class="text-[9px] text-amber-100/80 uppercase tracking-widest block mt-0.5">Kỷ niệm</span>
+</div>
+<div class="flex items-center gap-3 text-white/70">
+<div class="hidden sm:flex items-center gap-2 text-sm font-handwriting text-pink-200/85">
+<i class="fa-solid fa-paper-plane text-rose-300/80 -rotate-12"></i>
+<span>Viết lên bảng xanh lời tri ân...</span>
+</div>
+<button type=button onclick=replayChalkWriting() title="Viết lại bảng phấn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs text-white/90 font-medium transition cursor-pointer flex items-center gap-1.5">
+<i class="fa-solid fa-rotate-right"></i>
+<span class="hidden sm:inline">Viết lại</span>
+</button>
+</div>
+</div>
+<div class="text-center px-2 py-2 sm:py-4 z-10">
+<div id=chalk-line-1 class="chalk-text font-chalk text-4xl sm:text-6xl md:text-7xl text-pink-200 min-h-[48px] sm:min-h-[82px]"></div>
+<div id=chalk-line-2 class="chalk-text font-chalk text-3xl sm:text-5xl md:text-6xl text-white mt-1 sm:mt-2 min-h-[44px] sm:min-h-[72px]"></div>
+<div id=chalk-line-3 class="chalk-text font-handwriting text-3xl sm:text-5xl text-rose-300 font-bold mt-2 min-h-[38px]"></div>
+<div id=chalk-underline class=chalk-underline></div>
+</div>
+<div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-2xl w-full mx-auto z-10">
+<div class="glass-photo-frame transform -rotate-2 !p-1.5 sm:!p-2 !rounded-[16px]" onclick='openStandaloneLightbox("anh03.jpg","Những ngày bên nhau ♡")'>
+<img src=anh03.jpg class="w-full h-20 sm:h-32 object-cover rounded-[11px]" alt="Những ngày bên nhau">
+<p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1.5 font-bold truncate">Những ngày bên nhau ♡</p>
+</div>
+<div class="glass-photo-frame transform rotate-1 !p-1.5 sm:!p-2 !rounded-[16px]" onclick='openStandaloneLightbox("anh01.jpg","Một thời áo trắng ♡")'>
+<img src=anh01.jpg class="w-full h-20 sm:h-32 object-cover rounded-[11px]" alt="Một thời áo trắng">
+<p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1.5 font-bold truncate">Một thời áo trắng ♡</p>
+</div>
+<div class="glass-photo-frame transform rotate-2 !p-1.5 sm:!p-2 !rounded-[16px]" onclick='openStandaloneLightbox("anh02.jpg","Thanh xuân của chúng mình")'>
+<img src=anh02.jpg class="w-full h-20 sm:h-32 object-cover rounded-[11px]" alt="Thanh xuân của chúng mình">
+<p class="font-handwriting text-center text-neutral-800 text-xs sm:text-sm mt-1.5 font-bold truncate">Thanh xuân chúng mình</p>
+</div>
+</div>
+<div class="text-center z-20 pt-1">
+<button id=btn-open-envelope type=button class="hidden opacity-0 glow-pulse-btn btn-luxe font-handwriting text-xl sm:text-2xl px-8 py-2.5 rounded-full items-center gap-3 mx-auto cursor-pointer transition-opacity duration-500">
+<i class="fa-solid fa-envelope-open-text text-amber-300"></i>
+<span>Mở thư tri ân</span>
+</button>
+</div>
+</div>
+</section>
+<div id=envelope-modal class="fixed inset-0 bg-black/68 backdrop-blur-2xl z-[110] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-500">
+<div class="envelope-wrapper relative">
+<div id=envelope class=envelope>
+<div class=flap></div>
+<div id=wax-seal class=wax-seal onclick=openLetter() title="Chạm để mở thư">
+<i class="fa-solid fa-heart"></i>
+</div>
+<div class=pocket></div>
+<div id=letter-content class="letter flex flex-col justify-between">
+<div>
+<h3 class="font-handwriting text-2xl sm:text-3xl font-bold text-rose-800 border-b border-rose-200/80 pb-2 mb-3">
+Kính gửi thầy cô,
+</h3>
+<p class="font-handwriting text-xl sm:text-2xl text-neutral-800 leading-relaxed">
+Nhân ngày <strong class=text-rose-700>Nhà giáo Việt Nam 20/11</strong>, chúng em kính chúc thầy cô luôn mạnh khỏe, hạnh phúc và mãi giữ trọn ngọn lửa nhiệt huyết trong sự nghiệp trồng người.<br><br>
+Cảm ơn thầy cô đã luôn tận tâm dạy dỗ, kiên nhẫn uốn nắn và đồng hành cùng chúng em trên hành trình trưởng thành. Những bài học của thầy cô sẽ mãi là hành trang quý giá theo chúng em suốt cuộc đời.
+</p>
+</div>
+<div class="pt-4 mt-3 border-t border-rose-100 flex flex-wrap items-center justify-between gap-3">
+<p class="font-handwriting text-2xl text-rose-800 font-bold">Học trò của thầy cô ♡</p>
+<button type=button onclick='closeEnvelopeModal(),goToScreen("screen-sky")' class="btn-luxe text-sm font-semibold px-6 py-2.5 rounded-full inline-flex items-center gap-2 cursor-pointer">
+<span>Xem kỷ niệm 20/11</span>
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+<p id=seal-hint class="text-white/95 bg-white/15 backdrop-blur-md border border-white/25 px-5 py-2 rounded-full font-handwriting text-xl mt-6 animate-pulse">
+Chạm vào dấu sáp trái tim để mở thư nhé ♡
+</p>
+<button type=button onclick=closeEnvelopeModal() aria-label="Đóng hộp thư" class="fixed top-6 right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white flex items-center justify-center text-lg cursor-pointer transition">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<section id=screen-sky class="screen sky-stage flex-col items-center justify-between pt-20 pb-28 px-4 sm:px-8 min-h-screen">
+<div class=sky-bg></div>
+<div class=sun-ray></div>
+<canvas id=sky-canvas class="fixed inset-0 pointer-events-none z-[1]"></canvas>
+<header class="relative z-10 text-center mt-2 max-w-3xl">
+<span class="inline-flex items-center gap-2 liquid-glass-subtle px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-rose-800 mb-2">
+<i class="fa-solid fa-camera-retro text-rose-500"></i> Album Tri Ân · 13 Khoảnh Khắc
+</span>
+<h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl">Ngày Nhà Giáo Việt Nam</h2>
+<div class="gallery-divider text-rose-500 text-sm">♡</div>
+<p class="font-handwriting text-xl sm:text-2xl text-rose-900/90 mt-1 font-bold tracking-wide">
+Lưu giữ những khoảnh khắc thanh xuân rực rỡ · 20 / 11
+</p>
+</header>
+<main class="relative z-10 w-full my-6">
+<div id=sky-gallery-grid class=polaroid-grid></div>
+</main>
+<footer class="relative z-10 text-center flex flex-col items-center gap-3">
+<div class="liquid-glass px-5 py-2.5 rounded-full">
+<p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">
+Cảm ơn thầy cô vì đã viết nên những trang thanh xuân đẹp nhất ♡
+</p>
+</div>
+<button type=button onclick='goToScreen("screen-members")' class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+<span>Tiếp tục: Kỷ niệm năm cấp 2</span>
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</footer>
+</section>
+<section id=screen-members class="screen sky-stage flex-col items-center justify-between pt-20 pb-28 px-4 sm:px-8 min-h-screen">
+<div class=sky-bg></div>
+<div class=sun-ray></div>
+<canvas id=members-canvas class="fixed inset-0 pointer-events-none z-[1]"></canvas>
+<header class="relative z-10 text-center mt-2 max-w-4xl">
+<span class="inline-flex items-center gap-2 liquid-glass-subtle px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-rose-800 mb-2">
+<i class="fa-solid fa-school text-rose-500"></i> Nhật Ký Thanh Xuân · Lớp 9.6
+</span>
+<h2 class="gallery-title font-calligraphy text-5xl sm:text-7xl">Kỷ Niệm Đẹp Năm Cấp 2</h2>
+<div class="gallery-divider text-rose-500 text-sm">♡</div>
+<p class="font-handwriting text-xl sm:text-2xl text-rose-900/90 mt-1 font-bold tracking-wide">
+Những mảnh ghép tạo nên thanh xuân không thể nào quên ♡
+</p>
+<div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+<button type=button class="filter-pill active" onclick='filterMemberGallery("all",this)'>Tất cả (13)</button>
+<button type=button class=filter-pill onclick='filterMemberGallery("class",this)'>Lớp 9.6 & Cô Trang</button>
+<button type=button class=filter-pill onclick='filterMemberGallery("school",this)'>Hoạt động trường</button>
+</div>
+</header>
+<main class="relative z-10 w-full my-6">
+<div id=members-gallery-grid class=polaroid-grid></div>
+</main>
+<footer class="relative z-10 text-center flex flex-col items-center gap-3">
+<div class="liquid-glass px-5 py-2.5 rounded-full">
+<p class="font-handwriting text-lg sm:text-2xl text-rose-900 font-bold">
+Mãi là một tập thể đoàn kết dưới mái nhà chung của cô ♡
+</p>
+</div>
+<button type=button onclick='goToScreen("screen-video")' class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+<span>Tiếp tục: Xem thước phim kỷ niệm</span>
+<i class="fa-solid fa-play"></i>
+</button>
+</footer>
+</section>
+<section id=screen-video class="screen ios-wallpaper flex-col items-center justify-between pt-20 pb-28 px-4 sm:px-8 min-h-screen">
+<div class="mesh-orb w-96 h-96 bg-rose-300/60 top-12 left-10"></div>
+<div class="mesh-orb w-80 h-80 bg-amber-200/65 bottom-16 right-10"></div>
+<div id=video-particles class="absolute inset-0 pointer-events-none"></div>
+<div class="w-full max-w-4xl flex flex-col items-center my-auto z-20">
+<span class="inline-flex items-center gap-2 liquid-glass-subtle px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-rose-800 mb-2">
+<i class="fa-solid fa-clapperboard text-rose-500"></i> Chương Cuối · Lời Kết
+</span>
+<h2 class="font-calligraphy text-5xl sm:text-7xl shimmer-gold-rose mb-5 drop-shadow-sm text-center py-1">
+Thước Phim Kỷ Niệm
+</h2>
+<div class="liquid-glass w-full rounded-[30px] p-3 sm:p-4">
+<video id=tribute-video class="w-full aspect-video rounded-[20px] shadow-lg bg-black" controls playsinline>
+<source src=giaovien2.mp4 type=video/mp4>
+Trình duyệt của bạn không hỗ trợ phát video.
+</video>
+</div>
+<p class="font-handwriting text-xl sm:text-2xl text-rose-800 mt-4 text-center font-semibold">
+Hãy xem đến hết video để nhận một bất ngờ rực rỡ nhé ♡
+</p>
+<div class="flex flex-wrap items-center justify-center gap-3 mt-3">
+<button type=button onclick=startFireworks() class="btn-luxe px-7 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+<i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+<span>Bắn pháo hoa chúc mừng</span>
+</button>
+<button type=button onclick=resetApp() class="liquid-glass-subtle hover:bg-white/80 text-rose-800 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition">
+<i class="fa-solid fa-rotate-left"></i>
+<span>Xem lại từ đầu</span>
+</button>
+</div>
+</div>
+<footer class="w-full max-w-4xl liquid-glass text-rose-900 py-5 px-5 text-center mt-8 z-20 rounded-[26px] flex flex-col items-center">
+<h3 class="font-calligraphy text-3xl font-bold mb-1 text-rose-700">Tri Ân 20/11 · Lớp 9.6</h3>
+<p class="font-handwriting text-lg sm:text-xl text-rose-950">Email: ngotrananhtuan906@gmail.com</p>
+<p class="text-xs text-neutral-600 mt-1.5 font-medium">Designed by Ngô Tuấn</p>
+</footer>
+</section>
+<canvas id=fireworks-canvas class="fixed inset-0 pointer-events-none z-[105] opacity-0 transition-opacity duration-700"></canvas>
+<div id=fireworks-msg class="fixed inset-0 flex flex-col items-center justify-center pointer-events-none opacity-0 transition-opacity duration-700 z-[106] px-4">
+<div class="liquid-glass-dark !bg-black/55 px-8 py-10 rounded-[36px] text-center max-w-2xl border border-white/25">
+<p class="text-xs uppercase tracking-[0.28em] text-amber-200/90 font-semibold mb-2">Chúc mừng Ngày Nhà Giáo Việt Nam 20/11</p>
+<h1 class="font-calligraphy text-6xl sm:text-8xl text-white drop-shadow-[0_0_25px_rgba(255,100,150,0.95)] leading-tight">
+Cảm ơn Thầy Cô
+<span class="text-4xl sm:text-6xl font-handwriting mt-2 block text-amber-200">Mãi Mãi Một Tình Yêu ♡</span>
+</h1>
+<div class="mt-8 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+<button type=button onclick=stopFireworks() class="px-6 py-3 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/30 inline-flex items-center gap-2 cursor-pointer transition">
+<i class="fa-solid fa-xmark"></i> Đóng pháo hoa
+</button>
+<button type=button onclick=resetApp() class="btn-restart-fw px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+<i class="fa-solid fa-rotate-left"></i> Xem lại từ đầu
+</button>
+</div>
+</div>
+</div>
+<nav aria-label="Điều hướng chương" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-[95] pointer-events-none">
+<div class="ios-dock pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 rounded-full">
+<button type=button onclick='goToScreen("screen-welcome")' class="dock-item active" data-target=screen-welcome title="Mở đầu">
+<i class="fa-solid fa-house"></i>
+<span class="hidden md:inline">Mở đầu</span>
+</button>
+<button type=button onclick='goToScreen("screen-teacher")' class=dock-item data-target=screen-teacher title="Cô giáo">
+<i class="fa-solid fa-heart"></i>
+<span class="hidden md:inline">Cô giáo</span>
+</button>
+<button type=button onclick='goToScreen("screen-chalkboard")' class=dock-item data-target=screen-chalkboard title="Bảng & Thư">
+<i class="fa-solid fa-envelope"></i>
+<span class="hidden md:inline">Thư</span>
+</button>
+<button type=button onclick='goToScreen("screen-sky")' class=dock-item data-target=screen-sky title="Kỷ niệm 20/11">
+<i class="fa-solid fa-images"></i>
+<span class="hidden md:inline">20/11</span>
+</button>
+<button type=button onclick='goToScreen("screen-members")' class=dock-item data-target=screen-members title="Cấp 2">
+<i class="fa-solid fa-user-group"></i>
+<span class="hidden md:inline">Cấp 2</span>
+</button>
+<button type=button onclick='goToScreen("screen-video")' class=dock-item data-target=screen-video title="Thước phim">
+<i class="fa-solid fa-film"></i>
+<span class="hidden md:inline">Video</span>
+</button>
+</div>
+</nav>
+<div id=photo-lightbox class="fixed inset-0 bg-rose-950/35 backdrop-blur-2xl z-[120] flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" onclick="event.target===this&&closeLightbox()">
+<div class="relative max-w-3xl w-full p-3 sm:p-4 rounded-[28px] border border-white/90 shadow-[0_25px_65px_rgba(136,19,55,0.28)]" style=background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,244,247,.9));backdrop-filter:blur(30px)>
+<div class="relative flex items-center justify-center">
+<img id=lightbox-img src="" class="w-full max-h-[72vh] object-contain rounded-[18px] shadow-sm bg-rose-50" alt="Chi tiết ảnh">
+<button id=lightbox-prev type=button onclick=navigateLightbox(-1) aria-label="Ảnh trước" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-rose-700 shadow-lg flex items-center justify-center cursor-pointer transition active:scale-90">
+<i class="fa-solid fa-chevron-left"></i>
+</button>
+<button id=lightbox-next type=button onclick=navigateLightbox(1) aria-label="Ảnh tiếp theo" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-rose-700 shadow-lg flex items-center justify-center cursor-pointer transition active:scale-90">
+<i class="fa-solid fa-chevron-right"></i>
+</button>
+</div>
+<div class="flex items-center justify-between gap-3 mt-3 px-1">
+<p id=lightbox-caption class="font-handwriting text-xl sm:text-3xl text-rose-900 font-bold"></p>
+<span id=lightbox-counter class="text-xs font-bold text-rose-500 shrink-0"></span>
+</div>
+<button type=button onclick=closeLightbox() aria-label="Đóng ảnh" class="absolute -top-3 -right-3 bg-rose-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg border border-white/85 hover:bg-rose-700 active:scale-90 transition cursor-pointer z-50">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+</div>
+<script>const FALLBACK_IMG="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">\n        <defs>\n          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">\n            <stop offset="0%" stop-color="#ffe4e6"/>\n            <stop offset="100%" stop-color="#fef3c7"/>\n          </linearGradient>\n        </defs>\n        <rect width="400" height="300" fill="url(#g)"/>\n        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-size="44" fill="#e11d48">♡</text>\n        <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#9f1239">Kỷ Niệm 20/11</text>\n      </svg>'),SKY_PHOTOS=[{src:"anh04.jpg",caption:"Những ngày bên nhau ♡",tilt:"-2deg"},{src:"anh05.jpg",caption:"Một thời áo trắng ♡",tilt:"1.8deg"},{src:"anh06.jpg",caption:"Thanh xuân rực rỡ",tilt:"-1.5deg"},{src:"anh07.jpg",caption:"Kỷ niệm không quên",tilt:"2deg"},{src:"anh08.jpg",caption:"Ngày tháng thân thương",tilt:"-2.2deg"},{src:"anh09.jpg",caption:"Nụ cười học trò",tilt:"1.4deg"},{src:"anh010.jpg",caption:"Mãi nhớ thầy cô",tilt:"-1.8deg"},{src:"anh019.jpg",caption:"Một chặng đường đẹp",tilt:"2.2deg"},{src:"anh012.jpg",caption:"Tháng năm rực rỡ",tilt:"-1.2deg"},{src:"anh018.jpg",caption:"Bên mái trường xưa",tilt:"1.6deg"},{src:"anh014.jpg",caption:"Chúng mình của năm ấy",tilt:"-2deg"},{src:"anh015.jpg",caption:"Cùng nhau trưởng thành",tilt:"1.5deg"},{src:"anh020.jpg",caption:"Tri ân thầy cô ♡",tilt:"-1.4deg"}],MEMBER_PHOTOS=[{src:"anhchaocothu2.jpg",label:"Chào cờ · Trang nghiêm",caption:"Chào cờ — Nghi thức trang nghiêm mỗi sáng thứ 2 hàng tuần",category:"school",tilt:"-2deg"},{src:"anhdichoi.jpg",label:"Đi chơi cuối năm · 9.6",caption:"Tập thể 9.6 — Những khoảnh khắc tươi đẹp bên nhau",category:"class",tilt:"1.8deg"},{src:"anhhoatrangma.jpg",label:"Kỷ niệm Halloween",caption:"Thục Quyên — Khoảnh khắc hóa trang Halloween đáng nhớ",category:"class",tilt:"-1.5deg"},{src:"anhtapthe.jpg",label:"20/10 · Cô Trang & lớp",caption:"Kỷ niệm 20/10 — Cô Trang cùng tập thể lớp 9.6",category:"class",tilt:"2deg"},{src:"aodabong.jpg",label:"Áo đá bóng",caption:"Chụp ảnh áo đá bóng làm kỷ niệm và bị cô Trang phát hiện",category:"class",tilt:"-1.8deg"},{src:"tapthe966.jpg",label:"Kỷ niệm 20/10 · 9.6",caption:"Kỷ niệm 20/10 cùng tập thể lớp 9.6 và cô Trang",category:"class",tilt:"1.6deg"},{src:"anh07.jpg",label:"Hội nghị ở trường",caption:"Hội nghị viên chức tại trường",category:"school",tilt:"-2deg"},{src:"anh08.jpg",label:"Hội nghị · Viên chức",caption:"Hội nghị viên chức trang trọng",category:"school",tilt:"1.4deg"},{src:"anh09.jpg",label:"Quà Trung Thu yêu thương",caption:"Thầy cô tặng quà Trung Thu cho các bạn học sinh",category:"school",tilt:"-1.5deg"},{src:"anh010.jpg",label:"Thầy cô trang nghiêm",caption:"Họp viên chức — Khoảnh khắc trang nghiêm của thầy cô",category:"school",tilt:"2deg"},{src:"anhtapthedaunam.jpg",label:"Lễ kỷ niệm truyền thống",caption:"Lễ kỷ niệm ngày truyền thống ngành giáo dục",category:"school",tilt:"-1.6deg"},{src:"anhtapthetruong.jpg",label:"Kỷ niệm thầy cô",caption:"Thầy cô chụp ảnh tập thể lưu giữ kỷ niệm",category:"school",tilt:"1.8deg"},{src:"anh015.jpg",label:"Khai giảng đầu năm",caption:"Buổi chào cờ khai giảng đầu năm học mới",category:"school",tilt:"-1.2deg"}];function attachFallbackHandlers(){document.querySelectorAll("img").forEach((e=>{e.dataset.fallbackBound||(e.dataset.fallbackBound="1",e.addEventListener("error",(()=>{e.src!==FALLBACK_IMG&&(e.src=FALLBACK_IMG)})))}))}function renderPolaroidGallery(e,t,n=!1){const a=document.getElementById(e);a&&(a.innerHTML="",t.forEach(((e,i)=>{const o=document.createElement("div");o.className="polaroid-card",o.style.setProperty("--tilt",e.tilt||"0deg"),o.innerHTML=`\n          <div class="polaroid-thumb">\n            <img src="${e.src}" alt="${e.label||e.caption}" loading="lazy">\n          </div>\n          <span class="polaroid-caption">${n?e.label:e.caption}</span>\n        `,o.addEventListener("click",(()=>openGalleryLightbox(t,i))),a.appendChild(o)})),attachFallbackHandlers())}function filterMemberGallery(e,t){document.querySelectorAll(".filter-pill").forEach((e=>e.classList.remove("active"))),t&&t.classList.add("active");renderPolaroidGallery("members-gallery-grid","all"===e?MEMBER_PHOTOS:MEMBER_PHOTOS.filter((t=>t.category===e)),!0)}renderPolaroidGallery("sky-gallery-grid",SKY_PHOTOS,!1),renderPolaroidGallery("members-gallery-grid",MEMBER_PHOTOS,!0),attachFallbackHandlers();const bgAudio=document.getElementById("bg-audio"),islandEq=document.getElementById("island-eq"),dynamicIsland=document.getElementById("dynamic-island"),bgmToggle=document.getElementById("bgm-toggle");let isMuted=!1;function toggleDynamicIsland(e){e&&e.stopPropagation(),dynamicIsland?.classList.toggle("expanded")}function closeDynamicIsland(){dynamicIsland?.classList.remove("expanded")}function updateAudioUI(e){const t=document.getElementById("bgm-status"),n=document.getElementById("bgm-icon");e?(t&&(t.innerText="Mở"),n&&(n.className="fa-solid fa-volume-high text-rose-300"),islandEq?.classList.remove("eq-paused")):(t&&(t.innerText="Tắt"),n&&(n.className="fa-solid fa-volume-xmark text-white/55"),islandEq?.classList.add("eq-paused"))}function playBackgroundAudio(){bgAudio&&!isMuted&&bgAudio.play().then((()=>updateAudioUI(!0))).catch((()=>{}))}document.addEventListener("click",(e=>{dynamicIsland&&!dynamicIsland.contains(e.target)&&closeDynamicIsland()})),document.addEventListener("click",(()=>{bgAudio&&bgAudio.paused&&!isMuted&&playBackgroundAudio()}),{once:!0}),updateAudioUI(!1),bgmToggle?.addEventListener("click",(e=>{e.stopPropagation(),isMuted=!isMuted,isMuted?(bgAudio?.pause(),updateAudioUI(!1)):playBackgroundAudio()}));const SCREEN_ORDER=["screen-welcome","screen-teacher","screen-chalkboard","screen-sky","screen-members","screen-video"],SCREEN_TITLES={"screen-welcome":"20/11 · Mở Đầu","screen-teacher":"1/5 · Cô Huyền Trang","screen-chalkboard":"2/5 · Bảng Phấn & Thư","screen-sky":"3/5 · Kỷ Niệm 20/11","screen-members":"4/5 · Thanh Xuân Cấp 2","screen-video":"5/5 · Thước Phim"};let currentScreen="screen-welcome";function unlockJourney(){isMuted||playBackgroundAudio(),goToScreen("screen-teacher")}function goToScreen(e){if(!SCREEN_ORDER.includes(e))return;currentScreen=e,document.querySelectorAll(".screen").forEach((e=>e.classList.remove("active")));const t=document.getElementById(e);t&&(t.classList.add("active"),window.scrollTo({top:0,behavior:"smooth"}));const n=document.getElementById("island-label");n&&SCREEN_TITLES[e]&&(n.innerText=SCREEN_TITLES[e]),document.querySelectorAll(".island-dot, .dock-item, .island-nav-btn").forEach((t=>{t.classList.toggle("active",t.dataset.target===e)})),"screen-chalkboard"===e&&startChalkWriting(),"screen-sky"===e&&initSkyCanvas("sky-canvas","screen-sky"),"screen-members"===e&&initSkyCanvas("members-canvas","screen-members")}let loveCount=96;function sendLoveBurst(e){loveCount+=1;const t=document.getElementById("love-count");t&&(t.innerText=loveCount);const n=e.getBoundingClientRect();spawnClickSparks(n.left+n.width/2,n.top+n.height/2,12)}function createFloatingHearts(e,t=16){const n=document.getElementById(e);if(!n)return;const a=['<i class="fa-solid fa-heart text-rose-400/45"></i>','<i class="fa-solid fa-spa text-pink-400/45"></i>','<i class="fa-solid fa-sparkles text-amber-400/50"></i>','<span class="inline-block w-2 h-2 rounded-full bg-white/80 shadow-[0_0_8px_#fff]"></span>'];for(let e=0;e<t;e++){const t=document.createElement("div");t.className="particle text-base sm:text-lg",t.style.left=100*Math.random()+"%",t.style.animationDelay=7*Math.random()+"s",t.style.animationDuration=8+6*Math.random()+"s",t.innerHTML=a[e%a.length],n.appendChild(t)}}function createChalkDust(){const e=document.getElementById("chalk-dust-container");if(e)for(let t=0;t<16;t++){const t=document.createElement("div");t.className="particle",t.style.left=100*Math.random()+"%",t.style.animationDelay=5*Math.random()+"s",t.style.animationDuration=8+6*Math.random()+"s",t.innerHTML='<span class="inline-block w-1.5 h-1.5 rounded-full bg-white/35 shadow-[0_0_6px_#fff]"></span>',e.appendChild(t)}}function spawnClickSparks(e,t,n=6){const a=["♡","✦","✿","✧"],i=["#f43f5e","#fbbf24","#ec4899","#fb7185"];for(let o=0;o<n;o++){const s=document.createElement("span");s.className="click-spark",s.textContent=a[o%a.length],s.style.color=i[o%i.length],s.style.left=e+"px",s.style.top=t+"px";const c=2*Math.PI*o/n+.4*Math.random(),l=32+38*Math.random();s.style.setProperty("--tx",Math.cos(c)*l+"px"),s.style.setProperty("--ty",Math.sin(c)*l-14+"px"),document.body.appendChild(s),setTimeout((()=>s.remove()),720)}}document.addEventListener("pointerdown",(e=>{spawnClickSparks(e.clientX,e.clientY,6)})),document.querySelectorAll(".spatial-tilt").forEach((e=>{e.addEventListener("pointermove",(t=>{if("mouse"!==t.pointerType)return;const n=e.getBoundingClientRect(),a=t.clientX-n.left,i=t.clientY-n.top;e.style.setProperty("--mx",(a/n.width*100).toFixed(1)+"%"),e.style.setProperty("--my",(i/n.height*100).toFixed(1)+"%");const o=7*(a/n.width-.5),s=7*(.5-i/n.height);e.style.transform=`perspective(1000px) rotateX(${s}deg) rotateY(${o}deg) scale(1.01)`})),e.addEventListener("pointerleave",(()=>{e.style.transform=""}))})),createFloatingHearts("welcome-particles",16),createFloatingHearts("teacher-particles",14),createFloatingHearts("video-particles",14),createChalkDust();let chalkWritingStarted=!1,chalkTimers=[];function clearChalkTimers(){chalkTimers.forEach((e=>clearTimeout(e))),chalkTimers=[]}function replayChalkWriting(){chalkWritingStarted=!1,clearChalkTimers();const e=document.getElementById("btn-open-envelope"),t=document.getElementById("chalk-underline");e&&(e.classList.add("hidden","opacity-0"),e.classList.remove("inline-flex")),t?.classList.remove("drawn"),startChalkWriting()}function typeWriter(e,t,n,a){let i=0;!function o(){i<t.length?(e.textContent+=t.charAt(i),i++,chalkTimers.push(setTimeout(o,n))):a&&a()}()}function startChalkWriting(){if(chalkWritingStarted)return;chalkWritingStarted=!0,clearChalkTimers();const e=document.getElementById("chalk-line-1"),t=document.getElementById("chalk-line-2"),n=document.getElementById("chalk-line-3"),a=document.getElementById("btn-open-envelope"),i=document.getElementById("chalk-underline");e&&t&&n&&a&&(e.textContent="",t.textContent="",n.textContent="",typeWriter(e,"Chúc mừng",80,(()=>{chalkTimers.push(setTimeout((()=>{typeWriter(t,"Ngày Nhà Giáo Việt Nam",65,(()=>{chalkTimers.push(setTimeout((()=>{typeWriter(n,"20/11",95,(()=>{i?.classList.add("drawn"),a.classList.remove("hidden"),a.classList.add("inline-flex"),chalkTimers.push(setTimeout((()=>a.classList.remove("opacity-0")),80))}))}),220))}))}),220))})))}const btnOpenEnvelope=document.getElementById("btn-open-envelope"),envelopeModal=document.getElementById("envelope-modal"),envelope=document.getElementById("envelope"),sealHint=document.getElementById("seal-hint");function openLetter(){envelope?.classList.add("open"),sealHint&&(sealHint.style.display="none")}function closeEnvelopeModal(){envelopeModal?.classList.add("opacity-0","pointer-events-none"),envelopeModal?.classList.remove("opacity-100"),setTimeout((()=>envelope?.classList.remove("open")),450)}btnOpenEnvelope?.addEventListener("click",(()=>{envelopeModal?.classList.remove("pointer-events-none","opacity-0"),envelopeModal?.classList.add("opacity-100"),sealHint&&(sealHint.style.display="block")}));let activeLightboxItems=[],activeLightboxIndex=0;function renderLightboxState(){const e=document.getElementById("lightbox-img"),t=document.getElementById("lightbox-caption"),n=document.getElementById("lightbox-counter"),a=document.getElementById("lightbox-prev"),i=document.getElementById("lightbox-next"),o=activeLightboxItems[activeLightboxIndex];if(!o||!e||!t)return;e.src=o.src,t.innerText=o.caption;const s=activeLightboxItems.length>1;a?.classList.toggle("hidden",!s),i?.classList.toggle("hidden",!s),n&&(n.innerText=s?`${activeLightboxIndex+1} / ${activeLightboxItems.length}`:"")}function openStandaloneLightbox(e,t){activeLightboxItems=[{src:e,caption:t}],activeLightboxIndex=0,renderLightboxState(),showLightbox()}function openGalleryLightbox(e,t){activeLightboxItems=e,activeLightboxIndex=t,renderLightboxState(),showLightbox()}function showLightbox(){const e=document.getElementById("photo-lightbox");e?.classList.remove("pointer-events-none","opacity-0"),e?.classList.add("opacity-100")}function closeLightbox(){const e=document.getElementById("photo-lightbox");e?.classList.add("opacity-0","pointer-events-none"),e?.classList.remove("opacity-100")}function navigateLightbox(e){activeLightboxItems.length<=1||(activeLightboxIndex=(activeLightboxIndex+e+activeLightboxItems.length)%activeLightboxItems.length,renderLightboxState())}let skyAnimationId=null,activeSkyCanvas=null;function initSkyCanvas(e,t){const n=document.getElementById(e);if(!n)return;null!==skyAnimationId&&(cancelAnimationFrame(skyAnimationId),skyAnimationId=null),activeSkyCanvas=n,n.width=window.innerWidth,n.height=window.innerHeight;const a=n.getContext("2d"),i=Array.from({length:48},((e,t)=>({x:Math.random()*n.width,y:Math.random()*n.height,r:2.8*Math.random()+1,alpha:.75*Math.random()+.2,pulse:Math.random()*Math.PI*2,vy:-(.65*Math.random()+.15),vx:.4*(Math.random()-.5),isGold:t%3==0})));!function e(){a.clearRect(0,0,n.width,n.height);for(const e of i){e.y+=e.vy,e.x+=e.vx,e.pulse+=.045,e.y<0&&(e.y=n.height),(e.x<0||e.x>n.width)&&(e.vx*=-1);const t=Math.max(.15,e.alpha*(.7+.3*Math.sin(e.pulse)));a.beginPath(),a.arc(e.x,e.y,e.r,0,2*Math.PI),a.fillStyle=e.isGold?`rgba(254, 240, 138, ${t})`:`rgba(255, 245, 247, ${t})`,a.shadowBlur=10,a.shadowColor=e.isGold?"#fde047":"#ffffff",a.fill()}skyAnimationId=document.getElementById(t)?.classList.contains("active")?requestAnimationFrame(e):null}()}const tributeVideo=document.getElementById("tribute-video");tributeVideo?.addEventListener("play",(()=>{bgAudio&&!bgAudio.paused&&(bgAudio.pause(),isMuted=!0,updateAudioUI(!1))})),tributeVideo?.addEventListener("ended",(()=>startFireworks()));const fwCanvas=document.getElementById("fireworks-canvas"),fwCtx=fwCanvas.getContext("2d");let fwParticles=[],fwAnimationId=null,fwBurstTimers=[];class FireworkParticle{constructor(e,t,n,a,i){this.x=e,this.y=t,this.color=n,this.vx=void 0!==a?a:(Math.random()-.5)*(9*Math.random()+4),this.vy=void 0!==i?i:(Math.random()-.5)*(9*Math.random()+4),this.alpha=1,this.friction=.975,this.gravity=.12,this.radius=1.6*Math.random()+1.8}draw(){fwCtx.globalAlpha=Math.max(0,this.alpha),fwCtx.beginPath(),fwCtx.arc(this.x,this.y,this.radius,0,2*Math.PI),fwCtx.fillStyle=this.color,fwCtx.fill()}update(){this.vx*=this.friction,this.vy*=this.friction,this.vy+=this.gravity,this.x+=this.vx,this.y+=this.vy,this.alpha-=.012}}function createFirework(e,t){const n=["#ff2a6d","#05d9e8","#f9c80e","#ff6b9d","#c084fc","#fb923c","#34d399"],a=n[Math.floor(Math.random()*n.length)];for(let n=0;n<120;n++)fwParticles.push(new FireworkParticle(e,t,a))}function createHeartFirework(e,t){const n=["#ff4d6d","#ff8fa3","#ffd166"],a=n[Math.floor(Math.random()*n.length)];for(let n=0;n<110;n++){const i=2*Math.PI*n/110,o=16*Math.pow(Math.sin(i),3),s=-(13*Math.cos(i)-5*Math.cos(2*i)-2*Math.cos(3*i)-Math.cos(4*i));fwParticles.push(new FireworkParticle(e,t,a,.32*o,.32*s))}}function animateFireworks(){fwAnimationId=requestAnimationFrame(animateFireworks),fwCtx.globalCompositeOperation="source-over",fwCtx.fillStyle="rgba(10, 5, 16, 0.2)",fwCtx.fillRect(0,0,fwCanvas.width,fwCanvas.height),fwCtx.globalCompositeOperation="lighter";for(let e=fwParticles.length-1;e>=0;e--){const t=fwParticles[e];t.update(),t.alpha<=0?fwParticles.splice(e,1):t.draw()}if(Math.random()<.05){const e=Math.random()*fwCanvas.width,t=Math.random()*fwCanvas.height*.55;Math.random()<.32?createHeartFirework(e,t):createFirework(e,t)}}function startFireworks(){if(fwAnimationId)return;fwCanvas.width=window.innerWidth,fwCanvas.height=window.innerHeight,fwCanvas.classList.remove("opacity-0");const e=document.getElementById("fireworks-msg");e?.classList.remove("opacity-0"),e?.classList.add("pointer-events-auto"),animateFireworks(),fwBurstTimers.push(setTimeout((()=>createHeartFirework(fwCanvas.width/2,fwCanvas.height/3)),250)),fwBurstTimers.push(setTimeout((()=>createFirework(fwCanvas.width/4,fwCanvas.height/2.2)),700)),fwBurstTimers.push(setTimeout((()=>createFirework(3*fwCanvas.width/4,fwCanvas.height/2.2)),1100))}function stopFireworks(){fwBurstTimers.forEach((e=>clearTimeout(e))),fwBurstTimers=[],fwAnimationId&&(cancelAnimationFrame(fwAnimationId),fwAnimationId=null),fwParticles=[],fwCanvas.classList.add("opacity-0"),fwCtx.clearRect(0,0,fwCanvas.width,fwCanvas.height);const e=document.getElementById("fireworks-msg");e?.classList.add("opacity-0"),e?.classList.remove("pointer-events-auto")}function resetApp(){chalkWritingStarted=!1,clearChalkTimers(),["chalk-line-1","chalk-line-2","chalk-line-3"].forEach((e=>{const t=document.getElementById(e);t&&(t.textContent="")}));const e=document.getElementById("btn-open-envelope");e&&(e.classList.add("hidden","opacity-0"),e.classList.remove("inline-flex")),document.getElementById("chalk-underline")?.classList.remove("drawn"),closeEnvelopeModal(),closeLightbox(),stopFireworks(),tributeVideo&&(tributeVideo.pause(),tributeVideo.currentTime=0),goToScreen("screen-welcome")}window.addEventListener("resize",(()=>{activeSkyCanvas&&(activeSkyCanvas.width=window.innerWidth,activeSkyCanvas.height=window.innerHeight),fwAnimationId&&(fwCanvas.width=window.innerWidth,fwCanvas.height=window.innerHeight)})),document.addEventListener("keydown",(e=>{const t=document.getElementById("photo-lightbox")?.classList.contains("opacity-100"),n=envelopeModal?.classList.contains("opacity-100");if("Escape"===e.key)return t?closeLightbox():n?closeEnvelopeModal():fwAnimationId&&stopFireworks(),void closeDynamicIsland();if(t)return"ArrowLeft"===e.key&&navigateLightbox(-1),void("ArrowRight"===e.key&&navigateLightbox(1));const a=SCREEN_ORDER.indexOf(currentScreen);"ArrowRight"===e.key&&a<SCREEN_ORDER.length-1?goToScreen(SCREEN_ORDER[a+1]):"ArrowLeft"===e.key&&a>0&&goToScreen(SCREEN_ORDER[a-1])}))</script>
 </body>
 </html>
